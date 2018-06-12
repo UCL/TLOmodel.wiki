@@ -22,11 +22,6 @@ df = pd.read_csv('https://data.england.nhs.uk/dataset/'
     'd296bb49-f36a-48c2-8aac-74cf3f0d09e5/resource/e8a04f32-81be-459c-bb24-c404946d7b02/'
     'download/223iiiselfreportedwellbeingpeoplewithalowhappinessscore.data.csv')
 
-def style_diff(df, df_orig):
-    style = {True: '', False: 'color: red; background-color: yellow'}
-    df_style = (df == df_orig).replace(style)
-    return df.style.apply(lambda x: df_style, axis=None)
-
 # some information about the data
 df.index   # the rows
 df.columns # the columns
