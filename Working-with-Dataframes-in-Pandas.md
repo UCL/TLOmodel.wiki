@@ -16,8 +16,11 @@ Pandas Dataframes have:
 import pandas as pd
 import numpy as np
 
-# data from https://data.england.nhs.uk/dataset/phe-indicator-22303/resource/e8a04f32-81be-459c-bb24-c404946d7b02
-df = pd.read_csv('https://data.england.nhs.uk/dataset/d296bb49-f36a-48c2-8aac-74cf3f0d09e5/resource/e8a04f32-81be-459c-bb24-c404946d7b02/download/223iiiselfreportedwellbeingpeoplewithalowhappinessscore.data.csv')
+# data from 
+# https://data.england.nhs.uk/dataset/phe-indicator-22303/resource/e8a04f32-81be-459c-bb24-c404946d7b02
+df = pd.read_csv('https://data.england.nhs.uk/dataset/'
+    'd296bb49-f36a-48c2-8aac-74cf3f0d09e5/resource/e8a04f32-81be-459c-bb24-c404946d7b02/'
+    'download/223iiiselfreportedwellbeingpeoplewithalowhappinessscore.data.csv')
 
 def style_diff(df, df_orig):
     style = {True: '', False: 'color: red; background-color: yellow'}
