@@ -1,7 +1,10 @@
 ```python
+from datetime import datetime
+
 from pandas import Timestamp as Date
 from pandas.tseries.offsets import DateOffset
 import pandas as pd
+
 import numpy as np
 
 population_size = 10000
@@ -78,7 +81,8 @@ def single_step(df, now):
 population = get_population_props()
 now = pd.to_datetime('today')
 for timestep in range(0,10):
-    single_step(df, now)
+    single_step(population, now)
     print(now)
     now = now + pd.DateOffset(months=3)
+
 
