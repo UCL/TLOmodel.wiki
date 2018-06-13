@@ -11,6 +11,8 @@ population_size = 10000
 rng = np.random.RandomState()
 
 def get_population_props():
+    """Returns a dummy population Dataframe ready for depression module. Some
+    properties are randomly assigned"""
     properties = [ 'is_depressed', 'date_init_depression', 'date_depression_resolved', 
             'ever_depressed', 'prob_3m_resol_depression', 'is_pregnant', 'female', 
             'male', 'date_of_birth', 'has_hyptension', 'has_chronic_back_pain']
@@ -26,19 +28,20 @@ def get_population_props():
     return df
 
 params = {
-'base_3m_prob_depression': 0.0001,
-'rr_depression_low_ses': 3,
-'rr_depression_chron_cond': 1.25,
-'rr_depression_pregnancy': 3,
-'rr_depression_female': 1.5,
-'rr_depression_prev_episode': 50,
-'rr_depression_age_15_20': 1,
-'rr_depression_age_60plus': 3,
-'depression_resolution_rates': [0.2, 0.3, 0.5, 0.7, 0.95],
-'rr_resol_depress_chron_cond': 0.75
+    'base_3m_prob_depression': 0.0001,
+    'rr_depression_low_ses': 3,
+    'rr_depression_chron_cond': 1.25,
+    'rr_depression_pregnancy': 3,
+    'rr_depression_female': 1.5,
+    'rr_depression_prev_episode': 50,
+    'rr_depression_age_15_20': 1,
+    'rr_depression_age_60plus': 3,
+    'depression_resolution_rates': [0.2, 0.3, 0.5, 0.7, 0.95],
+    'rr_resol_depress_chron_cond': 0.75
 }
 
 def single_step(df, now):
+    """A single step of the depression module"""
     not_depressed = (~df.is_depressed).copy() # otherwise, is a view which will change as we make more people depressed
     depressed = (df.is_depressed).copy()      # ditto
 
@@ -78,11 +81,13 @@ def single_step(df, now):
     print('\tno longer depressed', len(resolved_depress))
     print('\ttotal depressed', sum(df.is_depressed))
 
+# Run the depression module for ten 3-month events
 population = get_population_props()
 now = pd.to_datetime('today')
 for timestep in range(0,10):
     single_step(population, now)
     print(now)
     now = now + pd.DateOffset(months=3)
+```
 
 
