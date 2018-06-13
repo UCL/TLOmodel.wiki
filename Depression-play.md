@@ -1,3 +1,5 @@
+This is a standalone implementation of the depression module in order to explore different approaches.
+
 ```python
 from datetime import datetime
 
