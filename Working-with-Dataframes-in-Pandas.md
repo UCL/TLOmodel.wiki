@@ -158,3 +158,23 @@ df.loc[df['NewColumn'] > 95]['Category']
 # always use a single .loc statement to get the rows and columns you want, and then assign
 ```
 
+## Notes for our current framework approach
+
+We make each property accessible with dot notation on the population.
+
+```python
+pop = sim.population
+
+assert type(pop.is_alive) is pd.Series  # Population.__getattr__ returns self.props.loc[:, name]
+pop.is_alive = False                    # Works fine - Population.__setattr__ does self.props.loc[:, name] = value
+pop.is_alive[1:] = True                 # Throws a SettingWithCopyWarning but works (!)
+print(pop.is_alive[:-1])                # Slicing is fine for reading
+
+```
+
+We make the full properties DataFrame available as `Population.props`.
+This is fine when it really *is* the full DataFrame (although then users need to be careful with chaining etc) but breaks easily when it's just a view of some rows (e.g. to allow over-allocating capacity on birth).
+
+Single property values for a single person are accessible with dot notation on `Person`.
+This uses `self.population.props.at[self.index, name]` and works for get and set.
+We don't provide (easy) access to the row of all properties for a Person.
