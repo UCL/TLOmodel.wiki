@@ -177,4 +177,12 @@ This is fine when it really *is* the full DataFrame (although then users need to
 
 Single property values for a single person are accessible with dot notation on `Person`.
 This uses `self.population.props.at[self.index, name]` and works for get and set.
-We don't provide (easy) access to the row of all properties for a Person.
+We provide access to the row of all properties for a Person as `Person.props`, which is a DataFrame.
+This should be treated as read-only, and may be removed - is it actually useful? (Possibly for debug printing? But we could provide a method specifically for that!)
+```python
+person = pop[0]
+person.is_alive = True
+assert person.is_alive            # This is OK
+person.props['is_alive'] = False  # Updates a copy...
+assert not person.is_alive        # This FAILS
+```
