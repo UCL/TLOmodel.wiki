@@ -58,14 +58,14 @@ def single_step(df, now):
     effective_prob_depression.loc[not_depressed & has_chronic_condition] *= params['rr_depression_chron_cond']
 
     # this is only for not_depressed in population
-    now_depressed = effective_prob_depression.loc[not_depressed] > rng.rand(sum(not_depressed))
-    now_depressed = now_depressed[now_depressed == True].index
-    print('\tnew depressed:', len(now_depressed))
-    df.loc[now_depressed, 'is_depressed'] = True
-    df.loc[now_depressed, 'ever_depressed'] = True
-    df.loc[now_depressed, 'data_init_depression'] = now
-    df.loc[now_depressed, 'data_depression_resolved'] = None
-    df.loc[now_depressed, 'prob_3m_resol_depression'] = rng.choice(params['depression_resolution_rates'], size=len(now_depressed))
+    new_depressed = effective_prob_depression.loc[not_depressed] > rng.rand(sum(not_depressed))
+    new_depressed = new_depressed[new_depressed == True].index
+    print('\tnew depressed:', len(new_depressed))
+    df.loc[new_depressed, 'is_depressed'] = True
+    df.loc[new_depressed, 'ever_depressed'] = True
+    df.loc[new_depressed, 'data_init_depression'] = now
+    df.loc[new_depressed, 'data_depression_resolved'] = None
+    df.loc[new_depressed, 'prob_3m_resol_depression'] = rng.choice(params['depression_resolution_rates'], size=len(new_depressed))
 
     # continuation or resolution of depression
     effective_prob_recover = df.loc[depressed, 'prob_3m_resol_depression']
