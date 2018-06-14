@@ -93,4 +93,19 @@ for timestep in range(0,3):
     now = now + pd.DateOffset(months=3)
 ```
 
+Output should be:
 
+```
+2018-06-14 11:00:27.515949
+        new depressed: 158
+        no longer depressed 0
+        total depressed 158
+2018-09-14 11:00:27.515949
+        new depressed: 175
+        no longer depressed 82
+        total depressed 251
+2018-12-14 11:00:27.515949
+        new depressed: 175
+        no longer depressed 128
+        total depressed 298
+```
