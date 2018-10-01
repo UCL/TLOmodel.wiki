@@ -92,8 +92,7 @@ For now, let's set the parameter values directly:
 
 ```python
 def read_parameters(self, data_folder):
-    """
-    some commments....
+    """some commments....
     """
     self.parameters['p_infection'] = 0.01
     self.parameters['p_cure'] = 0.01
@@ -106,8 +105,7 @@ The simulator calls this method to initialise the properties of the individual i
 
 ```python
 def initialise_population(self, population):
-    """
-    some comments...
+    """some comments...
     """
     df = population.props   # a shortcut to the dataframe storing data for individiuals
     df['mi_is_infected'] = False   # default: no individuals infected
@@ -119,7 +117,7 @@ def initialise_population(self, population):
     # randomly selected some individuals as infected
     initial_infected = self.parameters['initial_prevalence']
     initial_uninfected = 1 - initial_infected
-    df['mi_is_infected'] = np.random.choice([True, False], size=len(df), p=[intial_infected, initial_uninfected])
+    df['mi_is_infected'] = np.random.choice([True, False], size=len(df), p=[initial_infected, initial_uninfected])
 
     # get all the infected individuals
     infected_individuals = df[df.mi_is_infected].index
@@ -138,6 +136,28 @@ def initialise_population(self, population):
     df.loc[infected_individuals, 'mi_date_death'] = self.sim.date + death_td_ahead
 ```
 
+## initialise_simulation(self, sim)
 
+Add initial events to the event queue:
+
+```python
+def initialise_simulation(self, sim):
+    """some comments...
+    """
+    # add the basic event (we will implement below)
+    event = MockitisEvent(self)
+    sim.schedule_event(event, sim.date + DateOffset(months=1))
+
+    # add an event to log to screen
+    sim.schedule_event(MockitisLoggingEvent(self), sim.date + DateOffset(months=1))
+
+    # add the death event of infected individuals
+    df = sim.population.props
+    infected_individuals = df[df.examplitis_is_infected].index
+    for index in infected_individuals:
+        individual = self.sim.population[index]
+        death_event = MockitisDeathEvent(self, individual)
+        self.sim.schedule_event(death_event, individual.mi_date_death)
+```
 
 
