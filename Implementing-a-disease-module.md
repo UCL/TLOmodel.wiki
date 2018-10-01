@@ -92,6 +92,9 @@ For now, let's set the parameter values directly:
 
 ```python
 def read_parameters(self, data_folder):
+    """
+    some commments....
+    """
     self.parameters['p_infection'] = 0.01
     self.parameters['p_cure'] = 0.01
     self.parameters['initial_prevalence'] = 0.0
@@ -100,6 +103,36 @@ def read_parameters(self, data_folder):
 ### initialise_population(self, population)
 
 The simulator calls this method to initialise the properties of the individual in the population _for this disease module_.
+
+```python
+def initialise_population(self, population):
+    """
+    some comments...
+    'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
+    'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
+    'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
+    'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
+    'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
+    """
+    df = population.props
+    df['mi_is_infected'] = False   # default: no individuals infected
+    df['mi_status'] = 'N'   # default: never infected
+    df['mi_date_infected'] = pd.NaT   # default: not a time
+    df['mi_date_death'] = pd.NaT   # default: not a time
+    df['mi_date_cure'] = pd.NaT   # default: not a time
+
+    # randomly selected some individuals as infected
+    initial_infected = self.parameters['initial_prevalence']
+    initial_uninfected = 1 - initial_infected
+    df['mi_is_infected'] = np.random.choice([True, False], size=len(df), p=[intial_infected, initial_uninfected])
+
+    infected = df[df.examplitis_is_infected].index
+
+    infected_years_ago = np.random.exponential(scale=5, size=len(infected))
+    infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')
+    infected_date_ago = self.sim.date - infected_td_ago
+    self.set_infected_properties(df, infected, 'T1', infected_date_ago)
+```
 
 
 
