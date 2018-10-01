@@ -235,7 +235,17 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         mask = (df['mi_date_cure'] > self.sim.date - DateOffset(months=1))
         cured_in_last_month = mask.sum()
 
-        print('Mockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d} }' % (infected_total, proportion_infected, infected_in_last_month, cured_in_last_month))
+        counts = {'N': 0, 'T1': 0, 'T2': 0, 'P': 0}
+        counts.update(df['mi_status'].value_counts().to_dict())
+        status = 'Status: { N: %(N)d; T1: %(T1)d; T2: %(T2)d; P: %(P)d }' % counts
+
+        print('%s - Mockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d}; %s }' %
+              (self.sim.date,
+               infected_total,
+               proportion_infected,
+               infected_in_last_month,
+               cured_in_last_month,
+               status))
 ```
 
 ### MockitisEvent
