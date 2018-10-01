@@ -217,13 +217,11 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
     def apply(self, population):
         df = population.props
 
-        # get currently infected
+        # 1. get (and hold) index of currently infected and uninfected individuals
         currently_infected = df.index[df.mi_is_infected & df.is_alive]
-
-        # get currently uninfected
         currently_uninfected = df.index[~df.mi_is_infected & df.is_alive]
 
-        # 1. handle new infections
+        # 2. handle new infections
         new_infected = np.random.choice([True, False], size=len(currently_uninfected),
                                         p=[self.probability_infected, 1 - self.probability_infected])
         # if any are infected
