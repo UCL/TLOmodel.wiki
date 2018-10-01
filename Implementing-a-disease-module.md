@@ -136,7 +136,7 @@ def initialise_population(self, population):
     df.loc[infected_individuals, 'mi_date_death'] = self.sim.date + death_td_ahead
 ```
 
-## initialise_simulation(self, sim)
+### initialise_simulation(self, sim)
 
 Add initial events to the event queue:
 
