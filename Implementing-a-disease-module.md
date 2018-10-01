@@ -160,4 +160,12 @@ def initialise_simulation(self, sim):
         self.sim.schedule_event(death_event, individual.mi_date_death)
 ```
 
+### on_birth(self, mother, child)
+
+Called by the simulation any time an individual is born. This is where we can pass properties from mother to child. Let's imagine that there is no inheritence of this disease:
+
+```python
+def on_birth(self, mother, child):
+    pass
+```
 
