@@ -203,3 +203,50 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
 
         print(infected_total, proportion_infected, infected_in_last_month, died_in_last_month, cured_in_last_month)
 ```
+
+### MockitisEvent
+
+```python
+class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
+
+    def __init__(self, module):
+        super().__init__(module, frequency=DateOffset(months=1))
+        self.p_infection = module.parameters['p_infection']
+        self.p_cure = module.parameters['p_cure']
+
+    def apply(self, population):
+        df = population.props
+
+        # get currently infected
+        currently_infected = df.index[df.mi_is_infected & df.is_alive]
+
+        # get currently uninfected
+        currently_uninfected = df.index[~df.mi_is_infected & df.is_alive]
+
+        # 1. handle new infections
+        new_infected = np.random.choice([True, False], size=len(currently_uninfected),
+                                        p=[self.probability_infected, 1 - self.probability_infected])
+        # if any are infected
+        if new_infected.sum():
+            new_infected = currently_uninfected[new_infected]
+            df.loc[new_infected, 'mi_status'] = 'T2'
+            df.loc[new_infected, 'mi_date_infected'] = self.sim.date
+            df.loc[new_infected, 'mi_date_death'] = self.sim.date + pd.Timedelta(5, unit='Y')
+
+            # schedule death events for newly infected individuals
+            for index in new_infected:
+                individual = self.sim.population[index]
+                death_event = MockitisDeathEvent(self, individual)
+                self.sim.schedule_event(death_event, individual.mi_date_death)
+
+        # 3. handle cures
+        cured = np.random.choice([True, False], size=len(currently_infected),
+                                 p=[self.probability_cure, 1 - self.probability_cure])
+
+        if cured.sum():
+            cured = currently_infected[cured]
+            df.loc[cured, 'mi_is_infected'] = False
+            df.loc[cured, 'mi_status'] = 'P'
+            df.loc[cured, 'mi_date_death'] = pd.NaT
+            df.loc[cured, 'mi_date_cure'] = self.sim.date
+```
