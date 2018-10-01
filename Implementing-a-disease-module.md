@@ -10,7 +10,7 @@ Pull the latest version of the master branch:
 # go to the where the code respository is located on your machine
 cd TLOmodel
 # make sure you're on the master branch
-git checkout 
+git checkout master
 # update the master branch
 git fetch master
 ```
