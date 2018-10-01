@@ -110,6 +110,8 @@ import numpy as np
 import pandas as pd
 ```
 
+Then we implement the `initialise_population` method:
+
 ```python
 def initialise_population(self, population):
     """some comments...
