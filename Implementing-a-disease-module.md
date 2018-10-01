@@ -179,6 +179,7 @@ We are going to implement three events for this example:
 
 ### MockitisLoggingEvent
 
+```python
 class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         """comments...
