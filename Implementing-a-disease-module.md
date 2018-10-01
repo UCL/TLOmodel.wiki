@@ -15,11 +15,47 @@ git checkout master
 git fetch
 ```
 
-## Create a new branch where we will implement our disease module
+## Create a new branch to implement our disease module
 
 ```sh
 git checkout -b tamuri-mockitis
 ```
+
+## Copy the skeleton template for modules
+
+```sh
+cp src/tlo/methods/skeleton.py src/tlo/methods/mockitis.py
+```
+
+Edit the src/tlo/methods/mockitis.py file and edit the following lines:
+
+`class Skeleton(Module):` → `class Mockitis(Module):`
+
+and
+
+`class SkeletonEvent(Module):` → `class MockitisEvent(Module):`
+
+## Create a file for testing the new module
+
+```sh
+touch tests/test_examplitis.py
+```
+
+and add the following:
+
+```python
+from tlo import Simulation, Date
+from tlo.methods import examplitis
+
+def test_mockitis_simulation():
+    sim = Simulation(start_date=Date(2010, 1, 1))
+    mockitis_module = mockitis.Mockitis()
+    sim.register(mockitis_module)
+    sim.make_initial_population(n=500)
+    sim.simulate(end_date=Date(2028, 1, 1))
+```
+
+
 
 
 
