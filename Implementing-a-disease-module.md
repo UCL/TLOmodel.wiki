@@ -105,7 +105,7 @@ The simulator calls this method to initialise the properties of the individual i
 
 This method uses the Pandas and Numpy libraries, so you will need to add import statements at the top of the file:
 
-```
+```python
 import numpy as np
 import pandas as pd
 ```
