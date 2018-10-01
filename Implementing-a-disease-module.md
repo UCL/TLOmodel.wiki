@@ -103,6 +103,13 @@ def read_parameters(self, data_folder):
 
 The simulator calls this method to initialise the properties of the individual in the population _for this disease module_.
 
+This method uses the Pandas and Numpy libraries, so you will need to add import statements at the top of the file:
+
+```
+import numpy as np
+import pandas as pd
+```
+
 ```python
 def initialise_population(self, population):
     """some comments...
