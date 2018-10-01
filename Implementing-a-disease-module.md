@@ -38,7 +38,7 @@ and
 ## Create a file for testing the new module
 
 ```sh
-touch tests/test_examplitis.py
+touch tests/test_mockitis.py
 ```
 
 and add the following:
