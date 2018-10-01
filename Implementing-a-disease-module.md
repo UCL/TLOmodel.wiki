@@ -169,3 +169,36 @@ def on_birth(self, mother, child):
     pass
 ```
 
+## Implement the events for this module
+
+We are going to implement three events for this example:
+
+1. `MockitisEvent`: the standard event that updated the infected/cured individuals periodically throughout the simulation run.
+2. `MockitisDeathEvent`: event scheduled for an infected individual, triggered on their death by infection
+3. `MockitisLoggingEvent`: an event to print a line to screen for debugging (useful during dev.)
+
+### MockitisLoggingEvent
+
+class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
+    def __init__(self, module):
+        """comments...
+        """
+        # run this event every month
+        super().__init__(module, frequency=DateOffset(months=1))
+
+    def apply(self, population):
+        # get some summary statistics
+        df = population.props
+
+        infected_total = df.mi_is_infected.sum()
+        proportion_infected = infected_total / len(df)
+
+        mask = (df['mi_date_infected'] > self.sim.date - DateOffset(months=1))
+        infected_in_last_month = mask.sum()
+        mask = (df['mi_date_death'] > self.sim.date - DateOffset(months=1))
+        died_in_last_month = mask.sum()
+        mask = (df['mi_date_cure'] > self.sim.date - DateOffset(months=1))
+        cured_in_last_month = mask.sum()
+
+        print(infected_total, proportion_infected, infected_in_last_month, died_in_last_month, cured_in_last_month)
+```
