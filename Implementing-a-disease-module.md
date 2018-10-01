@@ -248,3 +248,18 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[cured, 'mi_date_death'] = pd.NaT
             df.loc[cured, 'mi_date_cure'] = self.sim.date
 ```
+
+### MockitisDeathEvent
+
+```python
+class MockitisDeathEvent(Event, IndividualScopeEventMixin):
+    def __init__(self, module, individual):
+        super().__init__(module, person=individual)
+
+    def apply(self, individual):
+        if individual.mi_date_death == self.sim.date:
+            individual.mi_status = 'D' + individual.mi_status
+            individual.is_alive = False
+        else:  # the individual date of death is no longer the simulation date. might have been cured
+            pass
+```
