@@ -130,11 +130,11 @@ def initialise_population(self, population):
     infected_individuals = df[df.mi_is_infected].index
 
     # date of infection of infected individuals
-    infected_years_ago = np.random.exponential(scale=5, size=len(infected))  # sample years in the past
+    infected_years_ago = np.random.exponential(scale=5, size=len(infected_individuals))  # sample years in the past
     infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')   # pandas requires 'timedelta' type for date calculations
 
     # date of death of the infected individuals (in the future)
-    death_years_ahead = np.random.exponential(scale=1, size=len(infected))
+    death_years_ahead = np.random.exponential(scale=1, size=len(infected_individuals))
     death_td_ahead = pd.to_timedelta(death_years_ahead, unit='y')
 
     # set the properties of infected individuals
@@ -160,11 +160,38 @@ def initialise_simulation(self, sim):
 
     # add the death event of infected individuals
     df = sim.population.props
-    infected_individuals = df[df.examplitis_is_infected].index
+    infected_individuals = df[df.mi_is_infected].index
     for index in infected_individuals:
         individual = self.sim.population[index]
         death_event = MockitisDeathEvent(self, individual)
         self.sim.schedule_event(death_event, individual.mi_date_death)
+```
+
+We have not implemented some of these events yet, so add them and we will implement below. You will need to import the `Event` and `IndividualScopeEventMixin` classes.
+
+```python
+class MockitisDeathEvent(Event, IndividualScopeEventMixin):
+    def __init__(self, module, individual):
+        super().__init__(module, person=individual)
+
+    def apply(self, individual):
+        pass
+
+class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
+    def __init__(self, module):
+        super().__init__(module, frequency=DateOffset(months=1))
+
+    def apply(self, population):
+        pass
+```
+
+We can also change the `MockitisEvent` class `apply` method:
+
+```python
+class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
+    ....
+    def apply(self, population):
+        pass
 ```
 
 ### on_birth(self, mother, child)
@@ -195,7 +222,7 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         super().__init__(module, frequency=DateOffset(months=1))
 
     def apply(self, population):
-        # get some summary statistics
+        # print some summary statistics
         df = population.props
 
         infected_total = df.mi_is_infected.sum()
@@ -203,12 +230,10 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
 
         mask = (df['mi_date_infected'] > self.sim.date - DateOffset(months=1))
         infected_in_last_month = mask.sum()
-        mask = (df['mi_date_death'] > self.sim.date - DateOffset(months=1))
-        died_in_last_month = mask.sum()
         mask = (df['mi_date_cure'] > self.sim.date - DateOffset(months=1))
         cured_in_last_month = mask.sum()
 
-        print(infected_total, proportion_infected, infected_in_last_month, died_in_last_month, cured_in_last_month)
+        print('Mockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d} }' % (infected_total, proportion_infected, infected_in_last_month, cured_in_last_month))
 ```
 
 ### MockitisEvent
@@ -225,12 +250,11 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
         df = population.props
 
         # 1. get (and hold) index of currently infected and uninfected individuals
-        currently_infected = df.index[df.mi_is_infected & df.is_alive]
-        currently_uninfected = df.index[~df.mi_is_infected & df.is_alive]
+        currently_infected = df.index[df.mi_is_infected]
+        currently_uninfected = df.index[~df.mi_is_infected]
 
         # 2. handle new infections
-        new_infected = np.random.choice([True, False], size=len(currently_uninfected),
-                                        p=[self.probability_infected, 1 - self.probability_infected])
+        new_infected = np.random.choice([True, False], size=len(currently_uninfected), p=[self.p_infection, 1 - self.p_infection])
         # if any are infected
         if new_infected.sum():
             new_infected = currently_uninfected[new_infected]
@@ -245,8 +269,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
                 self.sim.schedule_event(death_event, individual.mi_date_death)
 
         # 3. handle cures
-        cured = np.random.choice([True, False], size=len(currently_infected),
-                                 p=[self.probability_cure, 1 - self.probability_cure])
+        cured = np.random.choice([True, False], size=len(currently_infected), p=[self.p_cure, 1 - self.p_cure])
 
         if cured.sum():
             cured = currently_infected[cured]
@@ -256,7 +279,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[cured, 'mi_date_cure'] = self.sim.date
 ```
 
-### MockitisDeathEvent
+### MockitisDeathEvent (to do!)
 
 ```python
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
@@ -264,9 +287,5 @@ class MockitisDeathEvent(Event, IndividualScopeEventMixin):
         super().__init__(module, person=individual)
 
     def apply(self, individual):
-        if individual.mi_date_death == self.sim.date:
-            individual.mi_status = 'D' + individual.mi_status
-            individual.is_alive = False
-        else:  # the individual date of death is no longer the simulation date. might have been cured
-            pass
+        pass
 ```
