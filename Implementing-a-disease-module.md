@@ -67,6 +67,17 @@ PARAMETERS = {
 }
 ```
 
+Set the properties of the individual this module provides:
+
+```python
+﻿    PROPERTIES = {
+        'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
+        'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
+        'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
+        'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
+        'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
+    }
+```
 
 
 
