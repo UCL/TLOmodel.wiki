@@ -12,7 +12,7 @@ cd TLOmodel
 # make sure you're on the master branch
 git checkout master
 # update the master branch
-git fetch master
+git fetch
 ```
 
 ## Create a new branch where we will implement our disease module
