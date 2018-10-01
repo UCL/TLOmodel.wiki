@@ -55,6 +55,17 @@ def test_mockitis_simulation():
     sim.simulate(end_date=Date(2028, 1, 1))
 ```
 
+## Start modifying the new disease module
+
+Let's set the parameters of the module:
+
+```python
+PARAMETERS = {
+        'prob_infection': Parameter(Types.REAL, 'Probability that an uninfected individual becomes infected'),
+        'prob_cured': Parameter(Types.REAL, 'Probability that an infected individual is cured'),
+        'initial_prevalence': Parameter(Types.REAL, 'Prevalence of the disease in the population'),
+}
+```
 
 
 
