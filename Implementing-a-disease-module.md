@@ -126,12 +126,21 @@ def initialise_population(self, population):
     initial_uninfected = 1 - initial_infected
     df['mi_is_infected'] = np.random.choice([True, False], size=len(df), p=[intial_infected, initial_uninfected])
 
-    infected = df[df.examplitis_is_infected].index
+    # get all the infected individuals
+    infected_individuals = df[df.mi_is_infected].index
 
-    infected_years_ago = np.random.exponential(scale=5, size=len(infected))
-    infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')
-    infected_date_ago = self.sim.date - infected_td_ago
-    self.set_infected_properties(df, infected, 'T1', infected_date_ago)
+    # date of infection of infected individuals
+    infected_years_ago = np.random.exponential(scale=5, size=len(infected))  # sample years in the past
+    infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')   # pandas requires 'timedelta' type for date calculations
+
+    # date of death of the infected individuals (in the future)
+    death_years_ahead = np.random.exponential(scale=1, size=len(infected))
+    death_td_ahead = pd.to_timedelta(death_years_ahead, unit='y')
+
+    # set the properties of infected individuals
+    df.loc[infected_individuals, 'mi_status'] = 'T1'
+    df.loc[infected_individuals, 'mi_date_infected'] = self.sim.date - infected_td_ago
+    df.loc[infected_individuals, 'mi_date_death'] = self.sim.date + death_td_ahead
 ```
 
 
