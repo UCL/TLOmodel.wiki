@@ -108,13 +108,8 @@ The simulator calls this method to initialise the properties of the individual i
 def initialise_population(self, population):
     """
     some comments...
-    'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
-    'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
-    'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
-    'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
-    'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
     """
-    df = population.props
+    df = population.props   # a shortcut to the dataframe storing data for individiuals
     df['mi_is_infected'] = False   # default: no individuals infected
     df['mi_status'] = 'N'   # default: never infected
     df['mi_date_infected'] = pd.NaT   # default: not a time
