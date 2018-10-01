@@ -45,7 +45,8 @@ and add the following:
 
 ```python
 from tlo import Simulation, Date
-from tlo.methods import examplitis
+from tlo.methods import mockitis
+
 
 def test_mockitis_simulation():
     sim = Simulation(start_date=Date(2010, 1, 1))
@@ -55,29 +56,51 @@ def test_mockitis_simulation():
     sim.simulate(end_date=Date(2028, 1, 1))
 ```
 
+## Run the mockitis test (demo)
+
+The test will fail with `NotImplementedError`!
+
 ## Start modifying the new disease module
 
 Let's set the parameters of the module:
 
 ```python
 PARAMETERS = {
-        'prob_infection': Parameter(Types.REAL, 'Probability that an uninfected individual becomes infected'),
-        'prob_cured': Parameter(Types.REAL, 'Probability that an infected individual is cured'),
+        'p_infection': Parameter(Types.REAL, 'Probability that an uninfected individual becomes infected'),
+        'p_cure': Parameter(Types.REAL, 'Probability that an infected individual is cured'),
         'initial_prevalence': Parameter(Types.REAL, 'Prevalence of the disease in the population'),
 }
 ```
 
-Set the properties of the individual this module provides:
+Set the properties of the individual this module provides. (I've added a prefix to avoid name clashes with other modules)
 
 ```python
-﻿    PROPERTIES = {
-        'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
-        'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
-        'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
-        'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
-        'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
-    }
+﻿PROPERTIES = {
+    'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
+    'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
+    'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
+    'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
+    'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
+}
 ```
+
+### read_parameters(self, data_folder)
+
+Here is where you would set any parameter values and read data files required for running the module and initialising the population.
+
+For now, let's set the parameter values directly:
+
+```python
+def read_parameters(self, data_folder):
+    self.parameters['p_infection'] = 0.01
+    self.parameters['p_cure'] = 0.01
+    self.parameters['initial_prevalence'] = 0.0
+```
+
+### initialise_population(self, population)
+
+The simulator calls this method to initialise the properties of the individual in the population _for this disease module_.
+
 
 
 
