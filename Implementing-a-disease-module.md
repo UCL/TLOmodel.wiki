@@ -17,8 +17,16 @@ git pull
 
 ## Create a new branch to implement our disease module
 
+Replace YOUR_NAME with your own name:
+
 ```sh
-git checkout -b tamuri-mockitis
+git checkout -b feature/YOUR_NAME-mockitis
+```
+
+For example, I will use:
+
+```sh
+git checkout -b feature/tamuri-mockitis
 ```
 
 ## Copy the skeleton template for modules
@@ -37,6 +45,8 @@ and
 
 ## Create a file for testing the new module
 
+You can use the command line, or create the file in your editor:
+
 ```sh
 touch tests/test_mockitis.py
 ```
@@ -44,40 +54,61 @@ touch tests/test_mockitis.py
 and add the following:
 
 ```python
+import pytest
+
 from tlo import Simulation, Date
-from tlo.methods import mockitis
+from tlo.methods import demography
+
+path = '/Users/tamuri/Downloads/Demography.xlsx'  # Edit this path so it points to your own copy of the Demography.xlsx file
+start_date = Date(2010, 1, 1)
+end_date = Date(2060, 1, 1)
+popsize = 1000
 
 
-def test_mockitis_simulation():
-    sim = Simulation(start_date=Date(2010, 1, 1))
-    mockitis_module = mockitis.Mockitis()
-    sim.register(mockitis_module)
-    sim.make_initial_population(n=500)
-    sim.simulate(end_date=Date(2028, 1, 1))
+@pytest.fixture
+def simulation():
+    sim = Simulation(start_date=start_date)
+    core_module = demography.Demography(workbook_path=path)
+    sim.register(core_module)
+    return sim
+
+
+def test_mockitis_simulation(simulation):
+    simulation.make_initial_population(n=popsize)
+    simulation.simulate(end_date=end_date)
+
+
+if __name__ == '__main__':
+    simulation = simulation()
+    test_mockitis_simulation(simulation)
 ```
+
+This provides the basic outline of the test. This test can be run both using pytest or as a standalone script, suitable for development.
 
 ## Run the mockitis test (demo)
 
-The test will fail with `NotImplementedError`!
+The file should run without error. All it will do is load the [current] demography module.
 
 ## Start modifying the new disease module
 
-Let's set the parameters of the module:
+Let's set the parameters of the module in the file mockitis.py:
 
 ```python
 PARAMETERS = {
-        'p_infection': Parameter(Types.REAL, 'Probability that an uninfected individual becomes infected'),
-        'p_cure': Parameter(Types.REAL, 'Probability that an infected individual is cured'),
-        'initial_prevalence': Parameter(Types.REAL, 'Prevalence of the disease in the population'),
+    'p_infection': Parameter(Types.REAL, 'Probability that an uninfected individual becomes infected'),
+    'p_cure': Parameter(Types.REAL, 'Probability that an infected individual is cured'),
+    'initial_prevalence': Parameter(Types.REAL, 'Prevalence of the disease in the population'),
 }
 ```
 
 Set the properties of the individual this module provides. (I've added a prefix to avoid name clashes with other modules)
 
 ```python
-﻿PROPERTIES = {
+PROPERTIES = {
     'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
-    'mi_status': Property(Types.CATEGORICAL, 'Historical status: N=never; T1=type 1; T2=type 2'),
+    'mi_status': Property(Types.CATEGORICAL,
+                          'Historical status: N=never; T1=type 1; T2=type 2; P=previously',
+                          categories=['N', 'T1', 'T2', 'P', 'NT1', 'NT2']),
     'mi_date_infected': Property(Types.DATE, 'Date of latest infection'),
     'mi_date_death': Property(Types.DATE, 'Date of death of infected individual'),
     'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
@@ -99,6 +130,32 @@ def read_parameters(self, data_folder):
     self.parameters['initial_prevalence'] = 0.0
 ```
 
+### Update the test with the new module
+
+Update `test_mockitis.py` to load and work with the new module. Add the import statement for loading mockitis:
+
+```python
+from tlo.methods import mockitis
+```
+
+Then update the `simulation()` method.
+
+```python
+@pytest.fixture
+def simulation():
+    sim = Simulation(start_date=start_date)
+    core_module = demography.Demography(workbook_path=path)
+    sim.register(core_module)
+
+    # Instantiate and add the mockitis module to the simulation
+    mockitis_module = mockitis.Mockitis()  #
+    sim.register(mockitis_module)
+
+    return sim
+```
+
+Run the test. It should fail with a 'NotImplementedError'!
+
 ### initialise_population(self, population)
 
 The simulator calls this method to initialise the properties of the individual in the population _for this disease module_.
@@ -114,11 +171,12 @@ Then we implement the `initialise_population` method:
 
 ```python
 def initialise_population(self, population):
-    """some comments...
+    """Some comments...
     """
     df = population.props   # a shortcut to the dataframe storing data for individiuals
+
     df['mi_is_infected'] = False   # default: no individuals infected
-    df['mi_status'] = 'N'   # default: never infected
+    df['mi_status'].values[:] = 'N'   # default: never infected
     df['mi_date_infected'] = pd.NaT   # default: not a time
     df['mi_date_death'] = pd.NaT   # default: not a time
     df['mi_date_cure'] = pd.NaT   # default: not a time
@@ -129,21 +187,27 @@ def initialise_population(self, population):
     df['mi_is_infected'] = np.random.choice([True, False], size=len(df), p=[initial_infected, initial_uninfected])
 
     # get all the infected individuals
-    infected_individuals = df[df.mi_is_infected].index
+    infected_count = df.mi_is_infected.sum()
 
     # date of infection of infected individuals
-    infected_years_ago = np.random.exponential(scale=5, size=len(infected_individuals))  # sample years in the past
-    infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')   # pandas requires 'timedelta' type for date calculations
+    infected_years_ago = np.random.exponential(scale=5, size=infected_count)  # sample years in the past
+    # pandas requires 'timedelta' type for date calculations
+    infected_td_ago = pd.to_timedelta(infected_years_ago, unit='y')
 
     # date of death of the infected individuals (in the future)
-    death_years_ahead = np.random.exponential(scale=1, size=len(infected_individuals))
+    death_years_ahead = np.random.exponential(scale=2, size=infected_count)
     death_td_ahead = pd.to_timedelta(death_years_ahead, unit='y')
 
     # set the properties of infected individuals
-    df.loc[infected_individuals, 'mi_status'] = 'T1'
-    df.loc[infected_individuals, 'mi_date_infected'] = self.sim.date - infected_td_ago
-    df.loc[infected_individuals, 'mi_date_death'] = self.sim.date + death_td_ahead
+    df.loc[df.mi_is_infected, 'mi_date_infected'] = self.sim.date - infected_td_ago
+    df.loc[df.mi_is_infected, 'mi_date_death'] = self.sim.date + death_td_ahead
+
+    age = population.age
+    df.loc[df.mi_is_infected & (age.years > 15), 'mi_status'] = 'T1'
+    df.loc[df.mi_is_infected & (age.years <= 15), 'mi_status'] = 'T2'
 ```
+
+Run the test again. What happens?
 
 ### initialise_simulation(self, sim)
 
@@ -151,14 +215,18 @@ Add initial events to the event queue:
 
 ```python
 def initialise_simulation(self, sim):
-    """some comments...
+    """Get ready for simulation start.
+
+    This method is called just before the main simulation loop begins, and after all
+    modules have read their parameters and the initial population has been created.
+    It is a good place to add initial events to the event queue.
     """
     # add the basic event (we will implement below)
     event = MockitisEvent(self)
     sim.schedule_event(event, sim.date + DateOffset(months=1))
 
     # add an event to log to screen
-    sim.schedule_event(MockitisLoggingEvent(self), sim.date + DateOffset(months=1))
+    sim.schedule_event(MockitisLoggingEvent(self), sim.date + DateOffset(months=6))
 
     # add the death event of infected individuals
     df = sim.population.props
@@ -169,7 +237,17 @@ def initialise_simulation(self, sim):
         self.sim.schedule_event(death_event, individual.mi_date_death)
 ```
 
-We have not implemented some of these events yet, so add them and we will implement below. You will need to import the `Event` and `IndividualScopeEventMixin` classes.
+We have not implemented some of these events yet, so add them after the `MockitisEvent` class using the implementation below. You will need to import the `Event` and `IndividualScopeEventMixin` classes at the top of the file, so your import lines should now look as follows:
+
+```python
+import pandas as pd
+import numpy as np
+
+from tlo import DateOffset, Module, Parameter, Property, Types
+from tlo.events import PopulationScopeEventMixin, RegularEvent, Event, IndividualScopeEventMixin
+```
+
+And the empty event implementations are:
 
 ```python
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
@@ -196,6 +274,8 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
         pass
 ```
 
+Run the test again.
+
 ### on_birth(self, mother, child)
 
 Called by the simulation any time an individual is born. This is where we can pass properties from mother to child. Let's imagine that there is no inheritence of this disease:
@@ -221,23 +301,26 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         """comments...
         """
         # run this event every month
-        super().__init__(module, frequency=DateOffset(months=1))
+        self.repeat = 6
+        super().__init__(module, frequency=DateOffset(months=self.repeat))
 
     def apply(self, population):
-        # print some summary statistics
+        # get some summary statistics
         df = population.props
 
         infected_total = df.mi_is_infected.sum()
         proportion_infected = infected_total / len(df)
 
-        mask = (df['mi_date_infected'] > self.sim.date - DateOffset(months=1))
+        mask = (df['mi_date_infected'] > self.sim.date - DateOffset(months=self.repeat))
         infected_in_last_month = mask.sum()
-        mask = (df['mi_date_cure'] > self.sim.date - DateOffset(months=1))
+        mask = (df['mi_date_cure'] > self.sim.date - DateOffset(months=self.repeat))
         cured_in_last_month = mask.sum()
 
         counts = {'N': 0, 'T1': 0, 'T2': 0, 'P': 0}
         counts.update(df['mi_status'].value_counts().to_dict())
         status = 'Status: { N: %(N)d; T1: %(T1)d; T2: %(T2)d; P: %(P)d }' % counts
+
+        self.module.store.append(proportion_infected)
 
         print('%s - Mockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d}; %s }' %
               (self.sim.date,
@@ -245,7 +328,7 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
                proportion_infected,
                infected_in_last_month,
                cured_in_last_month,
-               status))
+               status), flush=True)
 ```
 
 ### MockitisEvent
@@ -262,20 +345,30 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
         df = population.props
 
         # 1. get (and hold) index of currently infected and uninfected individuals
-        currently_infected = df.index[df.mi_is_infected]
-        currently_uninfected = df.index[~df.mi_is_infected]
+        currently_infected = df.index[df.mi_is_infected & df.is_alive]
+        currently_uninfected = df.index[~df.mi_is_infected & df.is_alive]
 
         # 2. handle new infections
-        new_infected = np.random.choice([True, False], size=len(currently_uninfected), p=[self.p_infection, 1 - self.p_infection])
+        now_infected = np.random.choice([True, False], size=len(currently_uninfected),
+                                        p=[self.p_infection, 1 - self.p_infection])
         # if any are infected
-        if new_infected.sum():
-            new_infected = currently_uninfected[new_infected]
-            df.loc[new_infected, 'mi_status'] = 'T2'
-            df.loc[new_infected, 'mi_date_infected'] = self.sim.date
-            df.loc[new_infected, 'mi_date_death'] = self.sim.date + pd.Timedelta(5, unit='Y')
+        if now_infected.sum():
+            infected_idx = currently_uninfected[now_infected]
+
+            df.loc[infected_idx, 'mi_date_infected'] = self.sim.date
+            df.loc[infected_idx, 'mi_date_death'] = self.sim.date + pd.Timedelta(25, unit='Y')
+            df.loc[infected_idx, 'mi_date_cure'] = pd.NaT
+            df.loc[infected_idx, 'mi_is_infected'] = True
+
+            infected_age = population.age.loc[infected_idx]
+            infected_lte_15 = infected_idx.intersection(infected_age.index[infected_age.years <= 15])
+            infected_gt_15 = infected_idx.intersection(infected_age.index[infected_age.years > 15])
+
+            df.loc[infected_gt_15, 'mi_status'] = 'NT1'
+            df.loc[infected_lte_15, 'mi_status'] = 'NT2'
 
             # schedule death events for newly infected individuals
-            for index in new_infected:
+            for index in infected_idx:
                 individual = self.sim.population[index]
                 death_event = MockitisDeathEvent(self, individual)
                 self.sim.schedule_event(death_event, individual.mi_date_death)
