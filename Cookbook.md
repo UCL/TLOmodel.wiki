@@ -1,1 +1,1 @@
-[Scratchpad](https://oasis.sandstorm.io/grain/HfjKxRqYEtJbEGugAZb8PC)
+[Ideas](https://docs.google.com/document/d/1FxeeI0c2DxVfTq4MWaOaGTxx7t8N1rJTL010zcjYJH0/edit?usp=sharing)
