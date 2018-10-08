@@ -148,7 +148,7 @@ def simulation():
     sim.register(core_module)
 
     # Instantiate and add the mockitis module to the simulation
-    mockitis_module = mockitis.Mockitis()  #
+    mockitis_module = mockitis.Mockitis()
     sim.register(mockitis_module)
 
     return sim
