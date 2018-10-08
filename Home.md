@@ -1,6 +1,7 @@
 # TLOmodel wiki
 
 [[Implementing a disease module]]
+[[Cookbook]] (wip)
 
 ## Miscellaneous
 
