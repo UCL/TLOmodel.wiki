@@ -2,6 +2,8 @@
 
 ## A regular event for individual in population
 
+An event scheduled to run every day on a given person:
+
 ```
 class MyRegularEventOnIndividual(IndividualScopeEventMixin, RegularEvent):
     def __init__(self, module, person):
@@ -11,7 +13,7 @@ class MyRegularEventOnIndividual(IndividualScopeEventMixin, RegularEvent):
         print('do something on person', person.index, 'on', self.sim.date)
 ```
 
-Adding to simulation e.g. in `initialise_simulation()`:
+Add to simulation e.g. in `initialise_simulation()`:
 
 ```
 sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual),
