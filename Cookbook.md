@@ -2,7 +2,7 @@
 
 ## A regular event for individual in population
 
-An event scheduled to run every day on a given person:
+An event scheduled to run every day on a given person. Note the order of the mixin & superclass:
 
 ```
 class MyRegularEventOnIndividual(IndividualScopeEventMixin, RegularEvent):
