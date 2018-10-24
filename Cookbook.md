@@ -11,7 +11,7 @@ class MyRegularEventOnIndividual(IndividualScopeEventMixin, RegularEvent):
         print('do something on person', person.index, 'on', self.sim.date)
 ```
 
-Adding to simulation (e.g. in `initialise_simulation()`):
+Adding to simulation e.g. in `initialise_simulation()`:
 
 ```
 sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual),
