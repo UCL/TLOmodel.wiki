@@ -61,3 +61,24 @@ random_draw = self.rng.random_sample(size=len(df))
 df['my_property'] = (df_with_prob.p_true.values < random_draw)
 ```
 
+### Assigning value from a set with given probability
+
+```python
+df = population.props
+
+# get the categories and probabilities (read from Excel file/in the code etc)
+categories = [1, 2, 3, 4]  # or categories = ['A', 'B', 'C', 'D']
+probabilities = [0.1, 0.2, 0.3, 0.4]
+
+random_choice = self.rng.choice(categories, size=len(df), p=probabilities)
+
+# if 'categories' should be treated as a plain old number or string
+df['my_category'] = random_choice
+
+# else if 'categories' should be treated as a real Pandas Categorical
+# i.e. property was set up using Types.CATEGORICAL
+df['my_category'].values[:] = random_choice
+```
+
+
+```
