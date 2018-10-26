@@ -17,12 +17,13 @@ TimedeltaIndex(['0 days 06:00:00', '0 days 12:00:00', '1 days 00:00:00',
                 '1 days 12:00:00', '2 days 00:00:00'],
                dtype='timedelta64[ns]', freq=None)
 
-# pandas cannot handle partial months or years
+# pandas cannot handle partial months
 >>> pd.to_timedelta([0.25, 0.5, 1, 1.5, 2], unit='M')
 TimedeltaIndex([ '0 days 00:00:00',  '0 days 00:00:00', '30 days 10:29:06',
                 '30 days 10:29:06', '60 days 20:58:12'],
                dtype='timedelta64[ns]', freq=None)
 
+# pandas cannot handle partial years
 >>> pd.to_timedelta([0.25, 0.5, 1, 1.5, 2], unit='Y')
 TimedeltaIndex([  '0 days 00:00:00',   '0 days 00:00:00', '365 days 05:49:12',
                 '365 days 05:49:12', '730 days 11:38:24'],
