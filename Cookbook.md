@@ -29,7 +29,7 @@ Assign `True` to all individuals at probability `p_true` (otherwise `False`)
 ```python
 df = population.prop
 random_draw = self.rng.random_sample(size=len(df))  # random sample for each person between 0 and 1
-df.loc['my_property'] = (p_true < random_draw)
+df['my_property'] = (p_true < random_draw)
 ```
 
 or randomly sample a set of rows at the given probability:
