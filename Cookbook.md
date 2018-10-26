@@ -41,6 +41,14 @@ sampled_indices = np.random.choice(df.index.values, int(len(df) * p_true))
 df.loc[sampled_indices, 'my_property'] = True
 ```
 
+You can sample a proportion of the index and set those:
+
+```python
+df = population.prop
+df['my_property'] = False
+df.loc[df.index.to_series().sample(frac=p_true).index, 'my_property'] = True
+```
+
 ### Assigning True or False at different rates based on criteria
 
 Imagine we have different rate of `my_property` being true based on sex.
