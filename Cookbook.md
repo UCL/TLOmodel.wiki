@@ -36,8 +36,8 @@ or randomly sample a set of rows at the given probability:
 
 ```python
 df = population.prop
-df.loc['my_property'] = False
+df['my_property'] = False
 sampled_indices = np.random.choice(df.index.values, int(len(df) * p_true))
-df.iloc[sample_indices, 'my_property'] = True
+df.loc[sampled_indices, 'my_property'] = True
 ```
 
