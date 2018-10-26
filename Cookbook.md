@@ -6,6 +6,30 @@
 
 Dates should be 'TimeStamp' objects and intervals should be 'Timedelta' objects.
 
+### Handle partial months and years
+
+Note: Pandas does not know how to handle partial years and months. Convert the interval to days e.g.
+
+```python
+# pandas can handle partial days
+>>> pd.to_timedelta([0.25, 0.5, 1, 1.5, 2], unit='d')
+TimedeltaIndex(['0 days 06:00:00', '0 days 12:00:00', '1 days 00:00:00',
+                '1 days 12:00:00', '2 days 00:00:00'],
+               dtype='timedelta64[ns]', freq=None)
+
+# pandas cannot handle partial months or years
+>>> pd.to_timedelta([0.25, 0.5, 1, 1.5, 2], unit='M')
+TimedeltaIndex([ '0 days 00:00:00',  '0 days 00:00:00', '30 days 10:29:06',
+                '30 days 10:29:06', '60 days 20:58:12'],
+               dtype='timedelta64[ns]', freq=None)
+
+>>> pd.to_timedelta([0.25, 0.5, 1, 1.5, 2], unit='Y')
+TimedeltaIndex([  '0 days 00:00:00',   '0 days 00:00:00', '365 days 05:49:12',
+                '365 days 05:49:12', '730 days 11:38:24'],
+               dtype='timedelta64[ns]', freq=None)
+```
+
+
 ### Adding/substracting time intervals from a data
 
 ```python
