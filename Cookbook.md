@@ -29,6 +29,17 @@ TimedeltaIndex([  '0 days 00:00:00',   '0 days 00:00:00', '365 days 05:49:12',
                dtype='timedelta64[ns]', freq=None)
 ```
 
+The way to handle this is to multiply by average number of days in months or year. For example
+
+```python
+partial_interval = pd.Series([0.25, 0.5, 1, 1.5, 2])
+
+# we want timedelta for 0.25, 0.5, 1, 1.5 etc months, we need to convert to days
+interval = pd.to_timedelta(partial_interval * 30.44, unit='d')
+
+# we want timedelta for 0.25, 0.5, 1, 1.5 etc years, we need to convert to days
+interval = pd.to_timedelta(partial_interval * 365.25, unit='d')
+```
 
 ### Adding/substracting time intervals from a data
 
