@@ -20,11 +20,11 @@ sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual)
                    sim.date + DateOffset(days=1)
 ```
 
-## How to assign values to individuals in population with a specified probability
+## Assign values to population with specified probability
 
-### Assigning True or False
+### Assigning True or False at given probability
 
-Imagine we assign `True` to all individuals at probability `p_true` (otherwise `False`)
+Assign `True` to all individuals at probability `p_true` (otherwise `False`)
 
 ```python
 df = population.prop
@@ -32,5 +32,12 @@ random_draw = self.rng.random_sample(size=len(df))  # random sample for each per
 df.loc['my_property'] = (p_true < random_draw)
 ```
 
+or randomly sample a set of rows at the given probability:
 
+```python
+df = population.prop
+df.loc['my_property'] = False
+sampled_indices = np.random.choice(df.index.values, int(len(df) * p_true))
+df.iloc[sample_indices, 'my_property'] = True
+```
 
