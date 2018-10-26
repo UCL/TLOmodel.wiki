@@ -37,9 +37,20 @@ partial_interval = pd.Series([0.25, 0.5, 1, 1.5, 2])
 
 # we want timedelta for 0.25, 0.5, 1, 1.5 etc months, we need to convert to days
 interval = pd.to_timedelta(partial_interval * 30.44, unit='d')
+print(interval)
+
+TimedeltaIndex([ '7 days 14:38:24', '15 days 05:16:48', '30 days 10:33:36',
+                '45 days 15:50:24', '60 days 21:07:12'],
+               dtype='timedelta64[ns]', freq=None)
 
 # we want timedelta for 0.25, 0.5, 1, 1.5 etc years, we need to convert to days
 interval = pd.to_timedelta(partial_interval * 365.25, unit='d')
+print(interval)
+
+TimedeltaIndex([ '91 days 07:30:00', '182 days 15:00:00', '365 days 06:00:00',
+                '547 days 21:00:00', '730 days 12:00:00'],
+               dtype='timedelta64[ns]', freq=None)
+
 ```
 
 ### Adding/substracting time intervals from a data
