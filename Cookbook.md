@@ -16,7 +16,8 @@ current_date = self.sim.date
 random_draw = np.random.exponential(scale=5, size=10)
 
 # convert these numbers into years
-random_years = pd.to_timedelta(random_draw, unit='Y')
+# valid units are: [h]ours; [d]ays; [M]onths; [y]ears
+random_years = pd.to_timedelta(random_draw, unit='y')
 
 # add to current date
 future_dates = current_date + random_years
