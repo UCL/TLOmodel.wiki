@@ -41,3 +41,17 @@ sampled_indices = np.random.choice(df.index.values, int(len(df) * p_true))
 df.loc[sampled_indices, 'my_property'] = True
 ```
 
+### Assigning True or False at different rates based on criteria
+
+Imagine we have different rate of `my_property` being true based on sex.
+
+Create a dataframe to hold the probabilities (or read from an Excel workbook), merge with the population dataframe, randomly sample numbers between 0 and 1, assign True or False:
+
+```python
+df = population.props
+prob_by_sex = pd.DataFrame(data=[('M', 0.46), ('F', 0.62)], columns=['sex', 'p_true'])
+df_with_prob = df[['sex']].merge(prob_by_sex, left_on=['sex'], right_on=['sex'], how='left')
+random_draw = self.rng.random_sample(size=len(df))
+df['my_property'] = (df_with_prob.p_true.values < random_draw)
+```
+
