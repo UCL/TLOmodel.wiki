@@ -1,5 +1,27 @@
 [Requests](https://docs.google.com/document/d/1FxeeI0c2DxVfTq4MWaOaGTxx7t8N1rJTL010zcjYJH0/edit?usp=sharing)
 
+## Date arithmetic
+
+[Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
+
+Dates should be 'TimeStamp' objects and intervals should be 'Timedelta' objects.
+
+### Adding/substracting time intervals from a data
+
+```python
+current_date = self.sim.date
+
+# sample a list of numbers from an exponential distribution
+# (remember to use self.rng in TLO code)
+random_draw = np.random.exponential(scale=5, size=10)
+
+# convert these numbers into years
+random_years = pd.to_timedelta(random_draw, unit='Y')
+
+# add to current date
+future_dates = current_date + random_years
+```
+
 ## A regular event for individual in population
 
 An event scheduled to run every day on a given person. Note the order of the mixin & superclass:
