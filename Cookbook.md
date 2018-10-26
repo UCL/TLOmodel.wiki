@@ -64,6 +64,7 @@ random_draw = np.random.exponential(scale=5, size=10)
 
 # convert these numbers into years
 # valid units are: [h]ours; [d]ays; [M]onths; [y]ears
+# REMEMBER: Pandas cannot handle fractions of months or years
 random_years = pd.to_timedelta(random_draw, unit='y')
 
 # add to current date
