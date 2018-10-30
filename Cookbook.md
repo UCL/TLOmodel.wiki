@@ -1,5 +1,7 @@
 Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVfTq4MWaOaGTxx7t8N1rJTL010zcjYJH0/edit?usp=sharing)
 
+## Table of Contents
+
 * [Date arithmetic](#date-arithmetic)
   * [Handle partial months and years](#handle-partial-months-and-years)
   * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
