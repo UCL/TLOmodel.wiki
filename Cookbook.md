@@ -6,6 +6,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Handle partial months and years](#handle-partial-months-and-years)
   * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
 * [A regular event for individual in population](#a-regular-event-for-individual-in-population)
+* [Understanding assignment by index or row offset](#understanding-assignment-by-index-or-row-offset)
 * [Assign values to population with specified probability](#assign-values-to-population-with-specified-probability
 )
   * [Assigning True or False at given probability](#assigning-true-or-false-at-given-probability)
@@ -101,6 +102,61 @@ Add to simulation e.g. in `initialise_simulation()`:
 ```
 sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual),
                    sim.date + DateOffset(days=1)
+```
+
+## Understanding assignment by index or row offset
+
+When you assign a series/column of values from one dataframe/series to another dataframe/series, Pandas will by default honour the _index_ on the collection. However, you can ignore the index by accessing the _values_ directly. Example (run in a Python console):
+
+```python
+import pandas as pd
+
+# create a dataframe with one column
+df1 = pd.DataFrame({'column_1': range(0, 5)})
+df1.index.name = 'df1_index'
+print(df1)
+
+# df1:
+#            column_1
+# df1_index
+# 0                 0
+# 1                 1
+# 2                 2
+# 3                 3
+# 4                 4
+
+df2 = pd.DataFrame({'column_2': range(10, 15)})
+df2.index.name = 'df2_index'
+df2 = df2.sort_values(by='column_2', ascending=False) # reverse the order of rows in df2
+print(df2)
+
+# notice the df2_index:
+#
+#            column_2
+# df2_index
+# 4                14
+# 3                13
+# 2                12
+# 1                11
+# 0                10
+
+# if we assign one column to another, Pandas will use the index to merge the columns
+df1['df2_col2_use_index'] = df2['column_2']
+
+# if we assign the column's values to another, Pandas will ignore the index
+df1['df2_col2_use_row_offset'] = df2['column_2'].values
+
+# note difference when assigning using index vs '.values'
+print(df1)
+
+#            column_1  df2_col2_use_index  df2_col2_use_row_offset
+# df1_index
+# 0                 0                  10                       14
+# 1                 1                  11                       13
+# 2                 2                  12                       12
+# 3                 3                  13                       11
+# 4                 4                  14                       10
+
 ```
 
 ## Assign values to population with specified probability
