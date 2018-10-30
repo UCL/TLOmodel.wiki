@@ -1,5 +1,9 @@
 [Requests](https://docs.google.com/document/d/1FxeeI0c2DxVfTq4MWaOaGTxx7t8N1rJTL010zcjYJH0/edit?usp=sharing)
 
+* [Date arithmetic](#date-arithmetic)
+  * [Handle partial months and years](#handle-partial-months-and-years)
+  * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
+
 ## Date arithmetic
 
 [Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
@@ -53,7 +57,7 @@ TimedeltaIndex([ '91 days 07:30:00', '182 days 15:00:00', '365 days 06:00:00',
 
 ```
 
-### Adding/substracting time intervals from a data
+### Adding/substracting time intervals from a date
 
 ```python
 current_date = self.sim.date
