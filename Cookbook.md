@@ -106,7 +106,7 @@ sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual)
 
 ## Understanding assignment by index or row offset
 
-When you assign a series/column of values from one dataframe/series to another dataframe/series, Pandas will by default honour the _index_ on the collection. However, you can ignore the index by accessing the _values_ directly. Example (run in a Python console):
+When you assign a series/column of values from one dataframe/series to another dataframe/series, Pandas will by default honour the _index_ on the collection. However, you can ignore the index by accessing the _values_ directly. If you notice odd assignments in your properties, check whether you're assigning using index or values. Example (run in a Python console):
 
 ```python
 import pandas as pd
