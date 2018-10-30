@@ -3,6 +3,12 @@
 * [Date arithmetic](#date-arithmetic)
   * [Handle partial months and years](#handle-partial-months-and-years)
   * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
+* [A regular event for individual in population](#a-regular-event-for-individual-in-population)
+* [Assign values to population with specified probability](#assign-values-to-population-with-specified-probability
+)
+  * [Assigning True or False at given probability](#assigning-true-or-false-at-given-probability)
+  * [Assigning True or False at different rates based on criteria](#assigning-true-or-false-at-different-rates-based-on-criteria)
+  * [Assigning value from a set with given probability](#assigning-value-from-a-set-with-given-probability)
 
 ## Date arithmetic
 
