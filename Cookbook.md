@@ -5,7 +5,9 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
 * [Date arithmetic](#date-arithmetic)
   * [Handle partial months and years](#handle-partial-months-and-years)
   * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
-* [A regular event for individual in population](#a-regular-event-for-individual-in-population)
+* [Events](#events)
+  * [A regular event for individual in population](#a-regular-event-for-individual-in-population)
+  * [Ending a regular event arbitrarily](#ending-a-regular-event)
 * [Understanding assignment by index or row offset](#understanding-assignment-by-index-or-row-offset)
 * [Assign values to population with specified probability](#assign-values-to-population-with-specified-probability
 )
@@ -84,7 +86,9 @@ random_years = pd.to_timedelta(random_draw, unit='y')
 future_dates = current_date + random_years
 ```
 
-## A regular event for individual in population
+## Events
+
+### A regular event for individual in population
 
 An event scheduled to run every day on a given person. Note the order of the mixin & superclass:
 
@@ -102,6 +106,25 @@ Add to simulation e.g. in `initialise_simulation()`:
 ```
 sim.schedule_event(MyRegularEventOnIndividual(module=self, person=an_individual),
                    sim.date + DateOffset(days=1)
+```
+
+### Ending a regular event
+
+```
+class ExampleEvent(RegularEvent, PopulationScopeEventMixin):
+    def __init__(self, module):
+        super().__init__(module, frequency=DateOffset(days=1))
+
+    def apply(self, population):
+        # this event doesn't run after 2030
+        if self.sim.date.year == 2030:
+            # the end date is today's date
+            self.end_date = self.sim.date
+            # exit the procedure
+            return
+
+        # code that does something for this event
+        print('do some work for this event')
 ```
 
 ## Understanding assignment by index or row offset
