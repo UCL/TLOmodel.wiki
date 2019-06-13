@@ -250,5 +250,6 @@ df['my_category'] = random_choice
 df['my_category'].values[:] = random_choice
 ```
 
-
+### Logging based on cumulative (TODO)
+TODO: Insert code to show how logging can be the cumulative since the last logging event
 ```
