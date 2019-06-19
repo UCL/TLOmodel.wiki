@@ -28,6 +28,15 @@ Here are some agreed design principles for when constructing a disease module.
 - The first of these events should occur on the first day of the simulation
 
 
+# Interacting with the Demography Module
+
+* Do not kill anyone! (never change the is_alive property in the population.props data frame)
+* To kill someone, run the InstantaneousDeath event for that person.
+
+`death = InstantaneousDeath(self.module, person_id, cause='Mockitis')`
+
+`self.sim.schedule_event(death, self.sim.date)`
+
 # Interacting with HealthBurden Module
 
 - Look-up the DALY weight for your disease using get_daly_weight() and store these as a variable (do not hard code)
