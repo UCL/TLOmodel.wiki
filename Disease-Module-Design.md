@@ -1,6 +1,7 @@
 Here are some agreed design principles for when constructing a disease module.
 
-# Module Development
+
+# The Process Module Development
 
 * Refer to the [checklist](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Design-Module) for developing a disease module
 
@@ -13,10 +14,24 @@ Here are some agreed design principles for when constructing a disease module.
 
 * Put all files that the module needs to run in the resources folder (and pass the resourcefilepath as an argument into the disease module)
 
-* Note that skeleton.py, mockitis.py and chronicsyndrome.py are all examples of this being  done.
+* Note that skeleton.py, mockitis.py and chronicsyndrome.py are all examples of this being done.
+
 
 # Design
 
 * Typically a disease module will be driven by a regular recurring population-level event that will instigate transmission events, progression of disease etc. 
+- The first of these events should occur on the first day of the simulation
 - This event can occur as regularly as you would like - but code the probabilities of events happening such that you can change this frequency later on.
 - Make sure that not all the things are changing on the same date.
+
+* A disease module will typically have a logging event that occurs at regular intervals to produce summary statistics for the population.
+- The first of these events should occur on the first day of the simulation
+
+# Interacting with HealthBurden Module
+- Look-up the DALY weight for your disease using get_daly_weight() and store these as a variable (do not hard code)
+- The report_daly_values() method will be called every month: report the daly weights for each alive persons during the previous month.
+
+# Interacting with the HealthSystem Module
+- All HSI events must be named like: HSI_<Module_Name>_Description_Of_What_Happens_In_The_Event()
+- There may be many HSI Events, and some of these may be used by several disease modules. 
+- HSI Events do not have to 'owned' by any particular module
