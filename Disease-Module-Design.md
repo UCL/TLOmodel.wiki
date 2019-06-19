@@ -1,0 +1,1 @@
+Here are some agreed design principles for when constructing a disease module
