@@ -15,9 +15,8 @@ Here are some agreed design principles for when constructing a disease module.
 
 * Note that skeleton.py, mockitis.py and chronicsyndrome.py are all examples of this being  done.
 
-# Useful guides - overall design
+# Design
 
 * Typically a disease module will be driven by a regular recurring population-level event that will instigate transmission events, progression of disease etc. 
 - This event can occur as regularly as you would like - but code the probabilities of events happening such that you can change this frequency later on.
 - Make sure that not all the things are changing on the same date.
-
