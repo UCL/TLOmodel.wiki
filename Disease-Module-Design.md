@@ -27,11 +27,15 @@ Here are some agreed design principles for when constructing a disease module.
 * A disease module will typically have a logging event that occurs at regular intervals to produce summary statistics for the population.
 - The first of these events should occur on the first day of the simulation
 
+
 # Interacting with HealthBurden Module
+
 - Look-up the DALY weight for your disease using get_daly_weight() and store these as a variable (do not hard code)
 - The report_daly_values() method will be called every month: report the daly weights for each alive persons during the previous month.
 
+
 # Interacting with the HealthSystem Module
+
 - All HSI events must be named like: HSI_<Module_Name>_Description_Of_What_Happens_In_The_Event()
 - There may be many HSI Events, and some of these may be used by several disease modules. 
 - HSI Events do not have to 'owned' by any particular module
