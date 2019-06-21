@@ -48,3 +48,15 @@ Here are some agreed design principles for when constructing a disease module.
 - All HSI events must be named like: HSI_<Module_Name>_Description_Of_What_Happens_In_The_Event()
 - There may be many HSI Events, and some of these may be used by several disease modules. 
 - HSI Events do not have to 'owned' by any particular module
+
+
+# Want to associate a probability of something happening to each person based on their characteristics
+*To discuss*
+- Method One: Merge from a wide-format frame. To complete
+- Method Two: Multi-overlaid Masks. To complete
+
+# Capturing An Acute Episode Ending at a definite time in the Future
+*To discuss*
+# 1) code in a start and end stat for last dynsry episode... rather than a current status and just see if  start <= self.sim.date < end is true to get current status
+# 2) code in just an end_date, and at this momment see if self.sim.date > end_date and update status accordingly
+# 3) schedule an event for this person at the right date 'EndDysntryEpisode' which just changes their current status
