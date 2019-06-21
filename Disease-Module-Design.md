@@ -57,6 +57,6 @@ Here are some agreed design principles for when constructing a disease module.
 
 # Capturing An Acute Episode Ending at a definite time in the Future
 *To discuss*
-# 1) code in a start and end stat for last dynsry episode... rather than a current status and just see if  start <= self.sim.date < end is true to get current status
-# 2) code in just an end_date, and at this momment see if self.sim.date > end_date and update status accordingly
-# 3) schedule an event for this person at the right date 'EndDysntryEpisode' which just changes their current status
+1) code in a start and end stat for last dynsry episode... rather than a current status and just see if  start <= self.sim.date < end is true to get current status
+2) code in just an end_date, and at this momment see if self.sim.date > end_date and update status accordingly
+3) schedule an event for this person at the right date 'EndDysntryEpisode' which just changes their current status
