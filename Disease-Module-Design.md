@@ -19,7 +19,7 @@ Here are some agreed design principles for when constructing a disease module.
 
 # Design
 
-* Typically a disease module will be driven by a regular recurring population-level event that will instigate transmission events, progression of disease etc. 
+* Typically a disease module will be driven by a regular recurring population-level event that will instigate transmission events, progression of disease etc: Call this event 'YourDisease_Poll'
 - The first of these events should occur on the first day of the simulation
 - This event can occur as regularly as you would like - but code the probabilities of events happening such that you can change this frequency later on.
 - Make sure that not all the things are changing on the same date.
