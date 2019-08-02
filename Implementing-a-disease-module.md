@@ -202,9 +202,8 @@ def initialise_population(self, population):
     df.loc[df.mi_is_infected, 'mi_date_infected'] = self.sim.date - infected_td_ago
     df.loc[df.mi_is_infected, 'mi_date_death'] = self.sim.date + death_td_ahead
 
-    age = population.age
-    df.loc[df.mi_is_infected & (age.years > 15), 'mi_status'] = 'T1'
-    df.loc[df.mi_is_infected & (age.years <= 15), 'mi_status'] = 'T2'
+    df.loc[df.mi_is_infected & df.age_years > 15, 'mi_status'] = 'T1'
+    df.loc[df.mi_is_infected & df.age_years <= 15, 'mi_status'] = 'T2'
 ```
 
 Run the test again. What happens?
@@ -300,8 +299,8 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         """comments...
         """
-        # run this event every month
-        self.repeat = 6
+        # run this event every year
+        self.repeat = 12
         super().__init__(module, frequency=DateOffset(months=self.repeat))
 
     def apply(self, population):
@@ -360,7 +359,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[infected_idx, 'mi_date_cure'] = pd.NaT
             df.loc[infected_idx, 'mi_is_infected'] = True
 
-            infected_age = population.age.loc[infected_idx]
+            infected_age = df.age_years.loc[infected_idx]
             infected_lte_15 = infected_idx.intersection(infected_age.index[infected_age.years <= 15])
             infected_gt_15 = infected_idx.intersection(infected_age.index[infected_age.years > 15])
 
@@ -368,10 +367,10 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[infected_lte_15, 'mi_status'] = 'NT2'
 
             # schedule death events for newly infected individuals
-            for index in infected_idx:
+            for person_index in infected_idx:
                 individual = self.sim.population[index]
-                death_event = MockitisDeathEvent(self, individual)
-                self.sim.schedule_event(death_event, individual.mi_date_death)
+                death_event = MockitisDeathEvent(self, person_index)
+                self.sim.schedule_event(death_event, df.at[person_index, 'mi_date_death'])
 
         # 3. handle cures
         cured = np.random.choice([True, False], size=len(currently_infected), p=[self.p_cure, 1 - self.p_cure])
@@ -391,6 +390,13 @@ class MockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
 
-    def apply(self, individual):
-        pass
+    def apply(self, person_id):
+        df = self.sim.population.props  # shortcut to the dataframe
+
+        # Apply checks to ensure that this death should occur
+        if df.at[person_id, 'mi_status'] == 'C':
+
+            # Fire the centralised death event:
+            death = InstantaneousDeath(self.module, person_id, cause='Mockitis')
+            self.sim.schedule_event(death, self.sim.date)
 ```
