@@ -384,7 +384,19 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[cured, 'mi_date_cure'] = self.sim.date
 ```
 
-### MockitisDeathEvent (to do!)
+### MockitisDeathEvent
+
+Here we are using the `InstantaneousDeath` class, so the imports at the top of the file should be as follows 
+```python
+import numpy as np
+import pandas as pd
+
+from tlo import DateOffset, Module, Parameter, Property, Types
+from tlo.events import Event, IndividualScopeEventMixin, PopulationScopeEventMixin, RegularEvent
+from tlo.methods.demography import InstantaneousDeath
+```
+
+Now we create a Death Event 
 
 ```python
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
