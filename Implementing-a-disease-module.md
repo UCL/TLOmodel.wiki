@@ -130,7 +130,7 @@ def read_parameters(self, data_folder):
     """
     self.parameters['p_infection'] = 0.01
     self.parameters['p_cure'] = 0.01
-    self.parameters['initial_prevalence'] = 0.0
+    self.parameters['initial_prevalence'] = 0.01
 ```
 
 ### Update the test with the new module
