@@ -205,8 +205,8 @@ def initialise_population(self, population):
     df.loc[df.mi_is_infected, 'mi_date_infected'] = self.sim.date - infected_td_ago
     df.loc[df.mi_is_infected, 'mi_date_death'] = self.sim.date + death_td_ahead
 
-    df.loc[df.mi_is_infected & df.age_years > 15, 'mi_status'] = 'T1'
-    df.loc[df.mi_is_infected & df.age_years <= 15, 'mi_status'] = 'T2'
+    df.loc[df.mi_is_infected & (df.age_years > 15), 'mi_status'] = 'T1'
+    df.loc[df.mi_is_infected & (df.age_years <= 15), 'mi_status'] = 'T2'
 ```
 
 Run the test again. What happens?
@@ -362,10 +362,8 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[infected_idx, 'mi_date_cure'] = pd.NaT
             df.loc[infected_idx, 'mi_is_infected'] = True
 
-            infected_age = df.age_years.loc[infected_idx]
-            infected_lte_15 = infected_idx.intersection(infected_age.index[infected_age.years <= 15])
-            infected_gt_15 = infected_idx.intersection(infected_age.index[infected_age.years > 15])
-
+            infected_lte_15 = df.index[df.age_years <= 15].intersection(infected_idx)
+            infected_gt_15 = df.index[df.age_years > 15].intersection(infected_idx)
             df.loc[infected_gt_15, 'mi_status'] = 'NT1'
             df.loc[infected_lte_15, 'mi_status'] = 'NT2'
 
