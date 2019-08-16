@@ -14,7 +14,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Assigning True or False at given probability](#assigning-true-or-false-at-given-probability)
   * [Assigning True or False at different rates based on criteria](#assigning-true-or-false-at-different-rates-based-on-criteria)
   * [Assigning value from a set with given probability](#assigning-value-from-a-set-with-given-probability)
-
+* [Transitioning between multiple states based on probability for each transition](#transitioning-between-multiple-states-based-on-probability-for-each-transition)
 ## Date arithmetic
 
 [Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
@@ -248,6 +248,46 @@ df['my_category'] = random_choice
 # else if 'categories' should be treated as a real Pandas Categorical
 # i.e. property was set up using Types.CATEGORICAL
 df['my_category'].values[:] = random_choice
+```
+## Transitioning between multiple states based on probability for each transition
+
+A utility function (`transition_states`) can carry out all transitions based on  probability matrix for each transition from one state to another. 
+
+```python
+# import the util module to be able to use the transition_states function
+from tlo import util
+
+# create a probability matrix, each original state's probabilities should sum to 1
+disease_states = ['a', 'b', 'c', 'd'] # or disease_states = [1, 2, 3, 4]
+prob_matrix = pd.DataFrame(columns=disease_states, index=disease_states)
+# when writing the prob_matrix['a'] is the original state  
+# values in the list are probability for new states in the same order
+#                   a    b    c    d
+prob_matrix['a'] = [0.9, 0.1, 0.0, 0.0]
+prob_matrix['b'] = [0.2, 0.2, 0.6, 0.0]
+prob_matrix['c'] = [0.0, 0.2, 0.6, 0.2]
+prob_matrix['d'] = [0.0, 0.0, 0.3, 0.7]
+
+# when viewed, columns are the original state, rows/indexes are the new_states
+prob_matrix
+```
+  ' | *a* | *b* | *c* | *d*
+ -- |  -- |  -- |  -- |  --
+*a* | 0.9 | 0.2 | 0.0 | 0.0
+*b* | 0.1 | 0.2 | 0.2 | 0.0
+*c* | 0.0 | 0.6 | 0.6 | 0.3
+*d* | 0.0 | 0.0 | 0.2 | 0.7
+
+```python
+df = population.props
+
+# States can only change if the individual is alive and is over 16
+changeable_states = df.loc[df.is_alive & (df.age_years > 16), 'disease_state']
+# transition the changeable states based on the probability matrix, passing in the rng
+new_states = util.transition_states(changeable_states, prob_matrix, self.rng)
+# update the DataFrame with the new states
+df.disease_state.update(new_states)
+
 ```
 
 ### Logging based on cumulative (TODO)
