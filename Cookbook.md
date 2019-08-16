@@ -279,8 +279,6 @@ prob_matrix
 *d* | 0.0 | 0.0 | 0.2 | 0.7
 
 ```python
-df = population.props
-
 # States can only change if the individual is alive and is over 16
 changeable_states = df.loc[df.is_alive & (df.age_years > 16), 'disease_state']
 # transition the changeable states based on the probability matrix, passing in the rng
