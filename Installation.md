@@ -6,14 +6,14 @@ the TLO project. Whilst we currently only have mac setup, windows and linux step
 
 ## Shared steps
 
-### Sign up for a free license for PyCharm (images/installation/and other IntelliJ products) 
+### Sign up for a free license for PyCharm (and other IntelliJ products) 
 
-- Navigate to <https://account.jetbrains.com/login> and create an account or sign up,
+- Navigate to <https://account.jetbrains.com/login> and sign in or create an account,
 making sure to click the verify email link
 - Once logged in, navigate to <https://www.jetbrains.com/student/> to get a staff/student license,
 scrolling down the page to the `Apply Now` button. Most likely using your university email and 
 a picture of your university ID card. The process should take a couple of days. In the meantime you
-can use an evaluation version of pycharm
+can use the professional version of pycharm as a trial evaluation. 
 
 ## Mac installation
 
@@ -35,7 +35,7 @@ button underneath the Python 3.x version.
 `Skip Remaining and Set Defaults` ![Pycharm defaults](images/installation/pycharm_defaults.png)
 - A License Activation window will open, if you already have a license then enter in your login details
 that you created your IntelliJ/PyCharm account with, otherwise click `evaluate for free` 
-(You can activate Pycharm later by going to the Menu bar `Help` > `Register`)
+(You can activate PyCharm later by going to the Menu bar `Help` > `Register`)
 ![PyCharm activate](images/installation/pycharm_activate.png)
 
 ### 3. Set up the TLOmodel in PyCharm
