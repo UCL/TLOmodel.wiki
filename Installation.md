@@ -28,7 +28,7 @@ button underneath the Python 3.x version.
 
 - Navigate to <https://www.jetbrains.com/pycharm/download/>
 - Click the `Download` button underneath the Professional version 
-![Pycharm download](images/installation/pycharm_download.png){:width="480px"}
+![Pycharm download](images/installation/pycharm_download.png)
 - Open the image and drag PyCharm into your Applications Folder 
 ![Pycharm install](images/installation/pycharm_install.png)
 - Open PyCharm.app from your Applications folder, accepting the user agreement and clicking 
