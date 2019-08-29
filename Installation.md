@@ -53,6 +53,10 @@ then click on the `clone` button ![TLO repo](images/installation/tlo_repo.png)
 - Click on the settings cog on the right and select `Add...`
 - Select `Conda environment` from the left hand panel, and set the Python Version to `3.6`,
 then click `OK`. ![Add conda env](images/installation/add_condaenv.png)
+- In the Preferences window there will be a green circle button that is highlighted, click it
+to remove the highlighting and then click `Apply` 
+(this will now install packages using pip, not conda). 
+![remove conda package manager](images/installation/remove_conda_management.png)
 - Still in the Preferences window, navigate to `Tools` > `Python Integrated Tools` 
   - Set the `Package requirements file` to be TLOmodel/requirements.dev.txt by clicking on 
   the folder icon and browsing for the file.  
