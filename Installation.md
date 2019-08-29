@@ -21,14 +21,14 @@ can use the professional version of pycharm as a trial evaluation.
 
 - Navigate to <https://www.anaconda.com/distribution/#download-section> and click on the `Download`
 button underneath the Python 3.x version. 
-![Anaconda download](images/installation/images/installation/anaconda_download.png)
+![Anaconda download](images/installation/anaconda_download.png)
 - Run the installer, clicking continue and accept as required, using the default settings
 
 ### 2. Install and set up PyCharm
 
 - Navigate to <https://www.jetbrains.com/pycharm/download/>
 - Click the `Download` button underneath the Professional version 
-![Pycharm download](images/installation/pycharm_download.png)
+![Pycharm download](images/installation/pycharm_download.png){:width="480px"}
 - Open the image and drag PyCharm into your Applications Folder 
 ![Pycharm install](images/installation/pycharm_install.png)
 - Open PyCharm.app from your Applications folder, accepting the user agreement and clicking 
