@@ -1,7 +1,4 @@
-## Last Update: 28th September 2019
-
 ### Phase I
-
 1.	Confirm the definition of the disease the sequalae and associated interventions that are within scope for the TLO Model, with reference to the Malawi EHP and the DCP3.
 2.	Identify others who are working in related or adjacent areas and confirm the slack channel that will be used for all discussion and documents regarding this module.
 3.	Search for and review research articles relating to the disease generally, internationally (preferable original publications of major findings, ‘review articles’ and the DCP3 chapters as a backup) and in the context of Malawi and the region more broadly (typically research articles).
@@ -22,8 +19,7 @@ d.	Is every intervention in the EHP and DCP3 included here?
 e.	Is this consistent with the Malawi Treatment guidelines document?
 8.	Once agreed, proceed to Phase II.
 
-**Phase II**
-
+### Phase II
 9.	As feasible and appropriate, conduct data analyses, collate data and/or review literature in order to fully specify and parameterise the model. 
 10.	Format the input data/parameters into a format will be suitable for direct read-in by the Model Code. (Typically this will be a ‘long list’ format or table format inside the excel workbook.)
 11.	Assemble the model diagram, all the parameters values in the excel workbook, following the ‘Method Template’ file ([template download here](https://www.dropbox.com/s/x91eg5ukqr7d6i9/Method Template 20180705.xlsx?dl=0)).
@@ -51,8 +47,7 @@ f.	File your methods documents in the dropbox in ‘\04 – Methods Repository�
 g.	Proceed to Phase III.
 
 
-**Phase III**
-
+### Phase III
 18.	Decide how this module will be coded in the python framework. Consult with team members and look and what others have done.
 19.	Start a new branch off master and develop your code:
 a.	Following the latest version of [skeleton.py](https://github.com/UCL/TLOmodel/blob/master/src/tlo/methods/skeleton.py) and refer to the Wiki for how to interact with other parts of the framework and stylistic conventions 
