@@ -64,6 +64,9 @@ c.	Demonstrate that interventions have the right effect
 d.	Test that null scenarios make sense.
 22.	Consider having a further consultation with the technical expert in Malawi that will focus on examining the model outputs.
 23.	Confirm that methods write up and the content of the methods template exactly reflect the final version of the code.
+
+### Finalisation
+24.   Prepare the code for the pull request (see [Pre-PR Checklist](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist))
 24.	Ask PI’s to review the code.
 25.	Submit a PULL REQUEST
 26.	Conduct any follow-up (e.g. if coding style needs to be changed, or some checks fails). 
