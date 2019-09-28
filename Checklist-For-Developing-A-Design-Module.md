@@ -1,5 +1,3 @@
-# Checklist for Completing a Disease Module
-
 ## Last Update: 28th September 2019
 
 ### Phase I
