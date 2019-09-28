@@ -1,27 +1,34 @@
 ### Things To Do Before Submitting a Pull Request
 
-1. Check that all the usual naming conventions have been used
+1. Check that all the usual [naming conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used.
 
-2. Check that extensive comments are made throughout - including:
-* docstrings at the top of each module definition
-* each definition of a function
-* throughout at each piece of logic
-* throughout the pytests
+2. Check that files are in all the right places:
+    * main module definition in _/src/tlo/methods/_
+    * resource files in _/resources/_
+    * pytest in _/tests/_
+    * analysis scripts in _/src/tlo/analysis_ [and this should expect to be run from '\']
 
-3. Check that the latest version of master has been merged into the branch
+3. Check that extensive comments are made throughout - including:
+    * docstrings at the top of each module definition
+    * each definition
+    * throughout at each piece of logic
+    * throughout the pytests
 
-4. Check that the minimum set of pytests are included
+4. Check that the latest version of master has been merged into the branch
 
-5. Check that the entire set of pytests run (from all the modules in master)
+5. Check that the minimum set of pytests are included:
+   * one test 
 
-6. Check that the formatting of the code is correct (check with flake8)
+6. Check that the entire set of pytests run (from all the modules in master)
 
-7. Only include in the branch files that have changed. Include comments in the PR to explain what changes have occurred to any ResourceFiles.
+7. Check that the formatting of the code is correct (check with flake8)
 
-8. Check that document is placed in the methods repository on dropbox
+8. Only include in the branch the files that have changed. Include comments in the PR to explain what changes have occurred to any ResourceFiles.
 
-9. Explain what this PR represents in the comments.
+9. Check that document is placed in the methods repository on dropbox
+
+10. Explain what this PR represents in the comments.
 
 And....
 
-10. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
+11. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
