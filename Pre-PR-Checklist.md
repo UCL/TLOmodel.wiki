@@ -1,6 +1,6 @@
 ### Things To Do Before Submitting a Pull Request
 
-1. Check that all the usual [naming conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used.
+1. Check that all the usual [coding conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used.
 
 2. Check that files are in all the right places:
     * main module definition in _/src/tlo/methods/_
