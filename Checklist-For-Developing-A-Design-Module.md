@@ -9,7 +9,7 @@ b.	Symptoms, and these will maps to QALY weights and propensity to seek care
 c.	Proximal Causal Factors and the level of evidence for these (remember that we set a high bar) – distinguishing between which factors are already included in the model by modules and which would be new.
 d.	Any underlying factors that have been found to be associated with this disease: will the model capture such indirect effects and if not is it important ?
 e.	Strategies for parameterisation of each parameter value.
-f.	Is this going to be arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi standard treatment guidelines 2015.pdf?dl=0), or failing that, international treatment guidelines. [link](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi standard treatment guidelines 2015.pdf?dl=0)
+f.	Is this going to be arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0), or failing that, international treatment guidelines. 
 6.	Consult the high level design decisions [document](https://github.com/UCL/TLOmodel/wiki/Disease-Module-Design) and pose any questions.
 7.	Propose this model design the TLO MODEL TEAM. Be prepared for the following questions:
 a.	Is the evidence strong enough to assume a causal association between X and Y?
@@ -22,7 +22,7 @@ e.	Is this consistent with the Malawi Treatment guidelines document?
 ### Phase II
 9.	As feasible and appropriate, conduct data analyses, collate data and/or review literature in order to fully specify and parameterise the model. 
 10.	Format the input data/parameters into a format will be suitable for direct read-in by the Model Code. (Typically this will be a ‘long list’ format or table format inside the excel workbook.)
-11.	Assemble the model diagram, all the parameters values in the excel workbook, following the ‘Method Template’ file ([template download here](https://www.dropbox.com/s/x91eg5ukqr7d6i9/Method Template 20180705.xlsx?dl=0)).
+11.	Assemble the model diagram, all the parameters values in the excel workbook, following the ‘Method Template’ file ([template download here](https://www.dropbox.com/s/x91eg5ukqr7d6i9/Method%20Template%2020180705.xlsx?dl=0)).
 12.	Confirm how this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work.
 13.	Propose the property names that this module will ‘address’ (created by others and read by this module) and ‘own’ (created and managed by this module):
 a.	Record properties this module will ‘own’ in the Master Directory of Methods.
@@ -32,7 +32,7 @@ c.	include a reflection on what the biggest limitations are in the module;
 d.	list out any modifications that will need to made in the future when any other modules have been completed.
 15.	Arrange (via colleagues in York) for an expert in Malawi to review what you have proposed
 a.	Look for an expert (See [this list](https://docs.google.com/spreadsheets/d/1n4hkHMTw3-tccxr6EH19kUYxnFdwyFCCRA7FmQvuhok/edit#gid=0) of proposed persons so far).
-b.	Edit [this](https://www.dropbox.com/s/m4n0sqdozh6lme1/TLO Malawi clinical specialists letter.docx?dl=0) template letter accordingly.
+b.	Edit [this](https://www.dropbox.com/s/m4n0sqdozh6lme1/TLO%20Malawi%20clinical%20specialists%20letter.docx?dl=0) template letter accordingly.
 c.	Arrange for TLO PI’s to send out invitation letter on our behalf.
 d.	Arrange a meeting (TC) with the expert (with help of York admin team if helpful) and talk them through the design. Ask questions about your proposed abstraction of the disease and the interventions as they relate to the Malawian context.
 e.	Log their contact details as part of the Methods template.
@@ -68,4 +68,3 @@ d.	Test that null scenarios make sense.
 25.	Submit a PULL REQUEST
 26.	Conduct any follow-up (e.g. if coding style needs to be changed, or some checks fails). 
 27.	Inform all persons involved that the module has been completed.
-
