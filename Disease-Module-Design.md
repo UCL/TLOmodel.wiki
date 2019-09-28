@@ -4,7 +4,7 @@ Here are some agreed design principles for when constructing a disease module.
 # The Process Module Development
 
 * Refer to the [checklist](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Design-Module) for developing a disease module
-
+* The main coding conventions are detailed in [skeleton.py](https://github.com/UCL/TLOmodel/blob/master/src/tlo/methods/skeleton.py) - these are additional conventions that have been agreed that cannot be represented in that file
 
 # Basic Formatting and Management
 
