@@ -9,7 +9,7 @@ b.	Symptoms, and these will maps to QALY weights and propensity to seek care
 c.	Proximal Causal Factors and the level of evidence for these (remember that we set a high bar) – distinguishing between which factors are already included in the model by modules and which would be new.
 d.	Any underlying factors that have been found to be associated with this disease: will the model capture such indirect effects and if not is it important ?
 e.	Strategies for parameterisation of each parameter value.
-f.	Is this going to be arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi standard treatment guidelines 2015.pdf?dl=0), or failing that, international treatment guidelines.
+f.	Is this going to be arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi standard treatment guidelines 2015.pdf?dl=0), or failing that, international treatment guidelines. [link](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi standard treatment guidelines 2015.pdf?dl=0)
 6.	Consult the high level design decisions [document](https://github.com/UCL/TLOmodel/wiki/Disease-Module-Design) and pose any questions.
 7.	Propose this model design the TLO MODEL TEAM. Be prepared for the following questions:
 a.	Is the evidence strong enough to assume a causal association between X and Y?
