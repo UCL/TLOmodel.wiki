@@ -19,3 +19,9 @@
 7. Only include in the branch files that have changed. Include comments in the PR to explain what changes have occurred to any ResourceFiles.
 
 8. Check that document is placed in the methods repository on dropbox
+
+9. Explain what this PR represents in the comments.
+
+And....
+
+10. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
