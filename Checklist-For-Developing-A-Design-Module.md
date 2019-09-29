@@ -1,73 +1,95 @@
-### Phase I
-1. Confirm the definition of the disease the sequalae and associated interventions that are within scope for the TLO Model, with reference to the Malawi EHP and the DCP3.
-2.	Identify others who are working in related or adjacent areas and confirm the slack channel that will be used for all discussion and documents regarding this module.
-3.	Search for and review research articles relating to the disease generally, internationally (preferable original publications of major findings, ‘review articles’ and the DCP3 chapters as a backup) and in the context of Malawi and the region more broadly (typically research articles).
-4.	Discussion with team (especially Wingston) about data that is available in Malawi on this topic. Identify and list data sources which are likely to include information on one or more of prevalence, incidence and risk factors for the disease.
-5.	Design how this disease will be represented in the model. Consider:
-a.	Stages of disease and progression between these, if appropriate.
-b.	Symptoms, and these will maps to QALY weights and propensity to seek care
-c.	Proximal Causal Factors and the level of evidence for these (remember that we set a high bar) – distinguishing between which factors are already included in the model by modules and which would be new.
-d.	Any underlying factors that have been found to be associated with this disease: will the model capture such indirect effects and if not is it important ?
-e.	Strategies for parameterisation of each parameter value.
-f.	Is this going to be arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0), or failing that, international treatment guidelines. 
-6.	Consult the high level design decisions [document](https://github.com/UCL/TLOmodel/wiki/Disease-Module-Design) and pose any questions.
-7.	Propose this model design the TLO MODEL TEAM. Be prepared for the following questions:
-a.	Is the evidence strong enough to assume a causal association between X and Y?
-b.	Why is intervention X not included?
-c.	I have heard that X causes Y but it’s not shown here: why not?
-d.	Is every intervention in the EHP and DCP3 included here?
-e.	Is this consistent with the Malawi Treatment guidelines document?
-8.	Once agreed, proceed to Phase II.
+### Phase 1: Initial Design
+1.1. Confirm the definition of the disease, the sequalae and associated interventions that are within scope for the TLO Model:
+   - Look up the Malawi EHP and the DCP3
+   - Consult Alison
+1.2. Identify others who are working in related or adjacent areas and find/create the slack channel that will be used for all discussion and documents regarding this module.
+1.3. Search for and review research articles relating to the disease (preferable original publications of major findings, famous review articles and the DCP3 chapters).
+1.4. Discussion with team (especially Wingston) about data that is available in Malawi on this topic. Identify data sources which are likely to include information on aspects such as prevalence, incidence and risk factors for the disease.
+1.5. Design how this disease will be represented in the model. Consider:
+   - Stages of disease and progression between these, if appropriate;
+   - Symptoms, and these will maps to DALY weights and propensity to seek care;
+   - Proximal Causal Factors (remember that we set a high bar for evidence for a causal association) and work out which of these factors are already in the model;
+   - Note any underlying factors that have been found to be associated with this disease (will the model capture such indirect effects and, if not, how is that justified?);
+   - Strategies for parameterisation of each parameter value;
+   - Define what a succesful calibration will look like. (what do we want to ensure the model properly captures);
+   - Are the interventions arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0), or failing that, international treatment guidelines. 
+   - What is the flow of Health System Interaction events, health care seeking, and how 'squeezing' will affect these.
+   - How this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work.
+1.6. Consult the high level design decisions [document](https://www.dropbox.com/s/av9don4c01tqq28/Design%20Decisions.docx?dl=0) and pose any questions if needed.
+1.7. Write up an outline draft of the Methods Write-up (a Word document)
+1.8. Propose this model design to PI's and Alison and the whole TLO Team.
 
-### Phase II
-9.	As feasible and appropriate, conduct data analyses, collate data and/or review literature in order to fully specify and parameterise the model. 
-10.	Format the input data/parameters into a format will be suitable for direct read-in by the Model Code. (Typically this will be a ‘long list’ format or table format inside the excel workbook.)
-11.	Assemble the model diagram, all the parameters values in the excel workbook, following the ‘Method Template’ file ([template download here](https://www.dropbox.com/s/x91eg5ukqr7d6i9/Method%20Template%2020180705.xlsx?dl=0)).
-12.	Confirm how this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work.
-13.	Propose the property names that this module will ‘address’ (created by others and read by this module) and ‘own’ (created and managed by this module):
-a.	Record properties this module will ‘own’ in the Master Directory of Methods.
-14.	Include a draft narrative description of the method (the completeness and formal tone of which would be suitable to be included in a final technical appendix of the whole model). This must:
-b.	be fully referenced;
-c.	include a reflection on what the biggest limitations are in the module;
-d.	list out any modifications that will need to made in the future when any other modules have been completed.
-15.	Arrange (via colleagues in York) for an expert in Malawi to review what you have proposed
-a.	Look for an expert (See [this list](https://docs.google.com/spreadsheets/d/1n4hkHMTw3-tccxr6EH19kUYxnFdwyFCCRA7FmQvuhok/edit#gid=0) of proposed persons so far).
-b.	Edit [this](https://www.dropbox.com/s/m4n0sqdozh6lme1/TLO%20Malawi%20clinical%20specialists%20letter.docx?dl=0) template letter accordingly.
-c.	Arrange for TLO PI’s to send out invitation letter on our behalf.
-d.	Arrange a meeting (TC) with the expert (with help of York admin team if helpful) and talk them through the design. Ask questions about your proposed abstraction of the disease and the interventions as they relate to the Malawian context.
-e.	Log their contact details as part of the Methods template.
-16.	Review by TLO TEAM. Be prepared for the following questions:
-a.	Is this what really happens in Malawi?
-b.	Is there duplication of a property with other modules?
-c.	Is the understanding/use of each shared property  the same in your module as in other modules?  (ie. make sure you have resolved any inconsistencies directly with the developer of the other relevant module).
-d.	Have you determined how your properties will be populated at on_birth()?
-e.	How will this module initiate its properties  at the beginning of the simulation?
-17.	Once agreed:
-f.	File your methods documents in the dropbox in ‘\04 – Methods Repository’ (NB. This is for final and clean methods documents, not for general working files)
-g.	Proceed to Phase III.
+### Phase 2: Full Design
+2.1. Conduct any necessary data analyses, collation of data and/or reviews of literature in order to fully specify and parameterise the model. 
+2.2. Reformat the input data/parameters so as to be suitable for direct read-in by the Model Code (call these: 'ResourceFile_'). 
+   - Polished files reproducing this from a raw file (stored on dropbox) to the 'resource file' are to be stored in the repo (/src/scripts/data file processing/ [filename prefix 'formatting_']).
+   - NB. It is OK for these files to either be a set of .csv files or as sheets within an Excel workbook.
+2.3  Do the same reformatting for any data to which that the model output will be compared.  
+2.4. Produce a complete and updated version of the 'Methods Write-up'. This must
+   - have the completeness and formal tone of which would be suitable to be included in a final technical appendix of the whole model;
+   - be fully referenced;
+   - at the top clearly and precisely define the scope of the disease, sequelae and interventions that are covered;
+   - where necessary, design decisions should be justified and defended;
+   - include a diagram explaining the causal influence of factors;
+   - include other diagrams as necessary to understand the progression between disease states;
+   - include diagrams that explain the flow of persons through health systems interactions in the course of the provision of treatments;
+   - include tables listing parameter values and justifications/sources;
+   - have placeholders showing the data/indicators to which the model will be matched;
+   - include a specific section  ('Limitations') reflection on what the biggest limitations are in the module;
+   - include a specific section ('Outstanding Issues') that list any modifications that will need to made in the future when any other modules have been completed;
+   - have placeholder section for contributors to this disease module.
 
+### Phase 3: Review
+3.1 Prepare for review.
+   - Check that the 'Methods Write-up' contains within it full information relating to the questions noted in step (1.5) above.
+   - Check that you the documents is able to satisfy the following questions:
+      - Is this what really happens in Malawi?
+      - Is there duplication of a property with other modules?
+      - Is the understanding/use of each shared property  the same in your module as in other modules?  (ie. make sure you have resolved any inconsistencies directly with the developer of the other relevant module).
+      - Have you determined how your properties will be populated at on_birth()?
+      - How will this module initiate its properties  at the beginning of the simulation?
+      - Is the evidence strong enough to assume a causal association between X and Y?
+      - Why is intervention X not included?
+      - I have heard that X causes Y but it’s not shown here: why not?
+      - Is every intervention in the EHP and DCP3 included here?
+      - Is this consistent with the Malawi Treatment guidelines document?  
+3.2. Contact Alison and ask for her initial review of the proposed module design (send her the 'Methods Write-up')
+3.3. Arrange (via colleagues in York) for an expert in Malawi to review what you have proposed
+   - Look for an expert (See [this list](https://docs.google.com/spreadsheets/d/1n4hkHMTw3-tccxr6EH19kUYxnFdwyFCCRA7FmQvuhok/edit#gid=0) of proposed persons so far).
+   - Edit [this](https://www.dropbox.com/s/m4n0sqdozh6lme1/TLO%20Malawi%20clinical%20specialists%20letter.docx?dl=0) template letter accordingly.
+   - Arrange for TLO PI’s to send out invitation letter on our behalf.
+   - Arrange a meeting (TC) with the expert (with help of York admin team if helpful) and talk them through the design. Ask questions about your proposed abstraction of the disease and the interventions as they relate to the Malawian context.
+   - Log their contribution and contact details in the Methods Write-up
+3.4. Once agreed, file your methods documents in the dropbox in ‘\04 – Methods Repository\’
 
-### Phase III
-18.	Decide how this module will be coded in the python framework. Consult with team members and look and what others have done.
-19.	Start a new branch off master and develop your code:
-a.	Following the latest version of [skeleton.py](https://github.com/UCL/TLOmodel/blob/master/src/tlo/methods/skeleton.py) and refer to the Wiki for how to interact with other parts of the framework and stylistic conventions 
-b.	Invite others to review what you are doing.
-c.	Adhere to conventions in terms of file placement, naming etc.
-d.	Any files that need to be run are passed into the repository and are labelled as ‘ResourceFile_Module_X’
-20.	Test the code of the model
-a.	Build-in confirmatory on-the-fly checks using ‘assert’ (refer to Wiki)
-b.	Build-in overall test for the performance of the module using ‘pytests’ (refer to Wiki).
-21.	Test the epidemiological sense of the model
-a.	Produce outputs of key epidemiological indicators
-b.	Demonstrate agreement between model output and input data or independent data, as appropriate.
-c.	Demonstrate that interventions have the right effect
-d.	Test that null scenarios make sense.
-22.	Consider having a further consultation with the technical expert in Malawi that will focus on examining the model outputs.
-23.	Confirm that methods write up and the content of the methods template exactly reflect the final version of the code.
+### Phase 4: Implementation
+4.1. Decide how this module will be coded in the python framework:
+   - Consult with team members and look and what others have done (most things have been done before!)
+   - Check the wiki for helpful utility functions to use
+4.2. Start a new branch off master and develop your code:
+   - Following the latest version of [skeleton.py](https://github.com/UCL/TLOmodel/blob/master/src/tlo/methods/skeleton.py) 
+   - Adhere to [conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) in terms of file placement, naming etc.
+   - Confirm the property names that this module will ‘address’ (created by others and read by this module) and ‘own’ (created and managed by this module).
+   - Add any resource files to the repository
+4.3. Test the logical performance of the code
+   - Build-in confirmatory on-the-fly checks using ‘assert’ 
+   - Build-in overall test for the performance of the module using ‘pytests’
+4.4. Test the epidemiological sense of the model
+   - Produce outputs of key epidemiological indicators
+   - Demonstrate agreement between model output and input data or independent data, as planned
+   - Demonstrate that all the interventions have the right effect (including any effect of squeezing)
+   - Code all these checks and production of figures in an 'analysis' script.
+4.5. Consider having a further consultation with the technical expert in Malawi that will focus on examining the model outputs.
+4.6. Confirm that methods write up and the content of the methods template exactly reflect the final version of the code.
 
-### Finalisation
-24.   Prepare the code for the pull request (see [Pre-PR Checklist](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist))
-24.	Ask PI’s to review the code.
-25.	Submit a PULL REQUEST
-26.	Conduct any follow-up (e.g. if coding style needs to be changed, or some checks fails). 
-27.	Inform all persons involved that the module has been completed.
+### Phase 5: Finalisation
+5.1. Finalise methods document: this should now be fully complete and polished.
+5.2. Contact Alison and PI's and ask for final sign-off of the module.
+5.3. Prepare the code for the pull request (see [Pre-PR Checklist](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist))
+5.4. Launch a _Pull Request_
+5.5. Conduct any follow-up that is required.
+5.6. When PR is approved, inform all persons involved that the module has been completed.
+5.7. Have a day off!
+
+### After Finalisation
+* Track comments received later in the methods document (under 'Outstanding Issues')
