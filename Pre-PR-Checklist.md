@@ -22,7 +22,7 @@
 
 7. Check that the formatting of the code is correct (check with flake8)
 
-8. Only include in the branch the files that have changed. Include comments in the PR to explain what changes have occurred to any ResourceFiles.
+8. Only include commits that have changed from the master and should be included in the new master (i.e. not other files that have been added or edited in the course of the development of the code). Include comments in the PR to explain what changes have occurred to any ResourceFiles.
 
 9. Check that document is placed in the methods repository on dropbox
 
