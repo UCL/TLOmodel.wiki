@@ -37,7 +37,7 @@
 
 2.4. Produce a complete and updated version of the 'Methods Write-up'. This must
    - have the completeness and formal tone such that this document is suitable to be included in a final technical appendix of the whole model;
-   - as it will be presented to external audiences, it should have the standard introduction about the TLO Model 
+   - as it will be presented to external audiences, it should have the [standard introduction](https://github.com/UCL/TLOmodel/wiki/Standard-into-to-Method-docs) about the TLO Model 
    - be fully referenced;
    - at the top clearly and precisely define the scope of the disease, sequelae and interventions that are covered;
    - where necessary, design decisions should be justified and defended;
@@ -86,6 +86,7 @@
    - Adhere to [conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) in terms of file placement, naming etc.
    - Confirm the property names that this module will ‘address’ (created by others and read by this module) and ‘own’ (created and managed by this module).
    - Add any resource files to the repository
+   - Ask any questions the public slack #programming channel
 
 4.3. Test the logical performance of the code
    - Build-in confirmatory on-the-fly checks using ‘assert’ 
