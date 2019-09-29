@@ -28,6 +28,8 @@
 
 10. Explain what this PR represents in the comments.
 
+_**Then launch Pull Request**_
+
 And....
 
 11. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
