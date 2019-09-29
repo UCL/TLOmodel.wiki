@@ -28,7 +28,7 @@
 
 10. Explain what this PR represents in the comments.
 
-_**Then launch Pull Request**_
+_**Then submit Pull Request**_
 
 And....
 
