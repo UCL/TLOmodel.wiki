@@ -15,10 +15,10 @@
    - Proximal Causal Factors (remember that we set a high bar for evidence for a causal association) and work out which of these factors are already in the model;
    - Note any underlying factors that have been found to be associated with this disease (will the model capture such indirect effects and, if not, how is that justified?);
    - Strategies for parameterisation of each parameter value;
-   - Define what a succesful calibration will look like. (what do we want to ensure the model properly captures);
-   - Are the interventions arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0), or failing that, international treatment guidelines. 
-   - What is the flow of Health System Interaction events, health care seeking, and how 'squeezing' will affect these.
-   - How this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work.
+   - Define what a successful calibration will look like (What do we want to ensure the model captures well?);
+   - Are the interventions arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0) and/or international treatment guidelines?
+   - What is the flow of Health System Interaction events, health care seeking, and how 'squeezing' will affect these?
+   - How this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work?
 
 1.6. Consult the high level design decisions [document](https://www.dropbox.com/s/av9don4c01tqq28/Design%20Decisions.docx?dl=0) and pose any questions if needed.
 
@@ -36,7 +36,8 @@
 2.3  Do the same reformatting for any data to which that the model output will be compared.  
 
 2.4. Produce a complete and updated version of the 'Methods Write-up'. This must
-   - have the completeness and formal tone of which would be suitable to be included in a final technical appendix of the whole model;
+   - have the completeness and formal tone such that this document is suitable to be included in a final technical appendix of the whole model;
+   - as it will be presented to external audiences, it should have the standard introduction about the TLO Model 
    - be fully referenced;
    - at the top clearly and precisely define the scope of the disease, sequelae and interventions that are covered;
    - where necessary, design decisions should be justified and defended;
