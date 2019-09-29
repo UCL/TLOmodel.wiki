@@ -1,5 +1,5 @@
 ### Phase I
-1.	Confirm the definition of the disease the sequalae and associated interventions that are within scope for the TLO Model, with reference to the Malawi EHP and the DCP3.
+1. Confirm the definition of the disease the sequalae and associated interventions that are within scope for the TLO Model, with reference to the Malawi EHP and the DCP3.
 2.	Identify others who are working in related or adjacent areas and confirm the slack channel that will be used for all discussion and documents regarding this module.
 3.	Search for and review research articles relating to the disease generally, internationally (preferable original publications of major findings, ‘review articles’ and the DCP3 chapters as a backup) and in the context of Malawi and the region more broadly (typically research articles).
 4.	Discussion with team (especially Wingston) about data that is available in Malawi on this topic. Identify and list data sources which are likely to include information on one or more of prevalence, incidence and risk factors for the disease.
