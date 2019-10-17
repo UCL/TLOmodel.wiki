@@ -20,6 +20,9 @@ A disease module will typically have a logging event that occurs at regular inte
 - Call the event 'YourDisease_LoggingEvent'
 - The first of these events should occur on the first day of the simulation
 
+### Using random numbers
+Always use the module's random number generators (self.rng in the module and self.module.rng in the events)
+
 ### Interacting with the Demography Module
 * Do not kill anyone! (never change the is_alive property in the population.props data frame)
 * To kill someone, run the InstantaneousDeath event for that person.
