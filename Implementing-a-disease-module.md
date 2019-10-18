@@ -257,6 +257,7 @@ And the empty event implementations are:
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
+        assert isinstance(module, Mockitis)
 
     def apply(self, individual):
         pass
@@ -264,6 +265,7 @@ class MockitisDeathEvent(Event, IndividualScopeEventMixin):
 class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         super().__init__(module, frequency=DateOffset(months=1))
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         pass
@@ -308,6 +310,7 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         # run this event every year
         self.repeat = 12
         super().__init__(module, frequency=DateOffset(months=self.repeat))
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         # get some summary statistics
@@ -345,6 +348,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
         super().__init__(module, frequency=DateOffset(months=1))
         self.p_infection = module.parameters['p_infection']
         self.p_cure = module.parameters['p_cure']
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         df = population.props
@@ -405,6 +409,7 @@ Now we create a Death Event
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
+        assert isinstance(module, Mockitis)
 
     def apply(self, person_id):
         df = self.sim.population.props  # shortcut to the dataframe
