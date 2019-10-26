@@ -20,16 +20,18 @@
 
 6. Check that the entire set of pytests run (from all the modules in master)
 
-7. Check that the formatting of the code is correct (check with flake8)
+7. Check that the code works with an arbitrarily small population size (any pop_size>0 should work)
 
-8. Only include commits that have changed from the master and should be included in the new master (i.e. not other files that have been added or edited in the course of the development of the code). Include comments in the PR to explain what changes have occurred to any ResourceFiles.
+8. Check that the formatting of the code is correct (check with flake8)
 
-9. Check that document is placed in the methods repository on dropbox
+9. Only include commits that have changed from the master and should be included in the new master (i.e. not other files that have been added or edited in the course of the development of the code). Include comments in the PR to explain what changes have occurred to any ResourceFiles.
 
-10. Explain what this PR represents in the comments.
+10. Check that document is placed in the methods repository on dropbox
+
+11. Explain what this PR represents in the comments.
 
 _**Then submit Pull Request**_
 
 And....
 
-11. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
+12. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
