@@ -75,6 +75,7 @@ popsize = 1000
 def simulation():
     sim = Simulation(start_date=start_date)
     sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
     return sim
 
 
@@ -149,8 +150,9 @@ Then update the `simulation()` method.
 @pytest.fixture
 def simulation():
     sim = Simulation(start_date=start_date)
-    core_module = demography.Demography(workbook_path=path)
-    sim.register(core_module)
+    sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+
 
     # Instantiate and add the mockitis module to the simulation
     mockitis_module = mockitis.Mockitis()
