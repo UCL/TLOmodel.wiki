@@ -15,8 +15,14 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Assigning True or False at different rates based on criteria](#assigning-true-or-false-at-different-rates-based-on-criteria)
   * [Assigning value from a set with given probability](#assigning-value-from-a-set-with-given-probability)
 * [Transitioning between multiple states based on probability for each transition](#transitioning-between-multiple-states-based-on-probability-for-each-transition)
-## Date arithmetic
+* [Creating and extending dataframes](#creating-and-extending-dataframes)
+  * [Building dataframes iteratively](#building-dataframes-iteratively)
+  * [Merging two dataframes together](#merging-two-dataframes-together)
+## Building dataframes iteratively
+## Merging two dataframes together
 
+
+## Date arithmetic
 [Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
 
 Dates should be 'TimeStamp' objects and intervals should be 'Timedelta' objects.
@@ -287,12 +293,52 @@ changeable_states = df.loc[df.is_alive & (df.age_years > 16), 'disease_state']
 new_states = util.transition_states(changeable_states, prob_matrix, self.rng)
 # update the DataFrame with the new states
 df.disease_state.update(new_states)
-
 ```
 
+# Creating and extending dataframes
+
+In most cases, dataframes are created from the resource files. This section is for times when you
+need to build dataframes from scratch, add on several columns or merge dataframes together.
+
+## Building dataframes iteratively
+
+The most efficient way to build a pandas dataframe is to pass the entire
+dataset in one step. If you have to calculate a column at a time (in a for loop for example), 
+then **avoid using** `pd.concat([original_df, new column], axis=1)`.
+
+**Instead use the method below**, calculate each of the columns sequentially and tranform into a dataframe
+after the entire dataset is built.
+
+```python
+# create empty dictionary of {'column_name': column_data}, then fill it with all data
+df_data = {}
+for col in ['A', 'B', 'C']:
+    column_name = f'column_{col}'
+    column_data = function_that_returns_list_of_data(col)
+    df_data[column_name] = column_data
+
+# convert dictionary into pandas dataframe
+pd.DataFrame(data=df_data, index=index)  # the index here can be left out if not relevant
+```
+
+## Merging two dataframes together
+
+If you want to join two dataframes together and you know that there are no repeated values 
+in the join-column then it is more efficient to join on indexes rather than named columns. 
+
+
+```python
+# original_df already has the index that we want so we don't need to reindex
+original_df  
+
+# we want to join on 'joining_column' so we make this the index of merging_df
+merging_df.set_index('joining_column', inplace=True)
+
+# now we can join the indexes of both dataframes
+altered_df = original_df.merge(merging_df, left_index=True, right_index=True, how='left')
+```
 ### Logging based on cumulative (TODO)
 TODO: Insert code to show how logging can be the cumulative since the last logging event
 
 ### Set logging level to be different for the screen and the file 
 TODO: e.g debug to screen, info to file; nothing to screen, info to file
-```
