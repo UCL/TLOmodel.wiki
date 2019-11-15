@@ -88,6 +88,12 @@ run the tests ![Run pytest](images/installation/run_pytest.png)
 say that all of the tests have passed ![pytest running](images/installation/pytest_running.png)
 - You can scroll down the window and the final lines should look something like this 
 ![pytest complete](images/installation/pytest_complete.png)
+- Click on the `Terminal` button at the bottom of the pycharm window and enter in the following text,
+hitting the enter key afterwards
+
+    ```bash
+    pip install -e .
+    ```
 
 ### 5. If you have not set up git before
 

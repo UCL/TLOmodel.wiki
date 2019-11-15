@@ -1,5 +1,7 @@
 Here we will describe how to implement a fictional disease module on the TLO framework. We assume that you've manage to successfully clone the TLOmodel from the Github repository and set up the Python environment as described [here](https://github.com/UCL/TLOmodel). 
 
+[NB. This describes a very basic module that does not have logging or interaction with the healthsystem or healthburden module. See the examples of 'mockitis' and 'chronicsyndrome' for those additions].
+
 ## Ensure you have the latest version of the code
 
 There are multiple ways to interact with the git code repository. You can use the command-line tool `git` or the built-in tool available in [PyCharm](https://www.jetbrains.com/pycharm/download/) (free academic license for professional version). There are also several GUI tools (e.g. [SourceTree](https://www.sourcetreeapp.com/)) available.
@@ -73,6 +75,7 @@ popsize = 1000
 def simulation():
     sim = Simulation(start_date=start_date)
     sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
     return sim
 
 
@@ -147,8 +150,9 @@ Then update the `simulation()` method.
 @pytest.fixture
 def simulation():
     sim = Simulation(start_date=start_date)
-    core_module = demography.Demography(workbook_path=path)
-    sim.register(core_module)
+    sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+
 
     # Instantiate and add the mockitis module to the simulation
     mockitis_module = mockitis.Mockitis()
@@ -255,6 +259,7 @@ And the empty event implementations are:
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
+        assert isinstance(module, Mockitis)
 
     def apply(self, individual):
         pass
@@ -262,6 +267,7 @@ class MockitisDeathEvent(Event, IndividualScopeEventMixin):
 class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         super().__init__(module, frequency=DateOffset(months=1))
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         pass
@@ -296,6 +302,7 @@ We are going to implement three events for this example:
 3. `MockitisLoggingEvent`: an event to print a line to screen for debugging (useful during dev.)
 
 ### MockitisLoggingEvent
+NB. This is not the logging event that is used for logging in the final version just a simple 'for development version'
 
 ```python
 class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
@@ -305,6 +312,7 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         # run this event every year
         self.repeat = 12
         super().__init__(module, frequency=DateOffset(months=self.repeat))
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         # get some summary statistics
@@ -342,6 +350,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
         super().__init__(module, frequency=DateOffset(months=1))
         self.p_infection = module.parameters['p_infection']
         self.p_cure = module.parameters['p_cure']
+        assert isinstance(module, Mockitis)
 
     def apply(self, population):
         df = population.props
@@ -402,6 +411,7 @@ Now we create a Death Event
 class MockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
+        assert isinstance(module, Mockitis)
 
     def apply(self, person_id):
         df = self.sim.population.props  # shortcut to the dataframe
