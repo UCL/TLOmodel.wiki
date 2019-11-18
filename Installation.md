@@ -62,15 +62,13 @@ to remove the highlighting and then click `Apply`
   the folder icon and browsing for the file.  
   - Change the `Default test runner` to `pytest` and click `OK` to close the Preferences window
 ![Integrated tool setup](images/installation/integrated_tools.png)
-- On the Navigation pane to the left, open the `setup.py` file, there will be a banner at the
-top of the file saying that Project requirements are not met, click on `Install requirements`
-from the banner
-![setup.py](images/installation/setup_py.png) 
-- In the pop-up window, click on the `Install button` , at the bottom of the PyCharm window
-you can see the progress of installing all packages, wait for this to be complete before
-moving onto the next section. 
-![installing package](images/installation/installing_packages.png)
+- Click on the `Terminal` button at the bottom of the pycharm window and enter in the following text,
+hitting the enter key after each line.
 
+    ```bash
+    pip install -r requirements/dev.txt
+    pip install -e .
+    ```
 ### 4. Confirm that the setup is correct using the tests
 
 - At the top of your PyCharm window, click on `Add Configuration...` 
@@ -88,12 +86,6 @@ run the tests ![Run pytest](images/installation/run_pytest.png)
 say that all of the tests have passed ![pytest running](images/installation/pytest_running.png)
 - You can scroll down the window and the final lines should look something like this 
 ![pytest complete](images/installation/pytest_complete.png)
-- Click on the `Terminal` button at the bottom of the pycharm window and enter in the following text,
-hitting the enter key afterwards
-
-    ```bash
-    pip install -e .
-    ```
 
 ### 5. If you have not set up git before
 
