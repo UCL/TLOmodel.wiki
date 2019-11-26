@@ -5,7 +5,7 @@
 
 1.2. Identify others who are working in related or adjacent areas and find/create the slack channel that will be used for all discussion and documents regarding this module.
 
-1.3. Search for and review research articles relating to the disease (preferable original publications of major findings, famous review articles and the DCP3 chapters).
+1.3. Search for and review research articles relating to the disease (preferable original publications of major findings, review articles and the DCP3 chapters). Research articles on intervention effects should include all evidence from any region of the world where possible.  Research articles on disease incidence and prevalence and use of interventions should come from Malawi or the surrounding area where possible.
 
 1.4. Discussion with team (especially Wingston) about data that is available in Malawi on this topic. Identify data sources which are likely to include information on aspects such as prevalence, incidence and risk factors for the disease.
 
