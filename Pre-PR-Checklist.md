@@ -1,5 +1,7 @@
 ### Things To Do Before Submitting a Pull Request
 
+NB. If you are not ready to complete all these steps and want help and advice: submit a _Draft Pull Request_
+
 1. Check that all the usual [coding conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used for file names
 
 2. Check that all the usual [coding conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used for location of files
