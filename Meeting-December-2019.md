@@ -1,5 +1,3 @@
-# TLOModel
-
 ## Guidance
 
 * Follow the process outlined in 'implementing a disease module'
@@ -53,7 +51,7 @@
 	```
 
   * Can be used for logging
-  * Required
+
   
 
 ## Updates to wiki and PR checklists
