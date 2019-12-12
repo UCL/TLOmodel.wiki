@@ -77,7 +77,10 @@
   * Deal with strange output that causes problems downstream e.g. nan
   * Enforce documentation of log lines
 	```python
-	LOGGING = { 'population_by_sex': LogLine('population alive by sex', dict) }
+	LOGGING = { 
+		'population_by_sex': LogLine('Population alive by sex'),
+		'cause_of_death': LogLine('Deaths in the last month grouped by caused') 
+	}
 	```
   * Includes improving the parsing of logs
     * Filtering the log lines when parsing
