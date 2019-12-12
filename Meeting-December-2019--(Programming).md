@@ -170,7 +170,7 @@
 	            'fraction_of_births_male': 0.2
 	        },
 	        Depression: {
-	            'init_rp_ever_depr_per_year_older_f': 0.125,
+				'init_rp_ever_depr_per_year_older_f': 0.125,
 				'prob_3m_selfharm_depr': 0.5187848579652606,
 				'rr_depr_on_antidepr': 0.05841701302920538
 	        },
