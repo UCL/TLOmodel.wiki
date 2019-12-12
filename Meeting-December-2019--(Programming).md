@@ -1,5 +1,7 @@
 ## Guidance
 
+* Lots of notes now on the wiki!
+
 * Follow the process outlined in 'implementing a disease module'
   * Have a basic test file to run your code
   * Develop the model incrementally, adding complexity gradually
