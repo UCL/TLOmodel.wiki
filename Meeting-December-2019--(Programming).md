@@ -194,6 +194,7 @@
 	│   ├── scenario.py
 	│   ├── sample_001
 	│   │   ├── sample.py
+	│   │   ├── run_job_array.sh
 	│   │   ├── run_0001
 	│   │   │   ├── output.csv
 	│   │   │   ├── output.log
