@@ -162,7 +162,7 @@
 
 * We then create a sample from our scenario
   * e.g. `tlo create-sample my_test --some --other --options`
-  * Takes above scenario and samples value where necessary
+  * Takes above scenario and samples value where necessary (placed in a sub-directory)
   ```python
 	simulation.override_parameters(
 	    {
@@ -176,9 +176,14 @@
 	        },
 	    }
 	)
+  * You could create several samples
+    * `tlo create-sample my_test --count 100` would create 100 samples of the scenario file
   ```
-	
 
+* Finally we run the sample as many times as we would like
+  * `tlo run-sample my_test --all` - runs all the samples
+  * `tlo run-sample my_test --sample 15` - runs this specific sample
+  * `tlo run-sample my_test --all --runs 1000` - run all the samples, each 1000 times 
 
 
 
