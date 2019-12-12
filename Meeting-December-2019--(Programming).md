@@ -93,7 +93,7 @@
 * A command-line tool to manage this: `tlo`
 
 * Have a collection of templates (or one that can be configured) that describe a "scenario"
-	* e.g. `tlo create-scenario --name my_test --template basic_scenario --some --other --options`
+	* e.g. `tlo create-scenario my_test --template basic_scenario --some --other --options`
 	* would create a directory and write a scenario file therein
 	```python
 	# -------------------------------------------------------------
@@ -145,7 +145,9 @@
 	            'fraction_of_births_male': 0.2
 	        },
 	        Depression: {
-	            'init_rp_ever_depr_per_year_older_f': 0.125
+	            'init_rp_ever_depr_per_year_older_f': 0.125,
+				'prob_3m_selfharm_depr': lambda rng: rng.rand(),
+				'rr_depr_on_antidepr': lambda rng: rng.exponential(0.1)
 	        },
 	    }
 	)
@@ -158,6 +160,23 @@
 	simulation.simulate(end_date=end_date)
 	```
 
+* We then create a sample from our scenario
+  * e.g. `tlo create-sample my_test --some --other --options`
+  * Takes above scenario and samples value where necessary
+  ```
+	simulation.override_parameters(
+	    {
+	        Demography: {
+	            'fraction_of_births_male': 0.2
+	        },
+	        Depression: {
+	            'init_rp_ever_depr_per_year_older_f': 0.125,
+				'prob_3m_selfharm_depr': 0.5187848579652606,
+				'rr_depr_on_antidepr': 0.05841701302920538
+	        },
+	    }
+	)
+  ```
 	
 
 
