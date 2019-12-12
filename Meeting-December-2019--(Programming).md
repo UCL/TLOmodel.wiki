@@ -76,6 +76,9 @@
     * e.g. turn off, save to file etc.
   * Deal with strange output that causes problems downstream e.g. nan
   * Enforce documentation of log lines
+	```python
+	LOGGING = { 'population_by_sex': LogLine('population alive by sex', dict) }
+	```
   * Includes improving the parsing of logs
     * Filtering the log lines when parsing
     * Using a faster implementation of building dataframes from log lines
