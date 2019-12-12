@@ -82,6 +82,7 @@
 		'cause_of_death': LogLine('Deaths in the last month grouped by caused') 
 	}
 	```
+  * (TBH: A flag to indicate whether or not this output should be subject to scaling to match whole population size)
   * Includes improving the parsing of logs
     * Filtering the log lines when parsing
     * Using a faster implementation of building dataframes from log lines
@@ -96,6 +97,7 @@
 
 * More robust testing
   * CI to run tests on small and large population sizes
+  * checks on the use of is_alive
 
 ## Run Management system proposal
 
