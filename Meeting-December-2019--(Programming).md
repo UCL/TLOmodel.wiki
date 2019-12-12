@@ -191,21 +191,19 @@
 	scenarios
 	├── fixed_antidepr
 	├── my_test
+	│   ├── scenario.py
 	│   ├── sample_001
+	│   │   ├── sample.py
 	│   │   ├── run_0001
 	│   │   │   ├── output.csv
 	│   │   │   ├── output.log
 	│   │   │   └── output.pickle
 	│   │   ├── run_0002
-	│   │   ├── run_1000
-	│   │   └── sample.py
+	│   │   ├── ...
+	│   │   └── run_1000
 	│   ├── sample_002
-	│   ├── sample_100
-	│   └── scenario.py
+	│   ├── ...
+	│   └── sample_100
 	├── random_selfharm
 	└── some_scenario
 	```
-
-
-
-
