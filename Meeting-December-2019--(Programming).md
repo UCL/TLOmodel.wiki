@@ -58,6 +58,8 @@
 
   * Can be used for logging
 
+* In disease modules (`class Xyz(Module)`), `self.load_parameters_from_dataframe` loads parameters from resource dataframe, updating the class `PARAMETER`s
+
 ## Updates to wiki and PR checklists
 
 * Installation and setup guide
