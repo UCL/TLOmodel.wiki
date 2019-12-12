@@ -194,7 +194,6 @@
 	│   ├── scenario.py
 	│   ├── sample_001
 	│   │   ├── sample.py
-	│   │   ├── run_job_array.sh
 	│   │   ├── run_0001
 	│   │   │   ├── output.csv
 	│   │   │   ├── output.log
@@ -208,3 +207,7 @@
 	├── random_selfharm
 	└── some_scenario
 	```
+
+* Could also generate script required to submit jobs on a computer cluster
+  * `tlo run-sample my_test --sample 1 --runs 1000 --job-array`
+  * creates a shell script to submit job array to cluster
