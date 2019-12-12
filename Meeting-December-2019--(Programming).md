@@ -86,6 +86,7 @@
   * Over-allocating rows in the population dataframe
     * Essential that models only work on `is_alive` individuals!
   * The more frequent an event, the more to worry about the "work" in each call
+  * We want to add a set of tools to easily profile blocks of code (using e.g. decorator)
 
 * More robust testing
   * CI to run tests on small and large population sizes
