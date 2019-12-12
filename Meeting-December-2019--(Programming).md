@@ -176,14 +176,36 @@
 	        },
 	    }
 	)
-  * You could create several samples
-    * `tlo create-sample my_test --count 100` would create 100 samples of the scenario file
   ```
+  * Can create several samples
+    * `tlo create-sample my_test --count 100` would create 100 samples of the scenario file
 
 * Finally we run the sample as many times as we would like
   * `tlo run-sample my_test --all` - runs all the samples
-  * `tlo run-sample my_test --sample 15` - runs this specific sample
+  * `tlo run-sample my_test --sample 15` - runs a specific sample
   * `tlo run-sample my_test --all --runs 1000` - run all the samples, each 1000 times 
+
+* The resulting set of files might look something like this:
+
+	```
+	scenarios
+	├── fixed_antidepr
+	├── my_test
+	│   ├── sample_001
+	│   │   ├── run_0001
+	│   │   │   ├── output.csv
+	│   │   │   ├── output.log
+	│   │   │   └── output.pickle
+	│   │   ├── run_0002
+	│   │   ├── run_1000
+	│   │   └── sample.py
+	│   ├── sample_002
+	│   ├── sample_100
+	│   └── scenario.py
+	├── random_selfharm
+	└── some_scenario
+	```
+
 
 
 
