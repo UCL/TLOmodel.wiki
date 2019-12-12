@@ -19,6 +19,7 @@
 * `tlo.util.transition_states`
   * Takes a single Dataframe column of states and transition probability matrix (Dataframe)
   * Returns a new column with transitioned states
+  * [Example](https://github.com/UCL/TLOmodel/wiki/Cookbook#transitioning-between-multiple-states-based-on-probability-for-each-transition) on the wiki
   
 * `tlo.util.nested_to_record`
   * A flattened dictionary representation of a Dataframe
@@ -52,10 +53,31 @@
 
   * Can be used for logging
 
-  
-
 ## Updates to wiki and PR checklists
 
+* Installation and setup guide
+  * Still need a Windows version!
+* Phase 4 & 5 from the checklist for developing a disease module
+* Pre-PR checklist
+  * We're figuring out the tooling on Windows!
+
 ## Issues outstanding
+
+* Improve logging using a TLO-specific logging module
+  * Handles setting up the logging of TLO
+  * One-liners to configure output
+    * e.g. turn off, save to file etc.
+  * Deal with strange output that causes problems downstream e.g. nan
+  * Enforce documentation of log lines
+  * Includes improving the parsing of logs
+    * Filtering the log lines when parsing
+    * Using a faster implementation of building dataframes from log lines
+
+* Performance
+  * Health System is the bottleneck
+    * Continuing to profile and refactor
+  * Over-allocating rows in the population dataframe
+    * Essential that models only work on `is_alive` individuals!
+  * The more frequent an event, the more to worry about the "work" in each call
 
 ## Run Management system proposal
