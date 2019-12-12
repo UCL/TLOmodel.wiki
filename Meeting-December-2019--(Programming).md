@@ -145,7 +145,7 @@
 	            'fraction_of_births_male': 0.2
 	        },
 	        Depression: {
-	            'init_rp_ever_depr_per_year_older_f': 0.125,
+				'init_rp_ever_depr_per_year_older_f': 0.125,
 				'prob_3m_selfharm_depr': lambda rng: rng.rand(),
 				'rr_depr_on_antidepr': lambda rng: rng.exponential(0.1)
 	        },
