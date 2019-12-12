@@ -163,7 +163,7 @@
 * We then create a sample from our scenario
   * e.g. `tlo create-sample my_test --some --other --options`
   * Takes above scenario and samples value where necessary
-  ```
+  ```python
 	simulation.override_parameters(
 	    {
 	        Demography: {
