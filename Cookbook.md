@@ -18,6 +18,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
 * [Creating and extending dataframes](#creating-and-extending-dataframes)
   * [Building dataframes iteratively](#building-dataframes-iteratively)
   * [Merging two dataframes together](#merging-two-dataframes-together)
+* [Plotting maps](#plotting-maps)
 ## Building dataframes iteratively
 ## Merging two dataframes together
 
@@ -337,6 +338,161 @@ merging_df.set_index('joining_column', inplace=True)
 # now we can join the indexes of both dataframes
 altered_df = original_df.merge(merging_df, left_index=True, right_index=True, how='left')
 ```
+
+## Plotting maps
+
+### Reading shape files
+
+Maps are plotted using shape files, files that represent geographic areas with a .shp file extension. There are three different shape files that correspond to the boundaries of different administrative levels (these files come from the Humanitarian Data Exchange project <https://data.humdata.org/dataset/malawi-administrative-level-0-3-boundaries>).
+
+* mwi_admbnda_adm0_nso_20181016.shp -> country boundary
+* mwi_admbnda_adm1_nso_20181016.shp -> region boundaries
+* mwi_admbnda_adm2_nso_20181016.shp -> district boundaries
+
+To read in the shape files you'll need to use the pyshp package (<https://pypi.org/project/pyshp/>), install this package using an install command in the PyCharm Terminal. Click on the 'Terminal' button in PyCharm and enter the following command:
+
+```bash
+pip install pyshp
+```
+
+Import the python package for reading in the shape files into your code:
+
+```python
+import shapefile as shp
+```
+
+Read in the shape file corresponding to the administrative boundaries you want to plot:
+
+```python
+sf = shp.Reader('resources/ResourceFile_mwi_admbnda_adm0_nso_20181016.shp')
+```
+
+### Plotting shape files
+
+You'll need to have the matplotlib package installed to plot the shape file. To install matplotlib click on the 'Terminal' button in PyCharm and enter the following command:
+
+```bash
+pip install matplotlib
+```
+
+Import matplotlib, by convention matplotlib.pyplot is given the alias plt:
+
+```python
+import matplotlib.pyplot as plt
+```
+
+Open a new figure and plot the shape file with the following code:
+
+```python
+plt.figure()  # open a new figure 
+
+# loops through each part of the file (regions, districts etc.) and plots the boundary
+for shape in sf.shapeRecords():
+    for i in range(len(shape.shape.parts)):
+        i_start = shape.shape.parts[i]
+        if i == len(shape.shape.parts) - 1:
+            i_end = len(shape.shape.points)
+        else:
+            i_end = shape.shape.parts[i + 1]
+        x = [i[0] for i in shape.shape.points[i_start:i_end]]
+        y = [i[1] for i in shape.shape.points[i_start:i_end]]
+        plt.plot(x, y, color='k', linewidth=0.1)  # color='k' sets the boundary line colour to black
+
+plt.axis('off')  # remove the axes
+plt.gca().set_aspect('equal', adjustable='box')  # set the aspect ratio to even to avoid stretching the map
+```
+
+### Plotting your data: point data
+
+To plot points on the map with your data you will need data with grid coordinates. For example if the example data is stored in a data frame named example_df with columns named Eastings and Northings, corresponding to the x an y coordinates of the data, then we would plot the grid coordinates using the following code:
+
+```python
+eastings = example_df['Eastings']  # x grid coordinate
+northings = example_df['Northings']  # y grid coordinate
+
+plt.scatter(eastings, northings, c='b', s=4)  # c sets the marker colour and s sets the marker size
+```
+
+For more options on marker colour, marker size and marker style see the following matplotlib documentation: <https://matplotlib.org/3.1.1/api/_as_gen/matplotlib.pyplot.scatter.html> 
+
+### Plotting your data: point data with values
+
+If your data has both grid coordinates and a numerical value, the numerical value can be represented on plot using a colour map. For example, if the example data is a data frame of paracetamol stock out days named paracetamol_df with columns named Eastings, Northings, and Stock Out Days we would plot the numerical values of the stock out days with a colour map using the following code:
+
+```python
+stock_out_days = paracetamol_df['Stock Out Days']
+eastings = paracetamol_df['Eastings']
+northings = paracetamol_df['Northings']
+
+cm = plt.cm.get_cmap('Purples')  # 'Purples' is one of matplotlib's sequetial colour maps
+sc = plt.scatter(eastings, northings, c=stock_out_days, cmap=cm, s=4)  # cmap sets to colour map
+# fraction and pad set the size and position of the colour bar
+plt.colorbar(sc, fraction=0.01, pad=0.01, label="Stock Out Days")  
+```
+
+For more colour map options see the following matplotlib documentation: <https://matplotlib.org/examples/color/colormaps_reference.html>
+
+### Outputting a map
+
+You can save your figure and output it to PyCharm's Plots window in the SciView tab using the following code: 
+
+```python
+# bbox_inches="tight" removes white space and dpi sets the resolution of the figure
+plt.savefig('my_map_plot.png', bbox_inches="tight", dpi=600)
+
+plt.show()  # this outputs the figure to PyCharm's Plots window
+```
+
+### Full example of map plotting code
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+import shapefile as shp
+
+# read in the data frame and shape file
+paracetamol_df = pd.read_csv('paracetamol_df.csv')
+sf = shp.Reader("mwi_admbnda_adm2_nso_20181016.shp")
+
+# select the data and grid coordinates from the data frame
+stock_out_days = paracetamol_df['Stock Out Days']
+eastings = paracetamol_df['Eastings']
+northings = paracetamol_df['Northings']
+
+# create a figure
+plt.figure()
+
+# loop through the parts in the shape file
+for shape in sf.shapeRecords():
+    for i in range(len(shape.shape.parts)):
+        i_start = shape.shape.parts[i]
+        if i == len(shape.shape.parts) - 1:
+            i_end = len(shape.shape.points)
+        else:
+            i_end = shape.shape.parts[i + 1]
+        x = [i[0] for i in shape.shape.points[i_start:i_end]]
+        y = [i[1] for i in shape.shape.points[i_start:i_end]]
+        plt.plot(x, y, color='k', linewidth=0.1)
+
+# remove figure axes and set the aspect ratio to equal so that the map isn't 
+plt.axis('off')
+plt.gca().set_aspect('equal')
+
+# plot the data using a purple colour map
+cm = plt.cm.get_cmap('Purples')
+sc = plt.scatter(eastings, northings, c=stock_out_days, cmap=cm, s=4)
+plt.colorbar(sc, fraction=0.01, pad=0.01, label="Stock Out Days")
+
+# give the figure a title
+plt.title("Paracetamol 500mg, tablets")
+
+# save the figure
+plt.savefig('plot_map_paracetamol_stock_out_days.png', bbox_inches="tight", dpi=600)
+
+# display the figure in PyCharm's Plots window
+plt.show()
+```
+
 ### Logging based on cumulative (TODO)
 TODO: Insert code to show how logging can be the cumulative since the last logging event
 
