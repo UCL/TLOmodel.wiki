@@ -355,7 +355,7 @@ Maps are plotted using shape files, files that represent geographic areas with a
 * mwi_admbnda_adm1_nso_20181016.shp -> region boundaries
 * mwi_admbnda_adm2_nso_20181016.shp -> district boundaries
 
-To read in the shape files you'll need to use the pyshp package (<https://pypi.org/project/pyshp/>), install this package using an install command in the PyCharm Terminal. Click on the 'Terminal' button in PyCharm and enter the following command:
+To read in the shape files you'll need to use the pyshp package (<https://pypi.org/project/pyshp/>), install this package using an install command in the PyCharm Terminal. Click on the `Terminal` button in PyCharm and enter the following command:
 
 ```bash
 pip install pyshp
@@ -375,7 +375,7 @@ sf = shp.Reader('resources/ResourceFile_mwi_admbnda_adm0_nso_20181016.shp')
 
 ### Plotting shape files
 
-You'll need to have the matplotlib package installed to plot the shape file. To install matplotlib click on the 'Terminal' button in PyCharm and enter the following command:
+You'll need to have the matplotlib package installed to plot the shape file. To install matplotlib click on the `Terminal` button in PyCharm and enter the following command:
 
 ```bash
 pip install matplotlib
