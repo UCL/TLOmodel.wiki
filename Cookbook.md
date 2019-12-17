@@ -480,7 +480,7 @@ for shape in sf.shapeRecords():
         y = [i[1] for i in shape.shape.points[i_start:i_end]]
         plt.plot(x, y, color='k', linewidth=0.1)
 
-# remove figure axes and set the aspect ratio to equal so that the map isn't 
+# remove figure axes and set the aspect ratio to equal so that the map isn't stretched
 plt.axis('off')
 plt.gca().set_aspect('equal')
 
