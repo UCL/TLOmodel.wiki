@@ -19,6 +19,12 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Building dataframes iteratively](#building-dataframes-iteratively)
   * [Merging two dataframes together](#merging-two-dataframes-together)
 * [Plotting maps](#plotting-maps)
+  * [Reading shape files](#reading-shape-files)
+  * [Plotting shape files](#plotting-shape-files)
+  * [Plotting point data](#plotting-point-data)
+  * [Plotting point data with values](#plotting-point-data-with-values)
+  * [Outputting a map](#outputting-a-map)
+  * [Full example of map plotting code](#full-example-of-map-plotting-code)
 ## Building dataframes iteratively
 ## Merging two dataframes together
 
@@ -402,7 +408,7 @@ plt.axis('off')  # remove the axes
 plt.gca().set_aspect('equal', adjustable='box')  # set the aspect ratio to even to avoid stretching the map
 ```
 
-### Plotting your data: point data
+### Plotting point data
 
 To plot points on the map with your data you will need data with grid coordinates. For example if the example data is stored in a data frame named example_df with columns named Eastings and Northings, corresponding to the x an y coordinates of the data, then we would plot the grid coordinates using the following code:
 
@@ -415,7 +421,7 @@ plt.scatter(eastings, northings, c='b', s=4)  # c sets the marker colour and s s
 
 For more options on marker colour, marker size and marker style see the following matplotlib documentation: <https://matplotlib.org/3.1.1/api/_as_gen/matplotlib.pyplot.scatter.html> 
 
-### Plotting your data: point data with values
+### Plotting point data with values
 
 If your data has both grid coordinates and a numerical value, the numerical value can be represented on plot using a colour map. For example, if the example data is a data frame of paracetamol stock out days named paracetamol_df with columns named Eastings, Northings, and Stock Out Days we would plot the numerical values of the stock out days with a colour map using the following code:
 
