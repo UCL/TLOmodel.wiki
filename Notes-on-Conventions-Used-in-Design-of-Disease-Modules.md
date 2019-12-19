@@ -9,6 +9,7 @@ These are additional conventions that have been agreed that cannot be represente
 * analysis scripts in _/src/scripts/YourModuleName/_ [and this should expect to be run from '\'] [filename prefix 'analysis_']
 * files used formatting in _/src/scripts/data file processing/_ [filename prefix 'formatting_']
 * outputs made at runtime (logfiles, figures etc) in _/outputs/_
+NB. In all cases use Path() objects to make the identification of folders work well on both Mac and PC
 
 ### Event naming and timing
 If the disease module is driven by a regular recurring population-level event that will instigate transmission events, progression of disease etc:
