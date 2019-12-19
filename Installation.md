@@ -73,6 +73,13 @@ hitting the enter key after each line.
 
 - At the top of your PyCharm window, click on `Add Configuration...` 
 ![Add configuration](images/installation/add_configuration.png)
+- Click on the Spanner Icon (Edit Defaults or Edit Templates)
+- Select the Python Template from the side menu
+- In the Working directory option, click on the folder icon and use this to set it to be the base of the TLOmodel directory and click `Apply`
+
+### 5. Confirm that the setup is correct using the tests
+
+- Still in the `Configuration Window` from the last step
 - Click the plus icon to the top left of the Configuration window and select 
 `Python tests` > `pytest` ![New pytest configuration](images/installation/new_pytest.png)
 - A new configuration will appear ![Empty Pytest config](images/installation/pytest_empty.png)
@@ -87,7 +94,7 @@ say that all of the tests have passed ![pytest running](images/installation/pyte
 - You can scroll down the window and the final lines should look something like this 
 ![pytest complete](images/installation/pytest_complete.png)
 
-### 5. If you have not set up git before
+### 6. If you have not set up git before
 
 - You can skip this section if you've set up your details in git
 - Click on the `Terminal` button as before and enter in the following commands,
