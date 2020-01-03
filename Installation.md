@@ -69,7 +69,7 @@ hitting the enter key after each line.
     pip install -r requirements/dev.txt
     pip install -e .
     ```
-### 4. Confirm that the setup is correct using the tests
+### 4. Set up default working directory
 
 - At the top of your PyCharm window, click on `Add Configuration...` 
 ![Add configuration](images/installation/add_configuration.png)
