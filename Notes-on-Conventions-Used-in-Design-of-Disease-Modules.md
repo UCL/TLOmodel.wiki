@@ -45,3 +45,5 @@ Always use the module's random number generators (self.rng in the module and sel
 - There may be many HSI Events and some of these may be used by several disease modules. 
 - HSI Events do not have to 'owned' by any particular disease module
 
+### Running the simulation
+See for the example of running a single simulation [here](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
