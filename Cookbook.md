@@ -347,6 +347,8 @@ altered_df = original_df.merge(merging_df, left_index=True, right_index=True, ho
 
 ## Plotting maps
 
+An example analysis script which plots maps is in [src/scripts/consumable_resource_analyses/map_plotting_example.py](https://github.com/UCL/TLOmodel/blob/master/src/scripts/consumable_resource_analyses/map_plotting_example.py)
+
 ### Reading shape files
 
 Maps are plotted using shape files, files that represent geographic areas with a .shp file extension. There are three different shape files that correspond to the boundaries of different administrative levels (these files come from the Humanitarian Data Exchange project <https://data.humdata.org/dataset/malawi-administrative-level-0-3-boundaries>).
