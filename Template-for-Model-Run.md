@@ -1,10 +1,7 @@
-'''
+
+```
 
 
-`
-print(j)
-print(k)
-`
 import datetime
 import logging
 import os
@@ -81,4 +78,4 @@ fh.flush()
 
 # Read the results
 output = parse_log_file(logfile)
-'''
+```
