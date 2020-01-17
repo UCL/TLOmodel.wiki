@@ -8,7 +8,7 @@
 
 
 ## Help With Coding
-* [[https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run]]
+* [Template for Running Model](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
 * [[Working with Dataframes in Pandas]]
 * [[Implementing a disease module]]
 * [[Cookbook]] (wip)
