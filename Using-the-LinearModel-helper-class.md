@@ -1,6 +1,6 @@
-## When would you use the `LinearModel` helper?
+## When would you use the lm.LinearModel helper class?
 
-## When would you not use the `LinearModel` helper?
+## When would you not use the helper class?
 
 * LinearModel helpers are very much an alpha-feature of the framework!
 * The way the class works is by abstracting over direct operations on the Pandas dataframe. We don't know whether this have a significant performance cost.
