@@ -1,6 +1,9 @@
 ## When would you use the `LinearModel` helper?
 
-## When woudl you avoid using the `LinearModel` helper?
+## When would you not use the `LinearModel` helper?
+
+* LinearModel helpers are very much an alpha-feature of the framework!
+* The way the class worked is by abstracting the underlying features of Pandas. This comes with a performance cost but we don't know whether this performance cost will be acceptable.
 
 ## Where should I setup and store a LinearModel?
 
