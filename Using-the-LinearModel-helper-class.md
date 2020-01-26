@@ -12,7 +12,7 @@
 ## Setup a LinearModel
 
 * A `LinearModel` is created by specifying its (i) type, (ii) intercept and (iii) one or more `Predictor`s
-* See [test examples](/UCL/TLOmodel/blob/master/tests/test_lm.py). Especially how typical Pandas operations in the lifestyle module can be converted to use the LinearModel class: [test_logistic_application_low_ex](https://github.com/UCL/TLOmodel/blob/82758d07483c89015d66669b398505fb2126b5e0/tests/test_lm.py#L224) and [test_logistic_application_tob](https://github.com/UCL/TLOmodel/blob/82758d07483c89015d66669b398505fb2126b5e0/tests/test_lm.py#L256)
+* See [test examples](/UCL/TLOmodel/blob/master/tests/test_lm.py), and how Panda ops in the Lifestyle module can use the LinearModel class: [test_logistic_application_low_ex](https://github.com/UCL/TLOmodel/blob/82758d07483c89015d66669b398505fb2126b5e0/tests/test_lm.py#L224) and [test_logistic_application_tob](https://github.com/UCL/TLOmodel/blob/82758d07483c89015d66669b398505fb2126b5e0/tests/test_lm.py#L256)
 * Outline:
 	```
 	my_lm = LinearModel(
