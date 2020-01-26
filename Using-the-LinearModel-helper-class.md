@@ -12,16 +12,17 @@
 ## Setup a LinearModel
 
 * A `LinearModel` is created by specifying its (i) type, (ii) intercept and (iii) one or more `Predictor`s
+* See [test examples](/UCL/TLOmodel/blob/master/tests/test_lm.py)
 * Outline:
 	```
-	eq = LinearModel(
-	    LinearModelType.ADDITIVE,   # or MULTIPLICATIVE or LOGISTIC
-	    0.0,  # INTERCEPT CAN BE FLOAT OR INTEGER
-	    Predictor('property_1').when(..., 0.1).when(..., 0.2)
-	    Predictor('property_2').when(True, 0.01).otherwise(0.02),
-		...
-	    Predictor('property_n').when(True, 0.00001).otherwise(0.00002)
-	)
+	my_lm = LinearModel(
+			    LinearModelType.ADDITIVE,   # or MULTIPLICATIVE or LOGISTIC
+			    0.0,  # INTERCEPT CAN BE FLOAT OR INTEGER
+			    Predictor('property_1').when(..., 0.1).when(..., 0.2)
+			    Predictor('property_2').when(True, 0.01).otherwise(0.02),
+				...
+			    Predictor('property_n').when(True, 0.00001).otherwise(0.00002)
+			)
 	```
 
 ## Calling a LinearModel
