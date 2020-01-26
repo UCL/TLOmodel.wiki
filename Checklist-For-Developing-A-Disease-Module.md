@@ -16,7 +16,7 @@
    - Note any underlying factors that have been found to be associated with this disease (will the model capture such indirect effects and, if not, how is that justified?);
    - Strategies for parameterisation of each parameter value;
    - Define what a successful calibration will look like (What do we want to ensure the model captures well?);
-   - Are the interventions arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0) and/or international treatment guidelines?
+   - Are the interventions arguably consistent with the [Malawi Treatment Guidelines](https://www.dropbox.com/s/qzmk8fnp07yxf06/malawi%20standard%20treatment%20guidelines%202015.pdf?dl=0) and/or international treatment guidelines?  Interventions which are not included currently in such guidelines (including because they are new interventions) but which could plausibly be considered for implementation in future it would be helpful if these are included, but initially kept "switched off" in the code. 
    - What is the flow of Health System Interaction events, health care seeking, and how 'squeezing' will affect these?
    - How this will relate to other modules; study their formats and discuss with TLO team members how this interaction can work?
 
