@@ -8,4 +8,4 @@
 
 ## Caveats
 
-* Using the `external=True` flag on a `Predictor` currently has a performance penalty, which may be significant on a large population. We are currently monitoring real-world usage to determine how to modify the code to avoid this.
+* Using the `external=True` flag on a `Predictor` currently has a performance penalty, which may be significant with a large population. We are currently monitoring real-world usage to determine how to modify the code to avoid this.
