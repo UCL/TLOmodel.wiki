@@ -12,6 +12,7 @@
 * [[Working with Dataframes in Pandas]]
 * [[Implementing a disease module]]
 * [[Cookbook]] (wip)
+* [[Using the LinearModel helper class]]
 
 ## Miscellaneous
 * [[Depression play]]
