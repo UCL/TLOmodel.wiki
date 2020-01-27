@@ -30,6 +30,8 @@ But, this gets messy for lots of conditions and this logic will often need to be
 
 * A LinearModel can be created anywhere in your code and stored for future execution. They are not supported as `PARAMETERS` of the modules but can be saved as instance variables (i.e. `self.xxx`) of modules and events. If you do intend to store LMs in this way, we recommend setting up a dictionary in the module's or event's `__init__` method with `self.lm = dict()` and adding any LMs you create to the dictionary with `self.lm['tobacco usage'] = LinearModel(xxx)`. This is to avoid having to initialise many instance variables in your `__init__`.
 
+
+
 ## Setup a LinearModel
 
 * A `LinearModel` is created by specifying its (i) type, (ii) intercept and (iii) one or more `Predictor`s
@@ -46,21 +48,47 @@ But, this gets messy for lots of conditions and this logic will often need to be
 			)
 	```
 
+
+## Calling a LinearModel
+Pass in a dataframe as an argument to the LinearModel's .predict() method. Note that the dataframe must contain columns that are named exactly as any (non-external) Predictor name. It will return a series with an index equal to index of the dataframe that is passed Thus:
+	```
+        result = my_lm.predict(df)
+	```
+
+Common use cases would be:
+* Passing in a subset of the main data frame:
+```
+result = my_lm.predict(df.loc[(df['is_alive']) & (df['age_years']<5)])
+```
+
+* Getting the result for one person and extracting the prediction as a value (not a series):
+```
+result = my_lm.predict(df.at[[person_id]]).values[0]
+```
+
+If you have specified an 'external' variable, you must pass it as an argument to the predict method.
+	```
+        my_lm = LinearModel(0.0, 
+			    Predictor('year', external=True).when(2010, 5).otherwise(1.0)
+                           )
+        result = my_lm.predict(df, year = 2010)
+	```
+
+
 ## Which LinearModelType do I want?
 Let y be the output of the model, x_i be indicator variables for a particular condition, beta_0 be the intercept term and beta_i the 'effects' then: 
 * The ADDITIVE model will provide: 
+
    ``` y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ... ```
 
 * The MULTIPLICATIVE model will provide:
+
    ``` y = beta_0 * (beta_1 * x_1) * (beta_2 * x_2) * ... ```
 
 The LOGISTIC model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'. Recall that the relationship between odds and probabilities are as follows:
 odds = prob / (1 - prob); odds = prob / (1 + prob)
 The intercept is the baseline odds and effects are the Odds Ratio. The model returns the *probability* that is implied by the model. 
 
-
-
-## Calling a LinearModel
 
 
 ## Caveats
