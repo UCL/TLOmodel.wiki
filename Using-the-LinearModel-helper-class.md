@@ -113,7 +113,8 @@ Let y be the output of the model, x_i be indicator variables for a particular co
 
    ``` y = beta_0 * (beta_1 * x_1) * (beta_2 * x_2) * ... ```
 
-The LOGISTIC model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'. Recall that the relationship between odds and probabilities are as follows:
+* The LOGISTIC model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'.
+Recall that the relationship between odds and probabilities are as follows:
 odds = prob / (1 - prob); odds = prob / (1 + prob)
 The intercept is the baseline odds and effects are the Odds Ratio. The model returns the *probability* that is implied by the model. 
 
@@ -121,14 +122,14 @@ The intercept is the baseline odds and effects are the Odds Ratio. The model ret
 Predictors specify how a particular column in the dataframe should affect the result of the LinearModel.
 
 The following uses are supported:
-* A boolean property: 
+* **A boolean property**: 
 ```
 Predictor('property_name').when(True, value_for_true).otherwise(value_for_false)
 
 Predictor('property_name').when(True, value_for_true)   # If false for a row, there will no effect of this predictor for that row
 ```
 
-* A property for which particular values are important:
+* **A property for which particular values are important**:
 '''
 Predictor('property_name').when('string_condition', value_for_condition).otherwise(value_for_otherwise)
 
@@ -137,7 +138,7 @@ Predictor('property_name').when('string_condition_one', value_for_condition_one)
                           .otherwise(value_for_otherwise)
 '''
 
-* A property for which particular range are to be selected
+* **A property for which particular range are to be selected**
 NB. .between is an *inclusive* range, such that .between(a,b) is True for values a and b and all values in-between.
 '''
 Predictor('property_name').when(.between(low_value, high_value), value_for_condition).otherwise(value_for_otherwise)
@@ -150,20 +151,20 @@ Predictor('property_name').when('<10', value_for_less_than_ten)
                           .when('<30', value_for_20_to_30)
 ```
 
-* A condition that is based on more than one variable.
+* **A condition that is based on more than one variable**
 Here the Predictor is defined with an empty set of parentheses and the condition is given as a string verbatim as it should be evaluated in the .when() condition.
 ```
 Predictor().when('(property_name_1 == True) & (property_name_2 == "M")', value_for_compound_condition)
 ```
 
-* A condition that is a function of the value of the Predictor
+* **A condition that is a function of the value of the Predictor**
 The value of the model may depend on a function of the predictor. For example, in the model y = k1 + k2*x^2, where k1 and k2 are constants. In this case, we provide the function -- either as a defined function or a lambda function - to the apply method of the Predictor.
 
 ```
 Predictor('property_name').apply(lambda x: (k1 + k2*(x**2)))
 ```
 
-* An External variable
+* **An External variable**
 An external variable is one that is not in the dataframe - for example year or some 'environmental' level variable that is the same for all individuals at the time that the model is used to predict.
 
 ```
@@ -185,7 +186,6 @@ If you have specified an 'external' variable, you must pass it as an argument to
 * Any number of .when() conditions can be specified but the order is important: for one row, successive .when() conditions are not evaluated if a previous .when() condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
 
 * An .otherwise() condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit .otherwise(0.0) for ADDITIVE models, an implicit .otherwise(1.0) for MULTIPLICATIVE models, and an implicit .otherwise() condition of Odds Ratio = 1.0 for LOGISTIC models.
-
 
 
 ## Caveats
