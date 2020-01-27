@@ -1,22 +1,22 @@
 ## When would you use the lm.LinearModel helper class?
 A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that they are expected to survive with some condition is dependent on characteristics of persons (e.g. their age at infection and their BMI). In these situations, you could create a lots of statement like this:
 
-'''
+```
 prob = 0.01
 for person_id in df.loc[df.is_alive].index:
    if df.at[person_id,'age_years'] < 5:
        prob = prob * 10`
    elif df.at[person_id,'age_years'] < 10:
        prob = prob * 2
-'''
+```
 
 Or: 
 
-'''
+```
 prob = pd.Series(0.01, index = df.index)
 prob.loc[df['age_years']<5] = prob.loc[df['age_years']<5]*10
 prob.loc[df['age_years']<10] = prob.loc[df['age_years']<5]*2
-'''
+```
 
 But, this gets messy for lots of conditions and this logic will often need to be used in several places (e.g. initialise_population and in the main module event). So, the LinearModel is a way of neatly containing all the information about how something is determined as a functional of individual characteristics. If you find yourself doing anything like the above, use a LinearModel instead! 
 
