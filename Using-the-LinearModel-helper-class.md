@@ -1,5 +1,5 @@
 ## When would you use the lm.LinearModel helper class?
-A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that they are expected to survive with some condition is dependent on characteristics of persons (e.g. their age at infection and their BMI). In these situations, you could create a lots of statement like this:
+A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that a newly infected person is expected to survive with some condition is dependent on some characteristics of persons (e.g. their age at infection and their BMI). In these situations, you could create a lots of statement like this:
 
 ```
 prob = 0.01
@@ -46,7 +46,22 @@ But, this gets messy for lots of conditions and this logic will often need to be
 			)
 	```
 
+## Which LinearModelType do I want?
+Let y be the output of the model, x_i be indicator variables for a particular condition, beta_0 be the intercept term and beta_i the 'effects' then: 
+* The ADDITIVE model will provide: 
+   ``` y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ... ```
+
+* The MULTIPLICATIVE model will provide:
+   ``` y = beta_0 * (beta_1 * x_1) * (beta_2 * x_2) * ... ```
+
+The LOGISTIC model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'. Recall that the relationship between odds and probabilities are as follows:
+odds = prob / (1 - prob); odds = prob / (1 + prob)
+The intercept is the baseline odds and effects are the Odds Ratio. The model returns the *probability* that is implied by the model. 
+
+
+
 ## Calling a LinearModel
+
 
 ## Caveats
 
