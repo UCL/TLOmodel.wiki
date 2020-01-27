@@ -67,12 +67,13 @@ result = my_lm.predict(df.at[[person_id]]).values[0]
 ```
 
 If you have specified an 'external' variable, you must pass it as an argument to the predict method.
-	```
+	
+```
         my_lm = LinearModel(0.0, 
 			    Predictor('year', external=True).when(2010, 5).otherwise(1.0)
                            )
         result = my_lm.predict(df, year = 2010)
-	```
+```
 
 
 ## Which LinearModelType do I want?
