@@ -130,19 +130,19 @@ Predictor('property_name').when(True, value_for_true)   # If false for a row, th
 ```
 
 * **A property for which particular values are important**:
-'''
+```
 Predictor('property_name').when('string_condition', value_for_condition).otherwise(value_for_otherwise)
 
 Predictor('property_name').when('string_condition_one', value_for_condition_one)
                           .when('string_condition_one', value_for_condition_two)
                           .otherwise(value_for_otherwise)
-'''
+```
 
 * **A property for which particular range are to be selected**
 NB. .between is an *inclusive* range, such that .between(a,b) is True for values a and b and all values in-between.
-'''
+```
 Predictor('property_name').when(.between(low_value, high_value), value_for_condition).otherwise(value_for_otherwise)
-'''
+```
 
 An alternative specification uses inequalities. (Note that successive when conditions are not evaluated for a row if a prior when condition has been specified)
 ```
@@ -182,7 +182,7 @@ If you have specified an 'external' variable, you must pass it as an argument to
 
 
 
-### Important Notes
+### Important Notes
 * Any number of .when() conditions can be specified but the order is important: for one row, successive .when() conditions are not evaluated if a previous .when() condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
 
 * An .otherwise() condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit .otherwise(0.0) for ADDITIVE models, an implicit .otherwise(1.0) for MULTIPLICATIVE models, and an implicit .otherwise() condition of Odds Ratio = 1.0 for LOGISTIC models.
