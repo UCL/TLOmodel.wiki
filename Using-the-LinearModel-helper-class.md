@@ -48,7 +48,37 @@ But, this gets messy for lots of conditions and this logic will often need to be
 			)
 	```
 
+Here is the canonical example:
 
+```
+    baseline_prob = 0.5
+    baseline_odds = prob / (1 - prob)
+    OR_X = 2   # Odds Ratio for Factor 'X'
+    OR_Y = 5   # Odds Ratio for Factor 'Y'
+
+    eq = LinearModel(
+        LinearModelType.LOGISTIC,                # We specify the Logistic model
+        baseline_odds,                           # The intercept term is the baseline_odds 
+        Predictor('FactorX').when(True, OR_X),   # We declare that 'FactorX' is a predictor. Anyone that has 'FactorX' as True, will have a higher odds, as given by OR_X
+        Predictor('FactorY').when(True, OR_Y)   # We declare that 'FactorY' is a predictor. Anyone that has 'FactorY' as True, will have a higher odds, as given by OR_Y
+    )
+
+    df = pd.DataFrame(data={
+        'FactorX': [False, True, False, True],
+        'FactorY': [False, False, True, True]
+    })
+
+    pred = eq.predict(df)       # We provide the dataframe as an argument to the LinearModel's predict method.
+    
+    # The result will be as expected.
+    assert all(pred.values == [
+        prob,
+        (odds * OR_X) / (1 + odds * OR_X),
+        (odds * OR_Y) / (1 + odds * OR_Y),
+        (odds * OR_X * OR_Y) / (1 + odds * OR_X * OR_Y)
+    ])
+
+```
 ## Calling a LinearModel
 Pass in a dataframe as an argument to the LinearModel's .predict() method. Note that the dataframe must contain columns that are named exactly as any (non-external) Predictor name. It will return a series with an index equal to index of the dataframe that is passed Thus:
 	```
