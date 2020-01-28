@@ -108,15 +108,15 @@ result = my_lm.predict(df.at[[person_id]]).values[0]
 
 ## Which LinearModelType do I want?
 The `ModelType` determines how the effects of each `Predictor` are combined to give the final result. Let _y_ be the output of the model, _x_i_ be indicator variables for a particular condition, _beta_0_ be the intercept term and _beta_i_ the 'effects' then: 
-* The `ADDITIVE` model will provide: 
+* The `LinearModelType.ADDITIVE` model will provide: 
 
-   ``` y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ... ```
+  _ y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ... _
 
-* The `MULTIPLICATIVE` model will provide:
+* The `LinearModelType.MULTIPLICATIVE` model will provide:
 
-   ``` y = beta_0 * (beta_1 * x_1) * (beta_2 * x_2) * ... ```
+   _y = beta_0 * (beta_1 * x_1) * (beta_2 * x_2) * ..._ 
 
-* The `LOGISTIC` model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'.
+* The `LinearModelType.LOGISTIC` model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'.
 Recall that the relationship between odds and probabilities are as follows:
 _odds = prob / (1 - prob); odds = prob / (1 + prob)_
 The intercept is the baseline odds and effects are the Odds Ratio. The model returns the *probability* that is implied by the model. 
@@ -147,7 +147,7 @@ NB. .between is an *inclusive* range, such that `.between(a,b)` is `True` for va
 Predictor('property_name').when(.between(low_value, high_value), value_for_condition).otherwise(value_for_otherwise)
 ```
 
-An alternative specification uses inequalities. (Note that successive when conditions are not evaluated for a row if a prior when condition has been specified)
+An alternative specification uses inequalities. Note that successive `.when()` conditions are not evaluated for a row if a prior `.when()` condition has been satisfied.
 ```
 Predictor('property_name').when('<10', value_for_less_than_ten)
                           .when('<20', value_for_10_to_20)
@@ -155,13 +155,18 @@ Predictor('property_name').when('<10', value_for_less_than_ten)
 ```
 
 * **A condition that is based on more than one variable**
-Here the Predictor is defined with an empty set of parentheses and the condition is given as a string verbatim as it should be evaluated in the .when() condition.
+Here the `Predictor` is defined with an empty set of parentheses and the condition is given in the `.when()` as a string verbatim as it should be evaluated; the value for when is assigned to the row when that condition is `True`.
 ```
-Predictor().when('(property_name_1 == True) & (property_name_2 == "M")', value_for_compound_condition)
+Predictor().when(string_of_compound_condition_that_will_yield_bool, value_for_compound_condition_true)
+```
+
+For example:
+```
+Predictor().when('(property_name_1 == True) & (property_name_2 == "M")', value_for_compound_condition_true)
 ```
 
 * **A condition that is a function of the value of the Predictor**
-The value of the model may depend on a function of the predictor. For example, in the model y = k1 + k2*x^2, where k1 and k2 are constants. In this case, we provide the function -- either as a defined function or a lambda function - to the apply method of the Predictor.
+The value of the model may depend on a function of the predictor. For example, in the model _y = k1 + k2*x^2_, where _k1_ and _k2_ are constants. In this case, we provide the function -- either as a defined function or a lambda function - to the `.apply()` method of the `Predictor`.
 
 ```
 Predictor('property_name').apply(lambda x: (k1 + k2*(x**2)))
@@ -180,15 +185,15 @@ If you have specified an 'external' variable, you must pass it as an argument to
         my_lm = LinearModel(0.0, 
 			    Predictor('external_variable_name', external=True).when(2010, 5.0).otherwise(1.0)
                            )
-        result = my_lm.predict(df, year = 2010)
+        result = my_lm.predict(df, year = self.sim.date.year)
 ```
 
 
 
 ### Important Notes
-* Any number of .when() conditions can be specified but the order is important: for one row, successive .when() conditions are not evaluated if a previous .when() condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
+* Any number of `.when()` conditions can be specified but the order is important: for one row / individual, successive `.when()` conditions are not evaluated if a previous `.when()` condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
 
-* An .otherwise() condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit .otherwise(0.0) for ADDITIVE models, an implicit .otherwise(1.0) for MULTIPLICATIVE models, and an implicit .otherwise() condition of Odds Ratio = 1.0 for LOGISTIC models.
+* An `.otherwise()` condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit `.otherwise(0.0)` for `ADDITIVE` models, an implicit `.otherwise(1.0)` for `MULTIPLICATIVE` models, and an implicit `.otherwise()` condition of Odds Ratio = 1.0 for `LOGISTIC` models.
 
 
 ## Caveats
