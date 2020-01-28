@@ -5,7 +5,7 @@ A common situation in the model is that you want to determine the probability of
 prob = 0.01
 for person_id in df.loc[df.is_alive].index:
    if df.at[person_id,'age_years'] < 5:
-       prob = prob * 10`
+       prob = prob * 10
    elif df.at[person_id,'age_years'] < 10:
        prob = prob * 2
 ```
