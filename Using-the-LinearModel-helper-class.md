@@ -20,7 +20,7 @@ prob.loc[df['age_years'] < 10] = prob.loc[df['age_years'] < 5] * 2
 
 But, this gets messy for lots of conditions and this logic will often need to be used in several places (e.g. initialise_population and in the main module event). So, the LinearModel is a way of neatly containing all the information about how something is determined as a function of individual characteristics.
 
-_If you find yourself doing anything like the above, use a LinearModel instead!_
+_If you find yourself doing anything like the above, use a `LinearModel` instead!_
 
 
 ## When would you _not_ use the helper class?
