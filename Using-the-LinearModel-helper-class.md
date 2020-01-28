@@ -14,8 +14,8 @@ Or:
 
 ```
 prob = pd.Series(0.01, index = df.index)
-prob.loc[df['age_years'] < 5] *= 10
-prob.loc[df['age_years'] < 10] *= 2
+prob.loc[df.age_years.between(0, 5)] *= 10
+prob.loc[df.age_years.between(5, 10)] *= 2
 ```
 
 But, this gets messy for lots of conditions and this logic will often need to be used in several places (e.g. initialise_population and in the main module event). So, the LinearModel is a way of neatly containing all the information about how something is determined as a function of individual characteristics.
