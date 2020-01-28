@@ -51,7 +51,7 @@ _If you find yourself doing anything like the above, use a `LinearModel` instead
 			)
 	```
 
-Here is the canonical example a `LOGISTIC` model:
+Here is the canonical example of a `LinearModelType.LOGISTIC` model:
 
 ```
     baseline_prob = 0.5
