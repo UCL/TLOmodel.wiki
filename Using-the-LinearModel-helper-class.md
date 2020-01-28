@@ -142,7 +142,8 @@ Predictor('property_name').when('string_condition_one', value_for_condition_one)
 ```
 
 * **A property for which particular range are to be selected**
-NB. .between is an *inclusive* range, such that `.between(a,b)` is `True` for values _a_ and _b_ and _all values in-between_.
+
+NB. `.between` is an *inclusive* range, such that `.between(a,b)` is `True` for values _a_ and _b_ and _all values in-between_.
 ```
 Predictor('property_name').when(.between(low_value, high_value), value_for_condition).otherwise(value_for_otherwise)
 ```
