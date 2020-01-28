@@ -33,7 +33,7 @@ _If you find yourself doing anything like the above, use a `LinearModel` instead
 
 * A LinearModel can be created anywhere in your code and stored for future execution. They are not supported as `PARAMETERS` of the modules but can be saved as instance variables (i.e. `self.xxx`) of modules and events. If you do intend to store LMs in this way, we recommend setting up a dictionary in the module's or event's `__init__` method with `self.lm = dict()` and adding any LMs you create to the dictionary with `self.lm['tobacco usage'] = LinearModel(xxx)`. This is to avoid having to initialise many instance variables in your `__init__`.
 
-* An expected common usage will be to define this `read_parameters()`.  You will have read in parameters from an external file and can then assemble these models and store them (as above). They will be then ready for use in `initialise_population()` and beyond!
+* An expected common usage will be to define this in `read_parameters()`.  You will have read in parameters from an external file and can then assemble these models and store them (as above). They will be then ready for use in `initialise_population()` and beyond!
 
 ## Setup a LinearModel
 
@@ -84,7 +84,7 @@ Here is the canonical example of a `LinearModelType.LOGISTIC` model:
 ```
 
 Note that:
-* All models must have intercept -- this is the value this is given to all individuals / rows in the dataframe. If there are no predictors then this is the final value for each individual / row in the `ADDITIVE` and `MULTIPLICATIVE` model types, and this value will be transformed as x/(1+x) for the final value value in the `LOGISTIC` model type (see below for more information on this).
+* All models must have intercept -- this is the value this is given to all individuals/rows in the dataframe. If there are no predictors then this is the final value for each individual/row in the `ADDITIVE` and `MULTIPLICATIVE` model types, and this value will be transformed as x/(1+x) for the final value value in the `LOGISTIC` model type (see below for more information on this).
 * The model can have no predictors -- in which case, see above! This 'hollow' mode is helpful when sketching out the logic of a module without specifying the details of how individuals' characteristics might affect things.
 * The model can have any number of predictors --- and each will be applied independently and then combined according to the model type (see below).
 
