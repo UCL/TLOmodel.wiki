@@ -110,7 +110,7 @@ result = my_lm.predict(df.at[[person_id]]).values[0]
 The `ModelType` determines how the effects of each `Predictor` are combined to give the final result. Let _y_ be the output of the model, _x_i_ be indicator variables for a particular condition, _beta_0_ be the intercept term and _beta_i_ the 'effects' then: 
 * The `LinearModelType.ADDITIVE` model will provide: 
 
-  _ y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ... _
+  _y = beta_0 + beta_1 * x_1 + beta_2 * x_2 + ..._
 
 * The `LinearModelType.MULTIPLICATIVE` model will provide:
 
