@@ -14,8 +14,8 @@ Or:
 
 ```
 prob = pd.Series(0.01, index = df.index)
-prob.loc[df['age_years'] < 5] = prob.loc[df['age_years'] < 5] * 10
-prob.loc[df['age_years'] < 10] = prob.loc[df['age_years'] < 5] * 2
+prob.loc[df['age_years'] < 5] *= 10
+prob.loc[df['age_years'] < 10] *= 2
 ```
 
 But, this gets messy for lots of conditions and this logic will often need to be used in several places (e.g. initialise_population and in the main module event). So, the LinearModel is a way of neatly containing all the information about how something is determined as a function of individual characteristics.
@@ -89,15 +89,15 @@ Note that:
 * The model can have any number of predictors --- and each will be applied independently and then combined according to the model type (see below).
 
 ## Calling a LinearModel
-Pass in a `pd.DataFrame` as an argument to the LinearModel's `.predict()` method. Note that the dataframe must contain columns that are named exactly as any (non-external) Predictor name. It will return a series with an index equal to index of the dataframe that is passed Thus:
+Pass in population `pd.DataFrame` (or subset of the population dataframe) as an argument to the LinearModel's `.predict()` method. Note that the dataframe must contain columns that are named exactly as any (non-external) Predictor name. It will return a series with an index equal to index of the dataframe that is passed Thus:
 	```
         result = my_lm.predict(df)
 	```
 
 Common use cases would be:
-* Passing in a subset of the main data frame:
+* Passing in a subset of the main population data frame:
 ```
-result = my_lm.predict(df.loc[(df['is_alive']) & (df['age_years'] < 5)])
+result = my_lm.predict(df.loc[df.is_alive & (df.age_years < 5)])
 ```
 
 * Getting the result for one person and extracting the prediction as a value (not a pd.Series):
@@ -145,10 +145,10 @@ Predictor('property_name').when('string_condition_one', value_for_condition_one)
 
 NB. `.between` is an *inclusive* range, such that `.between(a,b)` is `True` for values _a_ and _b_ and _all values in-between_.
 ```
-Predictor('property_name').when(.between(low_value, high_value), value_for_condition).otherwise(value_for_otherwise)
+Predictor('property_name').when('.between(low_value, high_value)', value_for_condition).otherwise(value_for_otherwise)
 ```
 
-An alternative specification uses inequalities. Note that successive `.when()` conditions are not evaluated for a row if a prior `.when()` condition has been satisfied.
+An alternative specification uses inequalities. Note that successive `.when()` conditions on a Predictor are not evaluated for a row if a prior `.when()` condition has been satisfied.
 ```
 Predictor('property_name').when('<10', value_for_less_than_ten)
                           .when('<20', value_for_10_to_20)
@@ -166,7 +166,7 @@ For example:
 Predictor().when('(property_name_1 == True) & (property_name_2 == "M")', value_for_compound_condition_true)
 ```
 
-* **A condition that is a function of the value of the Predictor**
+* **A coefficient that is a function of the value of the Predictor**
 The value of the model may depend on a function of the predictor. For example, in the model _y = k1 + k2*x^2_, where _k1_ and _k2_ are constants. In this case, we provide the function -- either as a defined function or a lambda function - to the `.apply()` method of the `Predictor`.
 
 ```
@@ -192,7 +192,7 @@ If you have specified an 'external' variable, you must pass it as an argument to
 
 
 ### Important Notes
-* Any number of `.when()` conditions can be specified but the order is important: for one row / individual, successive `.when()` conditions are not evaluated if a previous `.when()` condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
+* Any number of `.when()` conditions can be specified on a Predictor but the order is important: for one row / individual, successive `.when()` conditions are not evaluated if a previous `.when()` condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
 
 * An `.otherwise()` condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit `.otherwise(0.0)` for `ADDITIVE` models, an implicit `.otherwise(1.0)` for `MULTIPLICATIVE` models, and an implicit `.otherwise()` condition of Odds Ratio = 1.0 for `LOGISTIC` models.
 
