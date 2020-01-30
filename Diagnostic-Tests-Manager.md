@@ -11,9 +11,12 @@ It will also be the case that the results of many investigations will not be com
 
 It therefore will often make sense to use the Diagnostic Tests Manager. 
 
-## Basic Concepts
-aa
-### Preparation: To take place in `initialise_simulation()`
+
+## Basic Concepts
+
+### Preparation
+The following steps would usually be done at:  `initialise_simulation()`
+
 * The principle is that there is some __'property'__ of the individual that is not "visible" to the clinician [unlike a symptom, which is] but which is, nevertheless, potentially subject to investigation.
 
 * A particular __'test'__ is something that can be used to examine that property. This may or may not entail the use consumables, and the reporting of the test may be subject to error. This information is stored in a helper class called a `DxTest`. Thus, for example:
@@ -42,7 +45,7 @@ They are registered by providing a name for them in the argument that is passed.
 
 ```
 
-* 'Tests' can be assembled into __'TestLines'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). 
+* 'DxTests' can be assembled into a __'TestLine'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). [NB. When a single DxTest is registered this is equivalent to a TestLine of length 1.]
 
 For example:
 
@@ -69,8 +72,16 @@ For example:
   
 ```
 
+Note: 
+- A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
+- The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
+- The `RandomState` used by the DxManager to evaluate tests is that of the HealthSystem module.
 
-* 
+### Execution
+
+The following steps will usually be done during an `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
+
+* A __test__ or __testLine__ 
 
 
 
