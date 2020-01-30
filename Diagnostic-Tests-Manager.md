@@ -114,7 +114,9 @@ The `DxTest` will read the value of a property and return it exactly as it is in
 If the property is `dtype=bool`, then a sensitivity and specificity parameter can be used. The result returned by the test will reflect this error.
 
 * Read of a continuous property with random errors
-If the property is 'dtype=float`, then a `random_error_stdev` parameter can be used. The result returned by the test will be of the form: `test_value = true_value + error` where `error ~ N(0, random_error_stdev)'
+If the property is 'dtype=float`, then a `random_error_stdev` parameter can be used. The result returned by the test will be of the form:
+`test_value = true_value + error`
+where `error ~ N(0, random_error_stdev)`
 
 ## Notes
 
