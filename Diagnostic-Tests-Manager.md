@@ -12,7 +12,7 @@ It will also be the case that the results of many investigations will not be com
 It therefore will often make sense to use the Diagnostic Tests Manager. 
 
 ## Basic Concepts
-
+aa
 ### Preparation: To take place in `initialise_simulation()`
 * The principle is that there is some __'property'__ of the individual that is not "visible" to the clinician [unlike a symptom, which is] but which is, nevertheless, potentially subject to investigation.
 
