@@ -76,7 +76,24 @@ For example:
 
 The following steps will usually be done during an `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
 
-* A __test__ or __testLine__ 
+* A __test__ or __testLine__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of Test/TestLines that should be run. For example:
+```
+    dx_manager.run_dx_test(
+                    dx_test='test_for_mi_status',
+                    hsi_event=self                    # self will typically be the HSI_Event that is calling the DxManager
+    )
+
+    dx_manager.run_dx_test(
+                    dx_test=[test1, test2, test3],
+                    hsi_event=self                    # self will typically be the HSI_Event that is calling the DxManager
+    )
+```
+
+*Returns*: 
+* If more than one dx_test is request, then the return will be the a `dict()` of the form `{test_name: test_result}`.
+* If only one dx_test is requested, then the return will be the value of the test, or `None` if the test failed (consumable was not available). You can force the output to be in the form of a `dict()` by passing, `use_dict=True` in `run_dx_test()`: `dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict=True)'
+
+
 
 
 
