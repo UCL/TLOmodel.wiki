@@ -12,7 +12,7 @@ It will also be the case that the results of many investigations will not be com
 It therefore will often make sense to use the Diagnostic Tests Manager. 
 
 
-## Basic Concepts
+## Overview
 
 ### Preparation
 The following steps would usually be done at:  `initialise_simulation()`
@@ -30,6 +30,14 @@ The following steps would usually be done at:  `initialise_simulation()`
         specificity=0.80,                   # it has an 80% chance of returning a negative when the true value is negative
     )
 ```
+
+* The consumables that are required and consumed in the course of performing this test can be:
+- Specified as single item_code: use `cons_req_as_item_code=`. This is an integer value for the consumables code.
+- Specified as consumable footprint: use `cons_req_as_footprint=`. The footprint must be [formatted appropriately](https://github.com/UCL/TLOmodel/blob/80a4f936e5f2046b7db6f5239473aaf355a4e897/src/tlo/methods/healthsystem.py#L516). 
+- Nothing: do not specify `cons_req_as_item_code` or `cons_req_as_footprint` (or set both to `None`).
+For more information about consumables, item codes and footprints, see [here](https://github.com/UCL/TLOmodel/blob/80a4f936e5f2046b7db6f5239473aaf355a4e897/src/tlo/methods/healthsystem.py#L516)
+
+
 
 * The test are then registered with the Diagnostic Test Manager, which is a part of the HealthSystem Model: `sim.modules['HealthSystem'].dx_manager`.
 They are registered by providing a name for them in the argument that is passed. For example:
@@ -96,9 +104,7 @@ The following steps will usually be done during an `HSI_Event` (either within th
 
 
 
-
-
-## Basic Syntax and Options For use
+## Different Types of Test
 
 
 ## Notes
