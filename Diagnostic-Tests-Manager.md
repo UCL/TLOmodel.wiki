@@ -72,11 +72,6 @@ For example:
   
 ```
 
-Note: 
-- A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
-- The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
-- The `RandomState` used by the DxManager to evaluate tests is that of the HealthSystem module.
-
 ### Execution
 
 The following steps will usually be done during an `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
@@ -88,4 +83,12 @@ The following steps will usually be done during an `HSI_Event` (either within th
 ## Basic Syntax and Options For use
 
 
+## Notes
+
+- A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
+- The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
+- The `RandomState` used by the DxManager to evaluate tests is that of the HealthSystem module.
+
+## Further Features:
+What else would be useful here? Let @tbhallett know! 
 
