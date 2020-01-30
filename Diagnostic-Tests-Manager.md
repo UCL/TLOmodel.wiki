@@ -26,7 +26,17 @@ It therefore will often make sense to use the Diagnostic Tests Manager.
     )
 ```
 
-* 'Tests' can be 
+* The test are then registered with the Diagnostic Test Manager, which is a part of the HealthSystem Model: `sim.modules['HealthSystem'].dx_manager`.
+They are registered by providing a name for them in the argument that is passed. For example:
+```
+   dx_manager.register_dx_test(name_of_my_test = my_test, name_of_my_other_test = my_other test)
+   dx_manager.register_dx_test(name_of_one_more_test = this_is_the_last_test)
+
+```
+
+* 'Tests' can be assembled into lines of tests - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically
+
+
 
 ## Basic Syntax 
 
