@@ -40,14 +40,36 @@ They are registered by providing a name for them in the argument that is passed.
 
 ```
 
-* 'Tests' can be assembled into lines of tests - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically
+* 'Tests' can be assembled into __'TestLines'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). 
+
+For example:
+
+```
+    # This test is the first choice
+    test_for_mi_first_choice = DxTest(
+        cons_req_as_footprint=cons_first_choice_test,
+        property='mi_status'
+    )
+
+    # This test is the second choice (use only if test1 fails)
+    test_for_mi_second_choice = DxTest(
+        cons_req_as_footprint=cons_second_choice_test,
+        property='mi_status'
+    )
+
+    # Register TestLine with DxManager:
+    dx_manager.register_dx_test(test_for_mi_status=
+                                                   [
+                                                       test_for_mi_first_choice,
+                                                       test_for_mi_second_choice,
+                                                    ])
+
+  
+```
 
 
 
-## Basic Syntax 
-
-
-## Examples
+## Basic Syntax and Options For use
 
 
 
