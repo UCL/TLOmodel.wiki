@@ -12,6 +12,8 @@ It will also be the case that the results of many investigations will not be com
 It therefore will often make sense to use the Diagnostic Tests Manager. 
 
 ## Basic Concepts
+
+### Preparation: To take place in `initialise_simulation()`
 * The principle is that there is some __'property'__ of the individual that is not "visible" to the clinician [unlike a symptom, which is] but which is, nevertheless, potentially subject to investigation.
 
 * A particular __'test'__ is something that can be used to examine that property. This may or may not entail the use consumables, and the reporting of the test may be subject to error. This information is stored in a helper class called a `DxTest`. Thus, for example:
@@ -51,7 +53,7 @@ For example:
         property='mi_status'
     )
 
-    # This test is the second choice (use only if test1 fails)
+    # This test is the second choice (use only if first choice fails)
     test_for_mi_second_choice = DxTest(
         cons_req_as_footprint=cons_second_choice_test,
         property='mi_status'
@@ -66,6 +68,9 @@ For example:
 
   
 ```
+
+
+* 
 
 
 
