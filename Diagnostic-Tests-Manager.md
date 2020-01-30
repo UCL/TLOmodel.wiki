@@ -105,7 +105,16 @@ The following steps will usually be done during an `HSI_Event` (either within th
 
 
 ## Different Types of Test
+TODO:
+The following types of test are currently supported:
+* Direct read of a property
+The `DxTest` will read the value of a property and return it exactly as it is in the `sim.population.props` dataframe
 
+* Read of a bool property with classification errors
+If the property is `dtype=bool`, then a sensitivity and specificity parameter can be used. The result returned by the test will reflect this error.
+
+* Read of a continuous property with random errors
+If the property is 'dtype=float`, then a `random_error_stdev` parameter can be used. The result returned by the test will be of the form: `test_value = true_value + error` where `error ~ N(0, random_error_stdev)'
 
 ## Notes
 
