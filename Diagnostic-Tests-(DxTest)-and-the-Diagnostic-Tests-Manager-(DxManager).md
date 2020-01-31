@@ -19,7 +19,7 @@ The following steps would usually be done at:  `initialise_simulation()`
 
 * The principle is that there is some __'property'__ of the individual that is not "visible" to the clinician [unlike a symptom, which is] but which is, nevertheless, potentially subject to investigation.
 
-* A particular __'test'__ is something that can be used to examine that property. This may or may not entail the use consumables, and the reporting of the test may be subject to error. This information is stored in a helper class called a `DxTest`. Thus, for example:
+* A particular __'DxTest'__ is something that can be used to examine that property. This may or may not entail the use consumables and the reporting of the test may be subject to error. This information is stored in a helper class called a `DxTest`. Thus, for example:
 
 ```
     # Declare a DxTest
@@ -31,7 +31,7 @@ The following steps would usually be done at:  `initialise_simulation()`
     )
 ```
 
-* The consumables that are required and consumed in the course of performing this test can be:
+* The consumables that are required and consumed in the course of performing this `DxTest` can be:
 - Specified as single item_code: use `cons_req_as_item_code=`. This is an integer value for the consumables code.
 - Specified as consumable footprint: use `cons_req_as_footprint=`. The footprint must be [formatted appropriately](https://github.com/UCL/TLOmodel/blob/80a4f936e5f2046b7db6f5239473aaf355a4e897/src/tlo/methods/healthsystem.py#L516). 
 - Nothing: do not specify `cons_req_as_item_code` or `cons_req_as_footprint` (or set both to `None`).
@@ -39,7 +39,7 @@ For more information about consumables, item codes and footprints, see [here](ht
 
 
 
-* The test are then registered with the Diagnostic Test Manager, which is a part of the HealthSystem Model: `sim.modules['HealthSystem'].dx_manager`.
+* The `DxTest`s are then registered with the Diagnostic Test Manager, which is a part of the HealthSystem Model: `sim.modules['HealthSystem'].dx_manager`.
 They are registered by providing a name for them in the argument that is passed. For example:
 ```
    dx_manager.register_dx_test(
@@ -53,7 +53,7 @@ They are registered by providing a name for them in the argument that is passed.
 
 ```
 
-* 'DxTests' can be assembled into a __'TestLine'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). [NB. When a single DxTest is registered this is equivalent to a TestLine of length 1.]
+* 'DxTests' can be assembled into a __'List of `DxTest`s'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). [NB. When a single DxTest is registered this is equivalent to a TestLine of length 1.]
 
 For example:
 
