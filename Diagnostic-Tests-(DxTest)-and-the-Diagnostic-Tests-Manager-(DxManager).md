@@ -87,12 +87,12 @@ The following steps will usually be done during an individual-level `HSI_Event` 
 * A __`DxTest`__ or __List of `DxTest`__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of `DxTest`(s) that should be run. For example:
 ```
     dx_manager.run_dx_test(
-                    dx_test='test_for_mi_status',
+                    dx_tests_to_run='test_for_mi_status',
                     hsi_event=self                    # self will typically be the HSI_Event that is calling the DxManager
     )
 
     dx_manager.run_dx_test(
-                    dx_test=[test1, test2, test3],
+                    dx_tests_to_run=['test1', 'test2', 'test3'],
                     hsi_event=self                    
     )
 ```
