@@ -53,7 +53,7 @@ They are registered by providing a name for them in the argument that is passed.
 
 ```
 
-* 'DxTests' can be assembled into a __'List of `DxTest`s'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of DxTest to the `.register_dx_test()` method instead of a single DxTest object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). [NB. When a single DxTest is registered this is equivalent to a TestLine of length 1.]
+* `DxTest`s can be assembled into a __'List of `DxTest`s'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of `DxTest` to the `.register_dx_test()` method instead of a single `DxTest` object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). 
 
 For example:
 
@@ -84,7 +84,7 @@ For example:
 
 The following steps will usually be done during an `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
 
-* A __test__ or __testLine__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of Test/TestLines that should be run. For example:
+* A __`DxTest`__ or __List of `DxTest`__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of Test/TestLines that should be run. For example:
 ```
     dx_manager.run_dx_test(
                     dx_test='test_for_mi_status',
