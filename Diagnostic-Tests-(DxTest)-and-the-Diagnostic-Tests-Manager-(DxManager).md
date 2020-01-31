@@ -82,7 +82,7 @@ For example:
 
 ### Execution
 
-The following steps will usually be done during an `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
+The following steps will usually be done during an individual-level `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
 
 * A __`DxTest`__ or __List of `DxTest`__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of `DxTest`(s) that should be run. For example:
 ```
@@ -99,8 +99,15 @@ The following steps will usually be done during an `HSI_Event` (either within th
 
 * Returns: 
   * If more than one `DxTest` is run, then the `return` will be the a `dict()` of the form `{test_name: test_result}`.
-  * If only one dx_test is requested, then the `return` will be the value of the test, or `None` if the test failed (consumable was not available). You can force the output to be in the form of a `dict()` by passing `use_dict=True` in `run_dx_test()`:
-```dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict=True)```
+```dict_of_results = dx_manager.run_dx_test(
+                                        dx_test=[
+                                                 'my_test_1',
+                                                 'my_test_2',
+                                        hsi_event=self
+                      )```
+
+  * If only one dx_test is requested, then the `return` will be the value of the test, or `None` if the test failed (consumable was not available). You can force the output to be in the form of a `dict()` by passing `use_dict_for_single=True` in `run_dx_test()`:
+```scaler_value = dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict_for_single=True)```
 
 
 
@@ -123,6 +130,7 @@ where `error ~ N(0, random_error_stdev)`
 - A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
 - The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
 - The `RandomState` used by the DxManager to evaluate tests is that of the HealthSystem module.
+- The `HSI_Event` that is using the DxManager must be an individual level HSI
 
 ## Further Features:
 What else would be useful here? Let @tbhallett know! 
