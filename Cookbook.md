@@ -501,6 +501,127 @@ plt.savefig('plot_map_paracetamol_stock_out_days.png', bbox_inches="tight", dpi=
 plt.show()
 ```
 
+## Logging
+
+### TLO logging setup
+
+#### Analysis or test script logging setup
+This structure should be used for the **analysis or test script**. The `sim.configure_logging`
+method does all configuration of the logger and takes in a `logfile_prefix`. By default
+this outputs a logfile in TLOmodel/outputs in the form "<logfile_prefix>__<YYYY-MM-DD_HH:MM:SS>.log". 
+
+This logfile path is returned for reading in the logfile later on.
+
+```python
+# Establish the simulation object
+start_date = Date(year=2010, month=1, day=1)
+end_date = Date(year=2010, month=12, day=31)
+popsize = 2000
+sim = Simulation(start_date=start_date)
+
+# Register the appropriate modules``
+sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+
+# configure logging after registering modules
+logfile = sim.configure_logging(filename="LogFile")
+
+# Run the simulation
+sim.seed_rngs(0)
+sim.make_initial_population(n=popsize)
+sim.simulate(end_date=end_date)
+# No filehandler flushing is required
+# ...
+```
+
+#### Disease module logging setup
+
+When using logging within a disease module, you just need to make sure you're importing 
+logging from tlo
+
+```python
+from tlo import logging
+# everything else is the same 
+```
+
+### Custom output directory for logfile
+
+A custom output directory for the log can be set: 
+```python
+
+custom_dir = "./path/to/custom/dir/"
+
+# configure logging after registering modules
+logfile = sim.configure_logging(filename="LogFile", directory=custom_dir)
+
+```
+
+In a test you would do this using the `tmpdir` fixture like so:
+
+```python
+
+def test_example(tmpdir):
+    # Establish the simulation object
+    sim = Simulation(start_date=start_date)
+    # ...   
+    # Register modules
+    # ...
+    logfile = sim.configure_logging(filename="log", directory=tmpdir)
+    # Run the simulation
+    # ...
+    # 
+    # read the results
+    logfile = parse_log_file(f)
+
+```
+
+### Only show logging for specific modules
+
+You can pass in a dictionary of logging levels to the `configure_logging()` method,
+with '*' being a wildcard for all disease modules. Because this is evaluated
+in the order that the dictionary is in, you can disable all disease modules,
+then enable just the ones that you are interested in.
+
+```python
+from tlo import logging
+# ...
+
+# Establish the simulation object
+# ...   
+# Register modules
+sim.register(demography.Demography(resourcefilepath=resourcefilepath))
+sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+sim.register(enhanced_lifestyle.Lifestyle(resourcefilepath=resourcefilepath))
+sim.register(healthsystem.HealthSystem(resourcefilepath=resourcefilepath,
+                                       service_availability=service_availability,
+                                       capabilities_coefficient=1.0,
+                                       mode_appt_constraints=2))
+sim.register(symptommanager.SymptomManager(resourcefilepath=resourcefilepath))
+sim.register(healthseekingbehaviour.HealthSeekingBehaviour())
+sim.register(dx_algorithm_child.DxAlgorithmChild())
+sim.register(mockitis.Mockitis())
+sim.register(chronicsyndrome.ChronicSyndrome())logfile = sim.configure_logging("test_log", output_dir=tmpdir)
+
+# Here, I only an interested in logging the output from mockitis and symptom manager:
+custom_levels = {
+    '*': logging.CRITICAL,  # disable logging for all modules
+    'tlo.methods.mockitis': logging.INFO,  # enable logging at INFO level
+    'tlo.methods.symptommanager': logging.INFO,  # enable logging at INFO level
+
+}
+
+# use the custom levels in the configuration of the logging
+logfile = sim.configure_logging(filename="LogFile", custom_levels=custom_levels)
+
+
+# Run the simulation
+# ...
+# 
+# read the results
+logfile = parse_log_file(f)
+
+```
+
 ### Logging based on cumulative (TODO)
 TODO: Insert code to show how logging can be the cumulative since the last logging event
 

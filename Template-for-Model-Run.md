@@ -1,7 +1,4 @@
-```
-import datetime
-import logging
-import os
+```python
 from pathlib import Path
 
 from tlo import Date, Simulation
@@ -19,8 +16,6 @@ from tlo.methods import (
     symptommanager,
 )
 
-# Output path [NB. Working directory must be set to the root of TLO: TLOmodel]
-outputpath = Path('./outputs')
 
 # The Resource files [NB. Working directory must be set to the root of TLO: TLOmodel]
 resourcefilepath = Path('./resources')
@@ -31,23 +26,10 @@ end_date = Date(year=2010, month=12, day=31)
 popsize = 2000
 sim = Simulation(start_date=start_date)
 
-# date-stamp to label log files and any other outputs
-datestamp = datetime.date.today().strftime("__%Y_%m_%d")
-
-# Establish the logger``
-logfile = outputpath + 'LogFile' + datestamp + '.log'
-
-if os.path.exists(logfile):
-    os.remove(logfile)
-fh = logging.FileHandler(logfile)
-fr = logging.Formatter("%(levelname)s|%(name)s|%(message)s")
-fh.setFormatter(fr)
-logging.getLogger().addHandler(fh)
-
 # Make all services available:
 service_availability = ['*']
 
-# Register the appropriate modules``
+# Register the appropriate 'core' modules
 sim.register(demography.Demography(resourcefilepath=resourcefilepath))
 sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
 sim.register(enhanced_lifestyle.Lifestyle(resourcefilepath=resourcefilepath))
@@ -63,15 +45,17 @@ sim.register(healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=reso
 sim.register(dx_algorithm_child.DxAlgorithmChild(resourcefilepath=resourcefilepath))
 sim.register(healthburden.HealthBurden(resourcefilepath=resourcefilepath))
 
+# Register disease modules of interest:
+# ...
 
-# Register disease modules:
-# << ---- >>
 
-# Run the simulation and flush the logger
+# configure logging after registering modules
+logfile = sim.configure_logging(filename="LogFile")
+
+# Run the simulation
 sim.seed_rngs(0)
 sim.make_initial_population(n=popsize)
 sim.simulate(end_date=end_date)
-fh.flush()
 
 # Read the results
 output = parse_log_file(logfile)
