@@ -118,7 +118,7 @@ The `ModelType` determines how the effects of each `Predictor` are combined to g
 
 * The `LinearModelType.LOGISTIC` model is different as it is designed to accept the outputs of standard logistic regression, which are based on 'odds'.
 Recall that the relationship between odds and probabilities are as follows:
-_odds = prob / (1 - prob); odds = prob / (1 + prob)_
+_odds = prob / (1 - prob); prob = odds / (1 + odds)_
 The intercept is the baseline odds and effects are the Odds Ratio. The model returns the *probability* that is implied by the model. 
 
 ## Predictors
