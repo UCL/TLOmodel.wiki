@@ -42,6 +42,7 @@ from tlo import DateOffset, Module, Parameter, Property, Types # <--
 - Remove `import logging`
 - add `logging` to the line with `from tlo import`
   - This should be after Capital imports, and in alphabetical order
+- the rest of your interaction with logging is the same!
 
 ```python
 import math
