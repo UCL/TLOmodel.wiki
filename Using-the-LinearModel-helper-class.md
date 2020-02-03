@@ -102,7 +102,7 @@ result = my_lm.predict(df.loc[df.is_alive & (df.age_years < 5)])
 
 * Getting the result for one person and extracting the prediction as a value (not a pd.Series):
 ```
-result = my_lm.predict(df.at[[person_id]]).values[0]
+result = my_lm.predict(df.loc[[person_id]]).values[0]
 ```
 
 
