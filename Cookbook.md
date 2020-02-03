@@ -25,9 +25,11 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Plotting point data with values](#plotting-point-data-with-values)
   * [Outputting a map](#outputting-a-map)
   * [Full example of map plotting code](#full-example-of-map-plotting-code)
+* [Logging](#logging)
+  * [Default logging setup](#default-logging-setup)
+  * [Customising logging setup](#customising-logging-setup)
 ## Building dataframes iteratively
 ## Merging two dataframes together
-
 
 ## Date arithmetic
 [Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
@@ -503,7 +505,7 @@ plt.show()
 
 ## Logging
 
-### TLO logging setup
+### Default logging setup
 
 #### Analysis or test script logging setup
 This structure should be used for the **analysis or test script**. The `sim.configure_logging`
@@ -541,12 +543,14 @@ logging from tlo
 
 ```python
 from tlo import logging
-# everything else is the same 
+# usage in the rest of the script is the same
 ```
 
-### Custom output directory for logfile
+### Customising logging setup
 
-A custom output directory for the log can be set: 
+#### Custom output directory for logfile
+
+The default logging directory is `.outputs/`, this can be set using the directory argument: 
 ```python
 
 custom_dir = "./path/to/custom/dir/"
@@ -575,7 +579,7 @@ def test_example(tmpdir):
 
 ```
 
-### Only show logging for specific modules
+#### Only show logging for specific modules
 
 You can pass in a dictionary of logging levels to the `configure_logging()` method,
 with '*' being a wildcard for all disease modules. Because this is evaluated
