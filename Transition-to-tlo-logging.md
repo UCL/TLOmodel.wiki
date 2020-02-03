@@ -6,7 +6,7 @@
 (this means accepting the changes from master). See
 [Cookbook#logging](https://github.com/UCL/TLOmodel/wiki/Cookbook#logging)  if merge conflicts
 appear that are unclear.
-- Update your files (changes to lines are highlighted with ` # <--`):
+- Update your files.(changes to lines are highlighted with ` # <--`), in old usage these lines are deleted and in new usage new lines are added or updated. The list of the steps to change are in the new usage subheader for each file type.
   - [Disease modules](#disease-modules)
   - Analysis scripts with [all logging enabled](#analysis-scripts-all-logging-enabled)
    or [logging specific levels](#analysis-scripts-only-logging-specific-modules)
@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from tlo import DateOffset, Module, Parameter, Property, Types # <--
+from tlo import DateOffset, Module, Parameter, Property, Types
 # ...
 ```
 
