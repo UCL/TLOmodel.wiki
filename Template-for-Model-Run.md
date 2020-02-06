@@ -24,7 +24,9 @@ resourcefilepath = Path('./resources')
 start_date = Date(year=2010, month=1, day=1)
 end_date = Date(year=2010, month=12, day=31)
 popsize = 2000
+
 sim = Simulation(start_date=start_date)
+logfile = sim.configure_logging(filename="LogFile")
 
 # Make all services available:
 service_availability = ['*']
@@ -47,10 +49,6 @@ sim.register(healthburden.HealthBurden(resourcefilepath=resourcefilepath))
 
 # Register disease modules of interest:
 # ...
-
-
-# configure logging after registering modules
-logfile = sim.configure_logging(filename="LogFile")
 
 # Run the simulation
 sim.seed_rngs(0)
