@@ -143,8 +143,8 @@ If the property is `dtype=float` but the value that the result of test is True/F
 
     # Register DxTest with DxManager:
     dx_manager = DxManager()
-    dx_manager.register_dx_test(my_test_on_above_threshold,
-                                my_test_on_below_threshold
+    dx_manager.register_dx_test(my_test_on_above_threshold=my_test_on_above_threshold,
+                                my_test_on_below_threshold=my_test_on_below_threshold
                                 )
 
     # Run it on one person and confirm the result is as expected
