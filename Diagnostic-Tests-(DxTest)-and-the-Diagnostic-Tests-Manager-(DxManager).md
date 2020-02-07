@@ -107,7 +107,7 @@ The following steps will usually be done during an individual-level `HSI_Event` 
 
 ```scalar_value = dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict_for_single=True)```
 
-
+  * If you would like to know which DxTests have been tried during a call to the `dx_manager.run_dx_test` then pass `report_DxTest_tried=True`. This give a second return of a dict() of the form {'DxTest_tried': Outcome} where outcome is a bool: True for a result was returned from it, False for no result was returned. 
 
 ## Different Types of Test
 TODO:
