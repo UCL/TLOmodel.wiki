@@ -130,7 +130,7 @@ where `error ~ N(0, measure_error_stdev)`
 - The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed to the `DxManager.run_dx_test` (which will typically be that of the 'parent' module).
 - The `HSI_Event` that is using the DxManager must be an individual level HSI
 - No checking is done on the validity of the consumable item code or the consumable footprint when creating the DxTest. The usual checking is done when the test is run.
-- See test file for further examples and useage: https://github.com/UCL/TLOmodel/blob/hallett-DiagnosisManager/tests/test_dxmanager.py
+- See test file for further examples and usage: https://github.com/UCL/TLOmodel/blob/hallett-DiagnosisManager/tests/test_dxmanager.py
 
 ## Further Features:
 What else would be useful here? Let @tbhallett know! 
