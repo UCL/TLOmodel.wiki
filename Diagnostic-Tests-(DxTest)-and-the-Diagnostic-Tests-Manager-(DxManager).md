@@ -107,7 +107,7 @@ The following steps will usually be done during an individual-level `HSI_Event` 
 
   * If only one dx_test is requested, then the `return` will be the value of the test, or `None` if the test failed (consumable was not available). You can force the output to be in the form of a `dict()` by passing `use_dict_for_single=True` in `run_dx_test()`:
 
-```scaler_value = dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict_for_single=True)```
+```scalar_value = dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict_for_single=True)```
 
 
 
@@ -131,6 +131,7 @@ where `error ~ N(0, measure_error_stdev)`
 - The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
 - The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed to the `DxManager.run_dx_test` (which will typically be that of the 'parent' module).
 - The `HSI_Event` that is using the DxManager must be an individual level HSI
+- No checking is done on the validity of the consumable item code or the consumable footprint when creating the DxTest. The usual checking is done when the test is run.
 
 ## Further Features:
 What else would be useful here? Let @tbhallett know! 
