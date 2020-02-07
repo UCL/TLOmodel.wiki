@@ -104,15 +104,9 @@ The following steps will usually be done during an individual-level `HSI_Event` 
 
 * Returns: 
   * If more than one `DxTest` is run, then the `return` will be the a `dict()` of the form `{test_name: test_result}`.
-```dict_of_results = dx_manager.run_dx_test(
-                                        dx_test=[
-                                                 'my_test_1',
-                                                 'my_test_2',
-                                        hsi_event=self
-                      )
-```
 
   * If only one dx_test is requested, then the `return` will be the value of the test, or `None` if the test failed (consumable was not available). You can force the output to be in the form of a `dict()` by passing `use_dict_for_single=True` in `run_dx_test()`:
+
 ```scaler_value = dx_manager.run_dx_test(dx_test='my_test', hsi_event=self, use_dict_for_single=True)```
 
 
