@@ -1,7 +1,8 @@
 NB. This is a work in progress. See test file here: https://github.com/UCL/TLOmodel/blob/hallett-DiagnosisManager/tests/test_dxmanager.py
 
 ## What is the _Diagnostics Test Manager_ and when I use it?
-During a Health System Interaction Event, you will often need to simulate the process of a clinician using a diagnostic test to determine some hidden status of the patient that is not readily apparent (e.g. their blood pressure, urine glucose concentration or even very complex things like the drug-sensitivity of bacterial infection). There is quite a lot to consider:
+During a Health System Interaction Event, you will often need to simulate the process of a clinician using a diagnostic test to determine some hidden status of the patient that is not readily apparent (i.e. a property in the sim.population.props data frame): e.g. their blood pressure, urine glucose concentration or even very complex things like the drug-sensitivity of bacterial infection).
+There is quite a lot to consider:
 * Which tests to use?
 * Which consumable codes do these correspond to?
 * What if the preferred test is not available?
@@ -10,6 +11,10 @@ During a Health System Interaction Event, you will often need to simulate the pr
 It will also be the case that the results of many investigations will not be compiled and considered systematically in a 'diagnostic algorithm'. All of this could be very fiddly! 
 
 It therefore will often make sense to use the Diagnostic Tests Manager. 
+
+## When not to use a test:
+It is definition of a 'symptom' that they are self-evident to the patient and readily reported to or observed by any health officer with whom they come into contact. Therefore, a DxTest would not be applied to a symptom and instead that information can be gathered using the the `has_what()` methods of the `SymptomManager`.
+
 
 
 ## Overview
@@ -130,7 +135,7 @@ where `error ~ N(0, measure_error_stdev)`
 
 - A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
 - The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
-- The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed (which will typically be that of the 'parent' module).
+- The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed to the `DxManager.run_dx_test` (which will typically be that of the 'parent' module).
 - The `HSI_Event` that is using the DxManager must be an individual level HSI
 
 ## Further Features:
