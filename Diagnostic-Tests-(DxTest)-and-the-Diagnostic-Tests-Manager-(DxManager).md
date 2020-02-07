@@ -130,7 +130,7 @@ where `error ~ N(0, measure_error_stdev)`
 
 - A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
 - The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
-- The `RandomState` used by the DxManager to evaluate tests is that of the HealthSystem module.
+- The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed (which will typically be that of the 'parent' module).
 - The `HSI_Event` that is using the DxManager must be an individual level HSI
 
 ## Further Features:
