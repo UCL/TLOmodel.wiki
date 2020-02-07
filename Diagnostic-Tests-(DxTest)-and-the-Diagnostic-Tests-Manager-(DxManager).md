@@ -123,6 +123,46 @@ If the property is `dtype=float`, then a `measure_error_stdev` parameter can be 
 `test_value = true_value + error`
 where `error ~ N(0, measure_error_stdev)`
 
+* Interpretation of a continuous property with random errors
+If the property is `dtype=float` but the value that the result of test is True/False depending on the whether the value exceeds a threshold, then the following formulation can be adopted. Note that the reading of the continuous property may have measurement error. If the value of the property is `>= threshold` then `True` is returned. 
+
+```
+    df = sim.population.props
+    df['AboveThreshold'] = 1.0
+    df['Below Threshold'] = -1.0
+
+    my_test_on_above_threshold = DxTest(
+        property='AboveThreshold',
+        threshold = 0.0
+    )
+
+    my_test_on_below_threshold = DxTest(
+        property='BelowThreshold',
+        threshold=0.0
+    )
+
+    # Register DxTest with DxManager:
+    dx_manager = DxManager()
+    dx_manager.register_dx_test(my_test_on_above_threshold,
+                                my_test_on_below_threshold
+                                )
+
+    # Run it on one person and confirm the result is as expected
+    person_id = 0
+    hsi_event.target = person_id
+    assert True is dx_manager.run_dx_test(
+        dx_tests_to_run='my_test_on_above_threshold',
+        hsi_event=hsi_event
+    )
+
+    assert False is dx_manager.run_dx_test(
+        dx_tests_to_run='my_test_on_below_threshold',
+        hsi_event=hsi_event
+    )
+
+``` 
+
+
 ## Notes
 
 - A module must register any __Test__ or __TestLine__ that will be used by any of its associated HSI_Events. 
