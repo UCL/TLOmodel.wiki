@@ -129,7 +129,7 @@ If the property is `dtype=float` but the value that the result of test is True/F
 ```
     df = sim.population.props
     df['AboveThreshold'] = 1.0
-    df['Below Threshold'] = -1.0
+    df['BelowThreshold'] = -1.0
 
     my_test_on_above_threshold = DxTest(
         property='AboveThreshold',
