@@ -15,8 +15,9 @@ appear that are unclear.
 
 ## Tests
 
-All tests have now been changed over to using new style so nothing needs to be changed.
-You may want to look at [Cookbook#logging](https://github.com/UCL/TLOmodel/wiki/Cookbook#logging) when
+- For tests in development, please remove the `disable_logging` method from your test files if you have one and make sure to change `import logging` to `from tlo import logging`.
+- All existing tests have now been changed over to using new style so nothing needs to be changed.
+- You may want to look at [Cookbook#logging](https://github.com/UCL/TLOmodel/wiki/Cookbook#logging) when
 developing new tests if you want to test the logging output dataframe or ignore logging of other modules.
 
 
