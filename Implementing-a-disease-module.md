@@ -62,7 +62,7 @@ from pathlib import Path
 import pytest
 
 from tlo import Simulation, Date
-from tlo.methods import demography
+from tlo.methods import demography, contraception
 
 resourcefilepath = Path(os.path.dirname(__file__)) / '../resources'
 
