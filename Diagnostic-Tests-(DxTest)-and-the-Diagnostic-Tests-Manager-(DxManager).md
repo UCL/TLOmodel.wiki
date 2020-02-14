@@ -56,7 +56,7 @@ They are registered by providing a name for them in the argument that is passed.
 
 ```
 
-* `DxTest`s can be assembled into a __'List of `DxTest`s'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a list of `DxTest` to the `.register_dx_test()` method instead of a single `DxTest` object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). 
+* `DxTest`s can be assembled into a __'tuple of `DxTest`s'__ - to represent that if one test is not available or returns an inconclusive result, a next test can be tried automatically. This is done by passing in a tuple of `DxTest` to the `.register_dx_test()` method instead of a single `DxTest` object. The tests are executed in order, with the next only being used if all previous tests have failed (the consumables were not available or a value of `None` is returned). 
 
 For example:
 
@@ -73,12 +73,12 @@ For example:
         property='mi_status'
     )
 
-    # Register List of DxTests with DxManager:
+    # Register tuple of DxTests with DxManager:
     dx_manager.register_dx_test(test_for_mi_status=
-                                                   [
+                                                   (
                                                        test_for_mi_first_choice,
                                                        test_for_mi_second_choice,
-                                                    ])
+                                                    ))
 
   
 ```
@@ -87,7 +87,7 @@ For example:
 
 The following steps will usually be done during an individual-level `HSI_Event` (either within the code of the event itself or a helper function that is called in the course of the `HSI_Event`).
 
-* A __`DxTest`__ or __List of `DxTest`__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of `DxTest`(s) that should be run. For example:
+* A __`DxTest`__ or __tuple of `DxTest`__ can be "used" by calling the `run_dx_test()` method of the `DxManager`. It is necessary to declare the `HSI_Event` of which this test forms a part, and the name(s) of `DxTest`(s) that should be run. For example:
 ```
     dx_manager.run_dx_test(
                     dx_tests_to_run='test_for_mi_status',
@@ -165,7 +165,7 @@ If the property is `dtype=float` but the value that the result of test is True/F
 
 ## Notes
 
-- A module must register any __DxTest__ or __List of DxTests__ that will be used by any of its associated HSI_Events. 
+- A module must register any __DxTest__ or __tuple of DxTests__ that will be used by any of its associated HSI_Events. 
 - The `DxManager` will not allow duplicates of Test to be registered and will issue a warning. Thus, two modules can safely declare the same test without conflict.
 - The `RandomState` used by the DxManager to evaluate tests is that of the HSI event that is passed to the `DxManager.run_dx_test` (which will typically be that of the 'parent' module).
 - The `HSI_Event` that is using the DxManager must be an individual level HSI
