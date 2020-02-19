@@ -37,7 +37,9 @@ git checkout -b feature/tamuri-mymockitis
 cp src/tlo/methods/skeleton.py src/tlo/methods/mymockitis.py
 ```
 
-Edit the src/tlo/methods/mymockitis.py file and edit the following lines:
+You have now created a file called `mymockitis.py` in the `src/tlo/methods` directory. Don't confuse this with a file of the same name in that directory, called `mockitis.py`; that file contains more example code you can refer to.
+
+Edit the src/tlo/methods/mymockitis.py file as follows:
 
 `class Skeleton(Module):` → `class MyMockitis(Module):`
 
