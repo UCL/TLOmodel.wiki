@@ -51,6 +51,13 @@ There are also some other lines where `Skeleton` needs to be replaced by the nam
 
 which occurs several times in the file. Ditto for any others which you find.
 
+e.g. `class Skeleton_LoggingEvent` → `class MyMockitisLoggingEvent`
+
+and
+
+`class HSI_Skeleton_Example_Interaction` → `class HSI_Mockitis_Example_Interaction`
+
+
 ## Create a file for testing the new module
 
 Either create the file in your editor, or use the command line:
@@ -103,7 +110,7 @@ The file should run without error. All it will do is load the [current] demograp
 
 ## Start modifying the new disease module
 
-Let's set the parameters of the module in the file mymockitis.py:
+Let's set the parameters of the module in the file mymockitis.py; replace the existing PARAMETERS block with:
 
 ```python
 PARAMETERS = {
@@ -113,7 +120,7 @@ PARAMETERS = {
 }
 ```
 
-Set the properties of the individual this module provides. (I've added a prefix to avoid name clashes with other modules)
+Set the properties of the individual this module provides. (I've added a prefix to avoid name clashes with other modules). Replace the existing PROPERTIES block with the following.
 
 ```python
 PROPERTIES = {
@@ -126,6 +133,9 @@ PROPERTIES = {
     'mi_date_cure': Property(Types.DATE, 'Date an infected individual was cured'),
 }
 ```
+NB Strictly, we should also explain the `NT1` and `NT2` categories in the `Historical status` line, the idea being that every category in your disease model has an informative string to explain what the relevant code means.
+
+In the following, as we have just done above, replace any existing stub code in your `mymockitis.py` file with the fuller entries below.
 
 ### read_parameters(self, data_folder)
 
@@ -159,7 +169,6 @@ def simulation():
     sim.register(demography.Demography(resourcefilepath=resourcefilepath))
     sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
 
-
     # Instantiate and add the mymockitis module to the simulation
     mymockitis_module = mymockitis.MyMockitis()
     sim.register(mymockitis_module)
@@ -173,7 +182,7 @@ Run the test. It should fail with a 'NotImplementedError'!
 
 The simulator calls this method to initialise the properties of the individual in the population _for this disease module_.
 
-This method uses the Pandas and Numpy libraries, so you will need to add import statements at the top of the file:
+This method uses the Pandas and Numpy libraries, so you will need to add import statements at the top of the `mymockitis.py` file:
 
 ```python
 import numpy as np
@@ -255,7 +264,7 @@ We have not implemented some of these events yet, so add them after the `MyMocki
 import pandas as pd
 import numpy as np
 
-from tlo import DateOffset, Module, Parameter, Property, Types
+from tlo import DateOffset, Module, Parameter, Property, Types, logging
 from tlo.events import PopulationScopeEventMixin, RegularEvent, Event, IndividualScopeEventMixin
 ```
 
