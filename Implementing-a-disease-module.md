@@ -22,35 +22,35 @@ git pull
 Replace YOUR_NAME with your own name:
 
 ```sh
-git checkout -b feature/YOUR_NAME-mockitis
+git checkout -b feature/YOUR_NAME-mymockitis
 ```
 
 For example, I will use:
 
 ```sh
-git checkout -b feature/tamuri-mockitis
+git checkout -b feature/tamuri-mymockitis
 ```
 
 ## Copy the skeleton template for modules
 
 ```sh
-cp src/tlo/methods/skeleton.py src/tlo/methods/mockitis.py
+cp src/tlo/methods/skeleton.py src/tlo/methods/mymockitis.py
 ```
 
-Edit the src/tlo/methods/mockitis.py file and edit the following lines:
+Edit the src/tlo/methods/mymockitis.py file and edit the following lines:
 
-`class Skeleton(Module):` → `class Mockitis(Module):`
+`class Skeleton(Module):` → `class MyMockitis(Module):`
 
 and
 
-`class SkeletonEvent(Module):` → `class MockitisEvent(Module):`
+`class SkeletonEvent(Module):` → `class MyMockitisEvent(Module):`
 
 ## Create a file for testing the new module
 
 You can use the command line, or create the file in your editor:
 
 ```sh
-touch tests/test_mockitis.py
+touch tests/test_mymockitis.py
 ```
 
 and add the following:
@@ -79,25 +79,25 @@ def simulation():
     return sim
 
 
-def test_mockitis_simulation(simulation):
+def test_mymockitis_simulation(simulation):
     simulation.make_initial_population(n=popsize)
     simulation.simulate(end_date=end_date)
 
 
 if __name__ == '__main__':
     simulation = simulation()
-    test_mockitis_simulation(simulation)
+    test_mymockitis_simulation(simulation)
 ```
 
 This provides the basic outline of the test. This test can be run both using pytest or as a standalone script, suitable for development.
 
-## Run the mockitis test (demo)
+## Run the mymockitis test (demo)
 
 The file should run without error. All it will do is load the [current] demography module.
 
 ## Start modifying the new disease module
 
-Let's set the parameters of the module in the file mockitis.py:
+Let's set the parameters of the module in the file mymockitis.py:
 
 ```python
 PARAMETERS = {
@@ -111,7 +111,7 @@ Set the properties of the individual this module provides. (I've added a prefix 
 
 ```python
 PROPERTIES = {
-    'mi_is_infected': Property(Types.BOOL, 'Current status of mockitis'),
+    'mi_is_infected': Property(Types.BOOL, 'Current status of mymockitis'),
     'mi_status': Property(Types.CATEGORICAL,
                           'Historical status: N=never; T1=type 1; T2=type 2; P=previously',
                           categories=['N', 'T1', 'T2', 'P', 'NT1', 'NT2']),
@@ -138,10 +138,10 @@ def read_parameters(self, data_folder):
 
 ### Update the test with the new module
 
-Update `test_mockitis.py` to load and work with the new module. Add the import statement for loading mockitis:
+Update `test_mymockitis.py` to load and work with the new module. Add the import statement for loading mymockitis:
 
 ```python
-from tlo.methods import mockitis
+from tlo.methods import mymockitis
 ```
 
 Then update the `simulation()` method.
@@ -154,9 +154,9 @@ def simulation():
     sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
 
 
-    # Instantiate and add the mockitis module to the simulation
-    mockitis_module = mockitis.Mockitis()
-    sim.register(mockitis_module)
+    # Instantiate and add the mymockitis module to the simulation
+    mymockitis_module = mymockitis.MyMockitis()
+    sim.register(mymockitis_module)
 
     return sim
 ```
@@ -228,22 +228,22 @@ def initialise_simulation(self, sim):
     It is a good place to add initial events to the event queue.
     """
     # add the basic event (we will implement below)
-    event = MockitisEvent(self)
+    event = MyMockitisEvent(self)
     sim.schedule_event(event, sim.date + DateOffset(months=1))
 
     # add an event to log to screen
-    sim.schedule_event(MockitisLoggingEvent(self), sim.date + DateOffset(months=6))
+    sim.schedule_event(MyMockitisLoggingEvent(self), sim.date + DateOffset(months=6))
 
     # add the death event of infected individuals
     df = sim.population.props
     infected_individuals = df[df.mi_is_infected].index
     for index in infected_individuals:
         individual = self.sim.population[index]
-        death_event = MockitisDeathEvent(self, individual)
+        death_event = MyMockitisDeathEvent(self, individual)
         self.sim.schedule_event(death_event, individual.mi_date_death)
 ```
 
-We have not implemented some of these events yet, so add them after the `MockitisEvent` class using the implementation below. You will need to import the `Event` and `IndividualScopeEventMixin` classes at the top of the file, so your import lines should now look as follows:
+We have not implemented some of these events yet, so add them after the `MyMockitisEvent` class using the implementation below. You will need to import the `Event` and `IndividualScopeEventMixin` classes at the top of the file, so your import lines should now look as follows:
 
 ```python
 import pandas as pd
@@ -256,27 +256,27 @@ from tlo.events import PopulationScopeEventMixin, RegularEvent, Event, Individua
 And the empty event implementations are:
 
 ```python
-class MockitisDeathEvent(Event, IndividualScopeEventMixin):
+class MyMockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
-        assert isinstance(module, Mockitis)
+        assert isinstance(module, MyMockitis)
 
     def apply(self, individual):
         pass
 
-class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
+class MyMockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         super().__init__(module, frequency=DateOffset(months=1))
-        assert isinstance(module, Mockitis)
+        assert isinstance(module, MyMockitis)
 
     def apply(self, population):
         pass
 ```
 
-We can also change the `MockitisEvent` class `apply` method:
+We can also change the `MyMockitisEvent` class `apply` method:
 
 ```python
-class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
+class MyMockitisEvent(RegularEvent, PopulationScopeEventMixin):
     ....
     def apply(self, population):
         pass
@@ -297,22 +297,22 @@ def on_birth(self, mother, child):
 
 We are going to implement three events for this example:
 
-1. `MockitisEvent`: the standard event that updated the infected/cured individuals periodically throughout the simulation run.
-2. `MockitisDeathEvent`: event scheduled for an infected individual, triggered on their death by infection
-3. `MockitisLoggingEvent`: an event to print a line to screen for debugging (useful during dev.)
+1. `MyMockitisEvent`: the standard event that updated the infected/cured individuals periodically throughout the simulation run.
+2. `MyMockitisDeathEvent`: event scheduled for an infected individual, triggered on their death by infection
+3. `MyMockitisLoggingEvent`: an event to print a line to screen for debugging (useful during dev.)
 
-### MockitisLoggingEvent
+### MyMockitisLoggingEvent
 NB. This is not the logging event that is used for logging in the final version just a simple 'for development version'
 
 ```python
-class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
+class MyMockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
     def __init__(self, module):
         """comments...
         """
         # run this event every year
         self.repeat = 12
         super().__init__(module, frequency=DateOffset(months=self.repeat))
-        assert isinstance(module, Mockitis)
+        assert isinstance(module, MyMockitis)
 
     def apply(self, population):
         # get some summary statistics
@@ -332,7 +332,7 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
 
         self.module.store.append(proportion_infected)
 
-        print('%s - Mockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d}; %s }' %
+        print('%s - MyMockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d}; %s }' %
               (self.sim.date,
                infected_total,
                proportion_infected,
@@ -341,16 +341,16 @@ class MockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
                status), flush=True)
 ```
 
-### MockitisEvent
+### MyMockitisEvent
 
 ```python
-class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
+class MyMockitisEvent(RegularEvent, PopulationScopeEventMixin):
 
     def __init__(self, module):
         super().__init__(module, frequency=DateOffset(months=1))
         self.p_infection = module.parameters['p_infection']
         self.p_cure = module.parameters['p_cure']
-        assert isinstance(module, Mockitis)
+        assert isinstance(module, MyMockitis)
 
     def apply(self, population):
         df = population.props
@@ -379,7 +379,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             # schedule death events for newly infected individuals
             for person_index in infected_idx:
                 individual = self.sim.population[index]
-                death_event = MockitisDeathEvent(self, person_index)
+                death_event = MyMockitisDeathEvent(self, person_index)
                 self.sim.schedule_event(death_event, df.at[person_index, 'mi_date_death'])
 
         # 3. handle cures
@@ -393,7 +393,7 @@ class MockitisEvent(RegularEvent, PopulationScopeEventMixin):
             df.loc[cured, 'mi_date_cure'] = self.sim.date
 ```
 
-### MockitisDeathEvent
+### MyMockitisDeathEvent
 
 Here we are using the `InstantaneousDeath` class, so the imports at the top of the file should be as follows 
 ```python
@@ -408,10 +408,10 @@ from tlo.methods.demography import InstantaneousDeath
 Now we create a Death Event 
 
 ```python
-class MockitisDeathEvent(Event, IndividualScopeEventMixin):
+class MyMockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
         super().__init__(module, person=individual)
-        assert isinstance(module, Mockitis)
+        assert isinstance(module, MyMockitis)
 
     def apply(self, person_id):
         df = self.sim.population.props  # shortcut to the dataframe
@@ -420,6 +420,6 @@ class MockitisDeathEvent(Event, IndividualScopeEventMixin):
         if df.at[person_id, 'mi_status'] == 'C':
 
             # Fire the centralised death event:
-            death = InstantaneousDeath(self.module, person_id, cause='Mockitis')
+            death = InstantaneousDeath(self.module, person_id, cause='MyMockitis')
             self.sim.schedule_event(death, self.sim.date)
 ```
