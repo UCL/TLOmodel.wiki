@@ -183,7 +183,7 @@ def initialise_population(self, population):
     df = population.props   # a shortcut to the dataframe storing data for individiuals
 
     df['mi_is_infected'] = False   # default: no individuals infected
-    df['mi_status'].values[:] = 'N'   # default: never infected
+    df['mi_status'].values[:] = 'N'   # default: never infected (NB values[:] is used so we don't lose categorical information and convert the entire column to a string 'N')
     df['mi_date_infected'] = pd.NaT   # default: not a time
     df['mi_date_death'] = pd.NaT   # default: not a time
     df['mi_date_cure'] = pd.NaT   # default: not a time
@@ -238,7 +238,7 @@ def initialise_simulation(self, sim):
     df = sim.population.props
     infected_individuals = df[df.mi_is_infected].index
     for index in infected_individuals:
-        individual = self.sim.population[index]
+        individual = df.iloc[index]
         death_event = MyMockitisDeathEvent(self, individual)
         self.sim.schedule_event(death_event, individual.mi_date_death)
 ```
@@ -378,7 +378,6 @@ class MyMockitisEvent(RegularEvent, PopulationScopeEventMixin):
 
             # schedule death events for newly infected individuals
             for person_index in infected_idx:
-                individual = self.sim.population[index]
                 death_event = MyMockitisDeathEvent(self.module, person_index)
                 self.sim.schedule_event(death_event, df.at[person_index, 'mi_date_death'])
 
