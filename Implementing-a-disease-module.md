@@ -43,11 +43,17 @@ Edit the src/tlo/methods/mymockitis.py file and edit the following lines:
 
 and
 
-`class SkeletonEvent(Module):` → `class MyMockitisEvent(Module):`
+`class Skeleton_Event(Module):` → `class MyMockitisEvent(Module):`
+
+There are also some other lines where `Skeleton` needs to be replaced by the name of your module (here, `MyMockitis`), i.e.:
+
+`assert isinstance(module, Skeleton)` → `assert isinstance(module, MyMockitis)`
+
+which occurs several times in the file. Ditto for any others which you find.
 
 ## Create a file for testing the new module
 
-You can use the command line, or create the file in your editor:
+Either create the file in your editor, or use the command line:
 
 ```sh
 touch tests/test_mymockitis.py
