@@ -330,7 +330,7 @@ class MyMockitisLoggingEvent(RegularEvent, PopulationScopeEventMixin):
         counts.update(df['mi_status'].value_counts().to_dict())
         status = 'Status: { N: %(N)d; T1: %(T1)d; T2: %(T2)d; P: %(P)d }' % counts
 
-        self.module.store.append(proportion_infected)
+        self.module.store['Proportion_infected'].append(proportion_infected)
 
         print('%s - MyMockitis: {TotInf: %d; PropInf: %.3f; PrevMonth: {Inf: %d; Cured: %d}; %s }' %
               (self.sim.date,
@@ -379,7 +379,7 @@ class MyMockitisEvent(RegularEvent, PopulationScopeEventMixin):
             # schedule death events for newly infected individuals
             for person_index in infected_idx:
                 individual = self.sim.population[index]
-                death_event = MyMockitisDeathEvent(self, person_index)
+                death_event = MyMockitisDeathEvent(self.module, person_index)
                 self.sim.schedule_event(death_event, df.at[person_index, 'mi_date_death'])
 
         # 3. handle cures
@@ -410,7 +410,7 @@ Now we create a Death Event
 ```python
 class MyMockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
-        super().__init__(module, person=individual)
+        super().__init__(module, person_id=individual)
         assert isinstance(module, MyMockitis)
 
     def apply(self, person_id):
