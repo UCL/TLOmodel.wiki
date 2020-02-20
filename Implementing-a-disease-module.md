@@ -78,7 +78,7 @@ from pathlib import Path
 import pytest
 
 from tlo import Simulation, Date
-from tlo.methods import demography, contraception
+from tlo.methods import demography, contraception, mymockitis
 
 resourcefilepath = Path(os.path.dirname(__file__)) / '../resources'
 
@@ -105,7 +105,13 @@ if __name__ == '__main__':
     test_mymockitis_simulation(simulation)
 ```
 
-This provides the basic outline of the test. This test can be run both using pytest or as a standalone script, suitable for development.
+This provides the basic outline of the test. 
+
+## Run the mymockitis test (demo)
+
+The file should run without error. All it will do is load the [current] demography module.
+
+This test can be run both using pytest or as a standalone script, suitable for development.
 
 i.e. either:
 
@@ -114,10 +120,6 @@ i.e. either:
 or:
 
 `python3 tests/test_mymockitis.py`
-
-## Run the mymockitis test (demo)
-
-The file should run without error. All it will do is load the [current] demography module.
 
 ## Start modifying the new disease module
 
