@@ -61,6 +61,18 @@ and
 
 `self.TREATMENT_ID = 'Skeleton_Example_Interaction'` → `self.TREATMENT_ID = 'HSI_MyMockitis_Example_Interaction'`
 
+
+Now check that the following code is underneath the `SYMPTOMS` block:
+
+```python
+    def __init__(self, name=None, resourcefilepath=None):
+        # NB. Parameters passed to the module can be inserted in the __init__ definition.
+
+        super().__init__(name)
+        self.resourcefilepath = resourcefilepath
+        self.store = {'Proportion_infected': []}  # This line should be added if not present.
+```
+
 ## Create a file for testing the new module
 
 Either create the file in your editor, or use the command line:
@@ -267,7 +279,8 @@ def initialise_simulation(self, sim):
     infected_individuals = df[df.mi_is_infected].index
     for index in infected_individuals:
         individual = df.iloc[index]
-        death_event = MyMockitisDeathEvent(self, individual)
+        # death_event = MyMockitisDeathEvent(self, individual)
+        death_event = MyMockitisDeathEvent(self, index)
         self.sim.schedule_event(death_event, individual.mi_date_death)
 ```
 
