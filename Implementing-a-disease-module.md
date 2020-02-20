@@ -57,6 +57,9 @@ and
 
 `class HSI_Skeleton_Example_Interaction` → `class HSI_Mockitis_Example_Interaction`
 
+and
+
+`self.TREATMENT_ID = 'Skeleton_Example_Interaction'` → `self.TREATMENT_ID = 'HSI_MyMockitis_Example_Interaction'`
 
 ## Create a file for testing the new module
 
