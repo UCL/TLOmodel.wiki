@@ -276,7 +276,7 @@ And the empty event implementations are:
 ```python
 class MyMockitisDeathEvent(Event, IndividualScopeEventMixin):
     def __init__(self, module, individual):
-        super().__init__(module, person=individual)
+        super().__init__(module, person_id=individual)
         assert isinstance(module, MyMockitis)
 
     def apply(self, individual):
