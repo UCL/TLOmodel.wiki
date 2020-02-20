@@ -37,7 +37,7 @@ git checkout -b feature/tamuri-mymockitis
 cp src/tlo/methods/skeleton.py src/tlo/methods/mymockitis.py
 ```
 
-Edit the src/tlo/methods/mymockitis.py file and edit the following lines:
+Edit the `src/tlo/methods/mymockitis.py file` by changing the following lines:
 
 `class Skeleton(Module):` → `class MyMockitis(Module):`
 
@@ -106,6 +106,14 @@ if __name__ == '__main__':
 ```
 
 This provides the basic outline of the test. This test can be run both using pytest or as a standalone script, suitable for development.
+
+i.e. either:
+
+`pytest tests/test_mymockitis.py`
+
+or:
+
+`python3 tests/test_mymockitis.py`
 
 ## Run the mymockitis test (demo)
 
@@ -304,12 +312,14 @@ Run the test again.
 
 ### on_birth(self, mother, child)
 
-Called by the simulation any time an individual is born. This is where we can pass properties from mother to child. Let's imagine that there is no inheritence of this disease:
+Called by the simulation any time an individual is born. This is where we can pass properties from mother to child. Let's imagine that there is no inheritance of this disease:
 
 ```python
 def on_birth(self, mother, child):
     pass
 ```
+
+At this point, your program should run without errors.
 
 ## Implement the events for this module
 
