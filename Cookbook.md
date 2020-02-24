@@ -3,7 +3,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
 ## Table of Contents
 
 * [Date arithmetic](#date-arithmetic)
-  * [Handle partial months and years](#handle-partial-months-and-years)
+  * [Handling partial months and years](#handling-partial-months-and-years)
   * [Adding/substracting time intervals from a data](#addingsubstracting-time-intervals-from-a-date)
 * [Events](#events)
   * [A regular event for individual in population](#a-regular-event-for-individual-in-population)
@@ -32,11 +32,11 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
 ## Merging two dataframes together
 
 ## Date arithmetic
-[Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/timeseries.html)
+[Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html)
 
 Dates should be 'TimeStamp' objects and intervals should be 'Timedelta' objects.
 
-### Handle partial months and years
+### Handling partial months and years
 
 Note: Pandas does not know how to handle partial years and months. Convert the interval to days e.g.
 
