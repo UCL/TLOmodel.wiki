@@ -1,4 +1,4 @@
-When developing a disease module please refer to the [checklist](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Design-Module) for developing a disease module
+When developing a disease module please refer to the [checklist](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module) for developing a disease module
 The main coding conventions are detailed in [skeleton.py](https://github.com/UCL/TLOmodel/blob/master/src/tlo/methods/skeleton.py)
 These are additional conventions that have been agreed that cannot be represented in that file
 
