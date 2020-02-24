@@ -344,6 +344,8 @@ We are going to implement three events for this example:
 2. `MyMockitisDeathEvent`: event scheduled for an infected individual, triggered on their death by infection
 3. `MyMockitisLoggingEvent`: an event to print a line to screen for debugging (useful during dev.)
 
+Add the blocks of code below into `mymockitis.py`, overwriting any existing blocks with the same name.
+
 ### MyMockitisLoggingEvent
 NB. This is not the logging event that is used for logging in the final version just a simple 'for development version'
 
