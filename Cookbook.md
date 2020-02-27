@@ -253,7 +253,7 @@ df = population.props
 
 # get the categories and probabilities (read from Excel file/in the code etc)
 categories = [1, 2, 3, 4]  # or categories = ['A', 'B', 'C', 'D']
-probabilities = [0.1, 0.2, 0.3, 0.4]
+probabilities = [0.1, 0.2, 0.3, 0.4]  # NB These must add up to 1.
 
 random_choice = self.rng.choice(categories, size=len(df), p=probabilities)
 
