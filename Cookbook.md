@@ -37,7 +37,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * Using 'tmp_' properties whilst you wait for something to be done by someone else
   * Checking that conditions are satisfied at the beginning of an event
   * Calculating incidence
-* [Common do's and don'ts]
+* [Common do's and don'ts](#common_do_and_dont)
      
 
 
@@ -646,7 +646,7 @@ TODO: Insert code to show how logging can be the cumulative since the last loggi
 TODO: e.g debug to screen, info to file; nothing to screen, info to file
 
 
-#common_do_and_dont
+# common_do_and_dont
   * Do: Make things safe for small populations
      * Check for zero before dividing
      * Checking if indices of 'people' to do something on are empty
