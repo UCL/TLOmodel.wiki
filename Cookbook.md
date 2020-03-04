@@ -29,14 +29,7 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Default logging setup](#default-logging-setup)
   * [Customising logging setup](#customising-logging-setup)
 * [Common usage patterns in a disease module](#common_usage):
-  * Requesting consumables and interpreting the resposne
-  * Rigorous testing of basic logic of the module
-  * Demonstration of the intervention have an effect - and exploratory analysis
-  * Building and referring to LinearModels
-  * Using outputs from demography (e.g. deaths, population sizes) to compute statistics.
-  * Using 'tmp_' properties whilst you wait for something to be done by someone else
-  * Checking that conditions are satisfied at the beginning of an event
-  * Calculating incidence
+* [Create Analyses](#analysis_scripts)
 * [Common do's and don'ts](#common_do_and_dont)
      
 
@@ -644,6 +637,20 @@ TODO: Insert code to show how logging can be the cumulative since the last loggi
 
 ### Set logging level to be different for the screen and the file 
 TODO: e.g debug to screen, info to file; nothing to screen, info to file
+
+
+# common_usage
+These are some common usage patterns in disease modules:
+  * Requesting consumables and interpreting the resposne
+  * Rigorous testing of basic logic of the module
+  * Building and referring to LinearModels
+  * Using 'tmp_' properties whilst you wait for something to be done by someone else
+  * Checking that conditions are satisfied at the beginning of an event
+  
+# analysis_scripts
+  * General (current) approach to demonstration of the intervention have an effect and exploratory analysis
+  * Using outputs from demography (e.g. deaths, population sizes) to compute statistics.
+  * Calculating incidence
 
 
 # common_do_and_dont
