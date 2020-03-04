@@ -28,6 +28,19 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
 * [Logging](#logging)
   * [Default logging setup](#default-logging-setup)
   * [Customising logging setup](#customising-logging-setup)
+* [Common usage patterns in a disease module](#common_usage):
+  * Requesting consumables and interpreting the resposne
+  * Rigorous testing of basic logic of the module
+  * Demonstration of the intervention have an effect - and exploratory analysis
+  * Building and referring to LinearModels
+  * Using outputs from demography (e.g. deaths, population sizes) to compute statistics.
+  * Using 'tmp_' properties whilst you wait for something to be done by someone else
+  * Checking that conditions are satisfied at the beginning of an event
+  * Calculating incidence
+* [Common do's and don'ts]
+     
+
+
 ## Building dataframes iteratively
 ## Merging two dataframes together
 
@@ -631,3 +644,13 @@ TODO: Insert code to show how logging can be the cumulative since the last loggi
 
 ### Set logging level to be different for the screen and the file 
 TODO: e.g debug to screen, info to file; nothing to screen, info to file
+
+
+#common_do_and_dont
+  * Do: Make things safe for small populations
+     * Check for zero before dividing
+     * Checking if indices of 'people' to do something on are empty
+  * Do put 'analysis' code in analysis script and helper functions
+  * Do put file formatting in formatting file and not in the module itself.
+  * Do Not: hard code any parameter
+  * Do not: have too many properties that overlap
