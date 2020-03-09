@@ -79,7 +79,7 @@ established = np.random.random(size=len(df)) < np.exp(df.sh_aggregate_worm_burde
 
 to_establish = pd.DataFrame({'new_worms': draw_worms[(draw_worms > 0) & established]})
 
-sim_date = pd.Timestamp.now()
+sim_date = pd.Timestamp.now()   # <-- a dummy bit of code for testing
 
 to_establish['date_maturation'] = sim_date + pd.to_timedelta(np.random.randint(30, 55, size=len(to_establish)), unit='D')
 
