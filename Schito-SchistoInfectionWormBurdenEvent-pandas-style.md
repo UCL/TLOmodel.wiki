@@ -52,7 +52,7 @@ age_group.name = 'age_group'
 
 mean_count_burden_district_age_group = df.loc[where].groupby(['district_of_residence', age_group])['sh_aggregate_worm_burden'].agg([np.mean, np.size])
 
-district_count = df.loc[where, 'district_of_residence'].groupby(df.district_of_residence).count()
+district_count = df.loc[where].groupby(df.district_of_residence)['district_of_residence'].count()
 
 beta_contribution_to_reservoir = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'mean')] * beta_by_age_group
 
