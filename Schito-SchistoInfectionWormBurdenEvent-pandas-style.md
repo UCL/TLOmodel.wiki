@@ -50,9 +50,7 @@ where = df.is_alive
 age_group = pd.cut(df.loc[where, 'age_years'], [0, 4, 14, 120], labels=['PSAC', 'SAC', 'Adults'], include_lowest=True)
 age_group.name = 'age_group'
 
-subset = pd.concat([age_group, df.loc[where, ['district_of_residence', 'sh_aggregate_worm_burden']]], axis=1)
-
-mean_count_burden_district_age_group = subset.groupby(['district_of_residence', 'age_group']).agg([np.mean, np.size])
+mean_count_burden_district_age_group = df.loc[where].groupby(['district_of_residence', age_group])['sh_aggregate_worm_burden'].agg([np.mean, np.size])
 
 district_count = df.loc[where, 'district_of_residence'].groupby(df.district_of_residence).count()
 
