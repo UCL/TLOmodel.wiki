@@ -4,6 +4,7 @@ I'm assuming the following parameters are setup somewhere:
 
 ```python
 beta_by_age_group = pd.Series([0.3, 1.0, 0.05], index=['PSAC', 'SAC', 'Adults'])
+beta_by_age_group.index.name = 'age_group'
 
 R0 = pd.Series({'Balaka': 1.124254835,
  'Blantyre': 1.129557175,
@@ -55,7 +56,7 @@ mean_count_burden_district_age_group = subset.groupby(['district_of_residence', 
 
 district_count = df.loc[where, 'district_of_residence'].groupby(df.district_of_residence).count()
 
-beta_contribution_to_reservoir = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'mean')].multiply(beta_by_age_group, level='age_group')
+beta_contribution_to_reservoir = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'mean')] * beta_by_age_group
 
 to_get_weighted_mean = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'size')] / district_count
 
