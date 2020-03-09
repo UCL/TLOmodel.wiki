@@ -54,9 +54,9 @@ mean_count_burden_district_age_group = df.loc[where].groupby(['district_of_resid
 
 district_count = df.loc[where].groupby(df.district_of_residence)['district_of_residence'].count()
 
-beta_contribution_to_reservoir = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'mean')] * beta_by_age_group
+beta_contribution_to_reservoir = mean_count_burden_district_age_group['mean'] * beta_by_age_group
 
-to_get_weighted_mean = mean_count_burden_district_age_group[('sh_aggregate_worm_burden', 'size')] / district_count
+to_get_weighted_mean = mean_count_burden_district_age_group['size'] / district_count
 
 age_worm_burden = beta_contribution_to_reservoir * to_get_weighted_mean
 
