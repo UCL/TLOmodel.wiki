@@ -74,7 +74,7 @@ draw_worms = pd.Series(np.random.poisson(df.loc[where, 'district_of_residence'].
 
 param_worm_fecundity = 0.005  # params['worms_fecundity']
 
-established = np.random.random(size=len(df)) < np.exp(df.sh_aggregate_worm_burden * -param_worm_fecundity)
+established = np.random.random(size=sum(where)) < np.exp(df.loc[where, 'sh_aggregate_worm_burden'] * -param_worm_fecundity)
 
 to_establish = pd.DataFrame({'new_worms': draw_worms[(draw_worms > 0) & established]})
 
