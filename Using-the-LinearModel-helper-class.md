@@ -209,9 +209,7 @@ If you have specified an 'external' variable, you must pass it as an argument to
 
 ## Multinomial Logistic Regression
 
-The toy example here uses the output from [Stata mlogit function](https://www.stata.com/manuals13/rmlogit.pdf) (which is also helpful in interpreting the output).
-
-We run mlogit on a Stata example dataset (ice cream flavour by sex):
+The toy example here uses the output from [Stata mlogit function](https://www.stata.com/manuals13/rmlogit.pdf) (which is also helpful in interpreting the output). You don't need to run Stata, we're just creating an example model here. We run mlogit (ice cream flavour by sex):
 
 ```stata
 use https://stats.idre.ucla.edu/stat/stata/output/mlogit, clear
@@ -251,7 +249,7 @@ strawberry   |
 Note: _cons estimates baseline relative risk for each outcome.
 ```
 
-we get Stata to calculate the predicted probabilities of each flavour by sex:
+Stata calculates the predicted probabilities of each flavour by sex:
 
 ```
      +-----------------------------------------+
@@ -270,10 +268,13 @@ We implement prediction on this model in TLO as follows:
 from tlo.lm import LinearModel, LinearModelType, Predictor
 import pandas as pd
 
-# Create a toy dataframe as input
-df = pd.DataFrame(data={'sex': ['M', 'F']})
+# Create a toy dataframe as input, two individuals
 
-# The df looks like this:
+df = pd.DataFrame(data={'sex': ['M', 'F']})
+# returns
+#   sex
+# 0   M
+# 1   F
 
 # We create a separate LinearModel instanace for each category (not including the base category "vanilla")
 # We use LinearModelType.MULTIPLICATIVE because we want to calculate the model probabilities manually
@@ -301,7 +302,7 @@ straw_pred = straw_lm.predict(df)
 # 1   0.604167
 # dtype: float64
 
-# We calculate the denominator to normalise the ratios and calculate the predicted probabilities:
+# We calculate the denominator of logistic function (note, the base outcome is vanilla)
 
 denom = 1 + choc_pred + straw_pred
 # returns
@@ -315,7 +316,7 @@ p_choc = choc_pred / denom
 p_straw = straw_pred / denom
 p_van = 1 / denom  # note: vanilla is the base outcome, RRR is always '1' for the base outcome
 
-# Look at everything together, the predicted probabilities same as Stata above
+# Look at everything together, the predicted probabilities are same as Stata above
 # Rows sum to 1.0
 
 pd.concat([df, p_choc, p_van, p_straw], axis=1)
