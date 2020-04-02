@@ -276,8 +276,12 @@ df = pd.DataFrame(data={'sex': ['M', 'F']})
 # 0   M
 # 1   F
 
-# We create a separate LinearModel instanace for each category (not including the base category "vanilla")
-# We use LinearModelType.MULTIPLICATIVE because we want to calculate the model probabilities manually
+# We create a separate LinearModel instance for each category 
+# but not including the base category "vanilla"
+# 
+# We use LinearModelType.MULTIPLICATIVE because we will calculate 
+# the probabilities ourselves
+#
 # The numbers are from the Stata model above (RRR=relative risk ratio)
 
 choc_lm = LinearModel(LinearModelType.MULTIPLICATIVE, 
