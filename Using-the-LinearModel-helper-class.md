@@ -336,11 +336,10 @@ def get_multinomial_probabilities(_df, *linear_models):
     columns are in the same order as function arguments
     last column is base outcome
     """
-    ratios = [lm.predict(_df) for lm in linear_models]
-    denom = 1 + pd.concat(ratios, axis=1).sum(axis=1)
-    probs = [r/denom for r in ratios]
-    probs.append(1/denom)
-    return pd.concat(probs, axis=1)
+    ratios = pd.concat([lm.predict(df) for lm in linear_models], axis=1)
+    ratios.insert(len(ratios.columns), len(ratios.columns), 1.0)
+    denom = ratios.sum(axis=1)
+    return ratios.div(denom, axis=0)
 
 p = get_multinomial_probabilities(df, choc_lm, straw_lm)
 # returns:
