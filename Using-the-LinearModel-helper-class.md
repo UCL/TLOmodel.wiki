@@ -209,7 +209,7 @@ If you have specified an 'external' variable, you must pass it as an argument to
 
 ## Multinomial Logistic Regression
 
-The toy example here uses the output from [Stata mlogit function](https://www.stata.com/manuals13/rmlogit.pdf) (which is also helpful in interpreting the output). You don't need to run Stata, we're just creating an example model here. We run mlogit (ice cream flavour by sex):
+The toy example here uses the output from [Stata mlogit function](https://www.stata.com/manuals13/rmlogit.pdf) (the manual is very helpful). You don't need to run Stata, we're just creating an example model here. We run mlogit (ice cream flavour by sex):
 
 ```stata
 use https://stats.idre.ucla.edu/stat/stata/output/mlogit, clear
@@ -260,7 +260,7 @@ Stata calculates the predicted probabilities of each flavour by sex:
      +-----------------------------------------+
 ```
 
-Note: these probabilities are not the same as running each flavour's linear model separately.
+Note: these probabilities are _not_ the same as running each flavour's linear model separately.
 
 We implement prediction on this model in TLO as follows:
 
