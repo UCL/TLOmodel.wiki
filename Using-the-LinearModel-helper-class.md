@@ -329,6 +329,24 @@ pd.concat([df, p_choc, p_straw, p_van], axis=1)
 # 0   M  0.164835  0.318681  0.516483
 # 1   F  0.293578  0.266055  0.440367
 
+# we can wrap this into a utility function
+
+def get_multinomial_probabilities(_df, *linear_models):
+    """returns a dataframe of probabilities for each outcome
+    columns are in the same order as function arguments
+    last column is base outcome
+    """
+    ratios = [lm.predict(_df) for lm in linear_models]
+    denom = 1 + pd.concat(ratios, axis=1).sum(axis=1)
+    probs = [r/denom for r in ratios]
+    probs.append(1/denom)
+    return pd.concat(probs, axis=1)
+
+p = get_multinomial_probabilities(df, choc_lm, straw_lm)
+# returns:
+#           0         1         2
+# 0  0.164835  0.318681  0.516483
+# 1  0.293578  0.266055  0.440367
 ```
 
 ## Caveats
