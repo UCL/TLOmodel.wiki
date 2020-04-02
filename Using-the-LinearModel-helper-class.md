@@ -196,6 +196,101 @@ If you have specified an 'external' variable, you must pass it as an argument to
 
 * An `.otherwise()` condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit `.otherwise(0.0)` for `ADDITIVE` models, an implicit `.otherwise(1.0)` for `MULTIPLICATIVE` models, and an implicit `.otherwise()` condition of Odds Ratio = 1.0 for `LOGISTIC` models.
 
+## Multinomial Logistic Regression
+
+The toy example here uses the output from [Stata mlogit function](https://www.stata.com/manuals13/rmlogit.pdf) (which is also helpful in interpreting the output).
+
+We run mlogit on a Stata example dataset (ice cream flavour by sex):
+
+```stata
+use https://stats.idre.ucla.edu/stat/stata/output/mlogit, clear
+table ice_cream
+mlogit ice_cream female, rrr
+predict pchoc pvan pstraw, p
+list female pchoc pvan pstraw
+```
+
+This produces the output:
+
+```
+Iteration 0:   log likelihood = -210.58254  
+Iteration 1:   log likelihood = -208.26661  
+Iteration 2:   log likelihood = -208.24309  
+Iteration 3:   log likelihood = -208.24309  
+
+Multinomial logistic regression                 Number of obs     =        200
+                                                LR chi2(2)        =       4.68
+                                                Prob > chi2       =     0.0964
+Log likelihood = -208.24309                     Pseudo R2         =     0.0111
+
+------------------------------------------------------------------------------
+   ice_cream |        RRR   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+chocolate    |
+      female |   2.088888   .7816646     1.97   0.049     1.003216    4.349466
+       _cons |    .319149   .0946444    -3.85   0.000      .178471     .570715
+-------------+----------------------------------------------------------------
+vanilla      |  (base outcome)
+-------------+----------------------------------------------------------------
+strawberry   |
+      female |   .9791667   .3263365    -0.06   0.950     .5095283    1.881676
+       _cons |   .6170213   .1456998    -2.04   0.041     .3884207    .9801622
+------------------------------------------------------------------------------
+
+Note: _cons estimates baseline relative risk for each outcome.
+```
+
+we get Stata to calculate the predicted probabilities of each flavour by sex:
+
+```
+     +-----------------------------------------+
+     | female      pchoc       pvan     pstraw |
+     |-----------------------------------------|
+  1. |   male   .1648352   .5164835   .3186813 |
+  2. | female    .293578    .440367    .266055 |
+     +-----------------------------------------+
+```
+
+Note: these probabilities are not the same as running each flavour's linear model separately.
+
+We implement prediction on this model in TLO as follows:
+
+```python
+from tlo.lm import LinearModel, LinearModelType, Predictor
+import pandas as pd
+
+# Create a toy dataframe as input
+df = pd.DataFrame(data={'sex': ['M', 'F']})
+
+# The df looks like this:
+
+# We create a separate LinearModel instanace for each category (not including the base category "vanilla")
+# We use LinearModelType.MULTIPLICATIVE because we want to calculate the model probabilities manually
+# The numbers are from the Stata model above (RRR=relative risk ratio)
+
+choc_lm = LinearModel(LinearModelType.MULTIPLICATIVE, 
+                      0.319149,  # this is the intercept
+                      Predictor('sex').when('F', 2.088888))  # the relative risk ratio when female
+
+straw_lm = LinearModel(LinearModelType.MULTIPLICATIVE, 
+                       0.6170213, 
+                       Predictor('sex').when('F', 0.9791667))
+
+# For each model, get the RRR prediction
+
+choc_pred = choc_lm.predict(df)
+straw_pred = straw_lm.predict(df)
+
+# These are:
+
+
+# We calculate the denominator to normalise the ratios and calculate the predicted probabilities
+
+denom = 1 + choc_pred + straw_pred
+
+
+
+```
 
 ## Caveats
 
