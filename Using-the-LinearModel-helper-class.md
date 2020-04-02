@@ -1,3 +1,14 @@
+* [When would you use the lm.LinearModel helper class?](#when-would-you-use-the-lmlinearmodel-helper-class)
+* [When would you <em>not</em> use the helper class?](#when-would-you-not-use-the-helper-class)
+* [Where should I setup and store a LinearModel?](#where-should-i-setup-and-store-a-linearmodel)
+* [Setup a LinearModel](#setup-a-linearmodel)
+* [Calling a LinearModel](#calling-a-linearmodel)
+* [Which LinearModelType do I want?](#which-linearmodeltype-do-i-want)
+* [Predictors](#predictors)
+  * [Important Notes](#important-notes)
+* [Multinomial Logistic Regression](#multinomial-logistic-regression)
+* [Caveats](#caveats)
+
 ## When would you use the lm.LinearModel helper class?
 A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that a newly infected person is expected to survive with some condition is dependent on some characteristics of persons (e.g. their age at infection and their BMI). In these situations, you _could_ create a lots of statement like this:
 
