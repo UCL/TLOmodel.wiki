@@ -323,11 +323,12 @@ p_van = 1 / denom  # note: vanilla is the base outcome, RRR is always '1' for th
 # Look at everything together, the predicted probabilities are same as Stata above
 # Rows sum to 1.0
 
-pd.concat([df, p_choc, p_van, p_straw], axis=1)
+pd.concat([df, p_choc, p_straw, p_van], axis=1)
 # returns:
 #   sex         0         1         2
-# 0   M  0.164835  0.516483  0.318681
-# 1   F  0.293578  0.440367  0.266055
+# 0   M  0.164835  0.318681  0.516483
+# 1   F  0.293578  0.266055  0.440367
+
 ```
 
 ## Caveats
