@@ -279,17 +279,39 @@ straw_lm = LinearModel(LinearModelType.MULTIPLICATIVE,
 # For each model, get the RRR prediction
 
 choc_pred = choc_lm.predict(df)
+# returns:
+# 0    0.319149
+# 1    0.666667
+# dtype: float64
+
 straw_pred = straw_lm.predict(df)
+# returns:
+# 0   0.617021
+# 1   0.604167
+# dtype: float64
 
-# These are:
-
-
-# We calculate the denominator to normalise the ratios and calculate the predicted probabilities
+# We calculate the denominator to normalise the ratios and calculate the predicted probabilities:
 
 denom = 1 + choc_pred + straw_pred
+# returns
+# 0    1.936170
+# 1    2.270833
+# dtype: float64
 
+# Now calculate the predicted probabilities of each category
 
+p_choc = choc_pred / denom
+p_straw = straw_pred / denom
+p_van = 1 / denom  # note: vanilla is the base outcome, RRR is always '1' for the base outcome
 
+# Look at everything together, the predicted probabilities same as Stata above
+# Rows sum to 1.0
+
+pd.concat([df, p_choc, p_van, p_straw], axis=1)
+# returns:
+#   sex         0         1         2
+# 0   M  0.164835  0.516483  0.318681
+# 1   F  0.293578  0.440367  0.266055
 ```
 
 ## Caveats
