@@ -509,6 +509,118 @@ plt.savefig('plot_map_paracetamol_stock_out_days.png', bbox_inches="tight", dpi=
 plt.show()
 ```
 
+## Example Plots
+
+### Banded plot
+
+Example of a banded plot written using matplotlib, useful for plotting confidence intervals
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+# generating dummy data
+x = np.linspace(0, 10, 20)
+y = x**2 + 15
+ymin = (y - 10) - 5*np.random.rand(20)
+ymax = (y + 10) + 5*np.random.rand(20)
+
+# plot the model output in the foreground (zorder=2)
+plt.plot(x, y, label='model output', zorder=2)
+
+# plot the confidence interval to be semi-transparent (alpha=0.5) and behind the model output (zorder=1)
+plt.fill_between(x, ymin, ymax, alpha=0.5, label='confidence interval', zorder=1)
+
+# label the plot with titles and a grid
+plt.legend()
+plt.title('Banded Plot Title')
+plt.xlabel('X axis title')
+plt.ylabel('Y axis title')
+plt.grid(linestyle='--', zorder=0)
+
+# save the plot
+plt.savefig('banded_plot.png', dpi=600)
+plt.show()
+plt.close()
+```
+
+![Banded Plot Example](https://raw.githubusercontent.com/jwr42/matplotlib_examples/master/banded_plot.png)
+
+### Stacked Bar Chart
+
+Example of a stacked bar chart written using matplotlib, note in pandas a stacked bar chart can also be generated directly from a data frame using df.plot.bar(stacked=True).
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+# generate dummy data
+groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
+x = 6 + 2*np.random.rand(7)
+y = 6 - 3*np.random.rand(7)
+z = 6 - 5*np.random.rand(7)
+
+# use the bottom= arugment to offset the y and z data by x and x+y respectively in order to "stack" the data
+plt.bar(groups, x, label='x variable')
+plt.bar(groups, y, label='y variable', bottom=x)
+plt.bar(groups, z, label='z variable', bottom=x+y)
+
+# label the plot with titles
+plt.legend()
+plt.ylim(0, 20)
+plt.title('Stacked Bar Chart Title')
+plt.ylabel('Y axis label')
+plt.xlabel('X axis label')
+
+# save the plot
+plt.savefig('stacked_bar_chart.png', dpi=600)
+plt.show()
+plt.close()
+```
+
+![Stacked Bar Chart Example](https://raw.githubusercontent.com/jwr42/matplotlib_examples/master/stacked_bar_chart.png)
+
+### Population pyramid
+
+Example of a population pyramid written using matplotlib:
+
+```python
+import matplotlib.pyplot as plt
+import numpy as np
+
+# generate dummy data
+groups = ['0-9', '10-19', '20-29', '30-39', '40-49', '50-59', '60-69', '70-79', '80+']
+men = np.linspace(100, 20, 9) + 20*np.random.rand(9)
+women = np.linspace(100, 25, 9) + 20*np.random.rand(9)
+model_men =  np.linspace(100, 20, 9) + 20*np.random.rand(9)
+model_women = np.linspace(100, 25, 9) + 20*np.random.rand(9)
+
+# use horizontal bar chart functions (barh) to plot the pyramid and the plot function to plot model output
+plt.barh(groups, men, alpha=0.5, label='men')
+plt.barh(groups, -women, alpha=0.5, label='women')
+plt.plot(model_men, groups)
+plt.plot(-model_women, groups)
+
+# label the plot with titles and correct the x axis tick labels (replace negative values with positive)
+plt.legend()
+plt.title('Population Pyramid')
+plt.ylabel('Age Groups')
+plt.xlabel('Population Size')
+locs, labels = plt.xticks()
+plt.xticks(locs, np.sqrt(locs**2))
+
+# save the plot
+plt.savefig('population_pyramid.png', dpi=600)
+plt.show()
+plt.close()
+```
+
+![Population Pyramid Example](https://raw.githubusercontent.com/jwr42/matplotlib_examples/master/population_pyramid.png)
+
+### Dropbox link to slides and further examples
+
+Slides from the matplotlib plotting tutorial and a jupyter notebook containing more example matplotlib plots are available on the TLO Dropbox: https://www.dropbox.com/sh/6nv3918vy88dlu6/AAANykRCmX-tgFpaEor-kNSua/06%20-%20Presentations/plotting_tutorial_2020_04_08?dl=0&subfolder_nav_tracking=1 
+
 ## Logging
 
 ### Default logging setup
