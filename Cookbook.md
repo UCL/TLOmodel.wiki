@@ -25,6 +25,11 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
   * [Plotting point data with values](#plotting-point-data-with-values)
   * [Outputting a map](#outputting-a-map)
   * [Full example of map plotting code](#full-example-of-map-plotting-code)
+* [Example Plots](#example-plots)
+  * [Banded Plot](#banded-plot)
+  * [Stacked Bar Chart](#stacked-bar-chart)
+  * [Population Pyramid](#population-pyramid)
+  * [Further Examples](#further-examples)
 * [Logging](#logging)
   * [Default logging setup](#default-logging-setup)
   * [Customising logging setup](#customising-logging-setup)
@@ -511,7 +516,7 @@ plt.show()
 
 ## Example Plots
 
-### Banded plot
+### Banded Plot
 
 Example of a banded plot written using matplotlib, useful for plotting confidence intervals
 
@@ -580,7 +585,7 @@ plt.close()
 
 ![Stacked Bar Chart Example](https://raw.githubusercontent.com/jwr42/matplotlib_examples/master/stacked_bar_chart.png)
 
-### Population pyramid
+### Population Pyramid
 
 Example of a population pyramid written using matplotlib:
 
@@ -617,7 +622,7 @@ plt.close()
 
 ![Population Pyramid Example](https://raw.githubusercontent.com/jwr42/matplotlib_examples/master/population_pyramid.png)
 
-### Dropbox link to slides and further examples
+### Further Examples
 
 Slides from the matplotlib plotting tutorial and a jupyter notebook containing more example matplotlib plots are available on the TLO Dropbox: https://www.dropbox.com/sh/6nv3918vy88dlu6/AAANykRCmX-tgFpaEor-kNSua/06%20-%20Presentations/plotting_tutorial_2020_04_08?dl=0&subfolder_nav_tracking=1 
 
