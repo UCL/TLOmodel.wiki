@@ -8,6 +8,7 @@
   * [Important Notes](#important-notes)
 * [Multinomial Logistic Regression](#multinomial-logistic-regression)
 * [Caveats](#caveats)
+* [TLDR -- give me a good shortcut for what I am mostly going to use this for](#shortcut)
 
 ## When would you use the lm.LinearModel helper class?
 A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that a newly infected person is expected to survive with some condition is dependent on some characteristics of persons (e.g. their age at infection and their BMI). In these situations, you _could_ create a lots of statement like this:
@@ -351,3 +352,14 @@ p = get_multinomial_probabilities(df, choc_lm, straw_lm)
 ## Caveats
 
 * Using the `external=True` flag on a `Predictor` currently has a performance penalty, which may be significant with a large population. We are currently monitoring real-world usage to determine how to modify the code to avoid this.
+
+## Shortcut
+The most common usage of the linear model is to specify the probability of something happening for different groups, where the parameters come in the form of a value for each particular group. This is essentially a Multiplicative Type model with an intercept of 1.0 and a whole load of Predictors.
+
+You could write this:
+
+`eq = LinearModel.multiplicative(`
+         `Predictor('column1').when(True, 1),`
+         `Predictor('column2').when(True, 2)`
+`)`
+
