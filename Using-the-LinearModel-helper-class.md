@@ -357,9 +357,21 @@ p = get_multinomial_probabilities(df, choc_lm, straw_lm)
 The most common usage of the linear model is to specify the probability of something happening for different groups, where the parameters come in the form of a value for each particular group. This is essentially a Multiplicative Type model with an intercept of 1.0 and a whole load of Predictors.
 
 You could write this:
+```
+eq = LinearModel(
+    LinearModelType.MULTIPLICATIVE,      # <--- nearly always this is the right one to use 
+    1.0,                                 # <--- nearly always this is the right one to use 
+    Predictor('column1').when(True, 1),
+    Predictor('column2').when(True, 2)
+)
+```
 
-`eq = LinearModel.multiplicative(`
-         `Predictor('column1').when(True, 1),`
-         `Predictor('column2').when(True, 2)`
-`)`
+But it's a even easier to just use this shortcut:
+
+```
+eq = LinearModel.multiplicative(              # <--- all the "usual stuff" hidden away 
+         Predictor('column1').when(True, 1),
+         Predictor('column2').when(True, 2)
+)
+```
 
