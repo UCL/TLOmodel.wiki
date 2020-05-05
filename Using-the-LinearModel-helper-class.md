@@ -380,16 +380,16 @@ eq = LinearModel.multiplicative(              # <--- all the "usual stuff" hidde
 If the `LinearModel` is giving a probability of the occurrence of something, you are often going to create some random numbers in order to see if that something will happen. The `LinearModel` can do that for you in one step -- just pass in the relevant `np.random.RandomState` (usually `self.module.rng` inside an HSI event or `self.rng` in the module) and it will return bools. Handily, if you are evaluating a model in this way for one row of the data frame, it returns just the result for that one row (instead of a pd.Series of length 1 containing the bool). 
 See here:
 ```
-prob = 0.5
+
 
 eq = LinearModel(
    LinearModelType.MULTIPLICATIVE,
-   1.0
+   0.5.       # <--- probability is being applied to all rows in the data frame as there are no predictors
 )
 
 df = pd.DataFrame(index=['row1', 'row2', 'row3', 'row4'])
 
 import numpy as np
-rng = np.random.RandomState(0)
-pred = eq.predict(df, rng=rng)
+rng = np.random.RandomState(0) # <--- replace with self.module.rng in an HSI or self.rng in a module
+outcome = eq.predict(df, rng=rng)
 ```
