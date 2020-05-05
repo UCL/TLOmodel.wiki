@@ -9,6 +9,7 @@
 * [Multinomial Logistic Regression](#multinomial-logistic-regression)
 * [Caveats](#caveats)
 * [TLDR -- give me a good shortcut for what I am mostly going to use this for](#shortcut)
+* [Getting the outcome of a prediction automatically](#get-outcome)
 
 ## When would you use the lm.LinearModel helper class?
 A common situation in the model is that you want to determine the probability of an event happening for each person and that probability is to be based on characteristics of that person (e.g. their sex and age). Or, perhaps, that the time that a newly infected person is expected to survive with some condition is dependent on some characteristics of persons (e.g. their age at infection and their BMI). In these situations, you _could_ create a lots of statement like this:
@@ -375,3 +376,20 @@ eq = LinearModel.multiplicative(              # <--- all the "usual stuff" hidde
 )
 ```
 
+## Get Outcome
+If the `LinearModel` is giving a probability of the occurrence of something, you are often going to create some random numbers in order to see if that something will happen. The `LinearModel` can do that for you in one step -- just pass in the relevant `np.random.RandomState` (usually `self.module.rng` inside an HSI event or `self.rng` in the module) and it will return bools. Handily, if you are evaluating a model in this way for one row of the data frame, it returns just the result for that one row (instead of a pd.Series of length 1 containing the bool). 
+See here:
+```
+prob = 0.5
+
+eq = LinearModel(
+   LinearModelType.MULTIPLICATIVE,
+   1.0
+)
+
+df = pd.DataFrame(index=['row1', 'row2', 'row3', 'row4'])
+
+import numpy as np
+rng = np.random.RandomState(0)
+pred = eq.predict(df, rng=rng)
+```
