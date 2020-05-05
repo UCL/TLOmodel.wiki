@@ -384,7 +384,7 @@ See here:
 
 eq = LinearModel(
    LinearModelType.MULTIPLICATIVE,
-   0.5.       # <--- probability is being applied to all rows in the data frame as there are no predictors
+   0.5       # <--- probability is being applied to all rows in the data frame as there are no predictors
 )
 
 df = pd.DataFrame(index=['row1', 'row2', 'row3', 'row4'])
