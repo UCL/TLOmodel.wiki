@@ -197,7 +197,7 @@ If you have specified an 'external' variable, you must pass it as an argument to
 	
 ```
         my_lm = LinearModel(0.0, 
-			    Predictor('external_variable_name', external=True).when(2010, 5.0).otherwise(1.0)
+			    Predictor('year', external=True).when(2010, 5.0).otherwise(1.0)
                            )
         result = my_lm.predict(df, year = self.sim.date.year)
 ```
