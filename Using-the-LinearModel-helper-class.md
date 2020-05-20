@@ -202,7 +202,21 @@ If you have specified an 'external' variable, you must pass it as an argument to
         result = my_lm.predict(df, year = self.sim.date.year)
 ```
 
+Or:
 
+```
+        lm = LinearModel(
+            LinearModelType.MULTIPLICATIVE,
+            1.0,
+            Predictor('ext_var', external=True).when(True, 10).otherwise(-10)
+        )
+
+        df = pd.DataFrame(index=range(10))
+        ext_var = self.module.rng.rand(10)<0.5
+
+        lm.predict(df, ext_var=ext_var)
+
+```
 
 ### Important Notes
 * Any number of `.when()` conditions can be specified on a Predictor but the order is important: for one row / individual, successive `.when()` conditions are not evaluated if a previous `.when()` condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
