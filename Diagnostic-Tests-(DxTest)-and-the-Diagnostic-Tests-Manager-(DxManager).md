@@ -171,6 +171,16 @@ A `DxTest` can be used to assess if a categorial property is equal to some parti
     )
 ```
 
+The sensitivity and specificity of the test in detecting that the categorial property is at the target_cateogory can be specified in the usual way:
+
+```
+    my_test_w_no_sens = DxTest(
+        property='CategoricalProperty',
+        target_category='level2',
+        sensitivity=0.5,
+        specificity=0.6
+    )
+```
 ## Notes
 
 - A module must register any __DxTest__ or __tuple of DxTests__ that will be used by any of its associated HSI_Events. 
