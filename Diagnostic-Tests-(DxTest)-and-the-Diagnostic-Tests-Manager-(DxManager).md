@@ -161,7 +161,15 @@ If the property is `dtype=float` but the value that the result of test is True/F
     )
 
 ``` 
+* Categorial Properties
+A `DxTest` can be used to assess if a categorial property is equal to some particular category, by specifying a `target_category` thus:
 
+```
+    my_test = DxTest(
+        property='CategoricalProperty',
+        target_category='category_that_will_give_a_True_result_in_this_test'
+    )
+```
 
 ## Notes
 
