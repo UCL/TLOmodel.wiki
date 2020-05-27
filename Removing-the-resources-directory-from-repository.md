@@ -1,6 +1,6 @@
 ## Background
 
-We have a directory `resources` that contains many large Excel files. These have caused the repository to grow in size (~740MB) that it is now very slow to clone. We want to remove the resources directory (the files will be placed elsewhere) and clean up the history.
+We have a directory `resources` containing many large Excel files. These have caused the repository to grow in size (~740MB) that it is now very slow to clone. We want to remove the resources directory (the files will be placed elsewhere) and clean up the history.
 
 ## Procedure
 
