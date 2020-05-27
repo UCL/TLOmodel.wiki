@@ -37,12 +37,12 @@ We have a directory `resources` containing many large Excel files. These have ca
 1. Examine the repository, see if everything is intact
     - TODO: how, and check what?
 1. Then clean up:
-    `cd TLOmodel.git`
-    `git reflog expire --expire=now --all && git gc --prune=now --aggressive`
+    - `cd TLOmodel.git`
+    - `git reflog expire --expire=now --all && git gc --prune=now --aggressive`
 1. Check everything _again_
     - TODO: how and check what?
 1. Once happy, push back
-    `git push`
+    - `git push`
 
 ### Everyone
 
