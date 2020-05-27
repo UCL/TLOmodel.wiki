@@ -12,7 +12,7 @@ We have a directory `resources` containing many large Excel files. These have ca
 1. Check unpushed commits in branches
     - `git log --branches --not --remotes --no-walk --decorate --oneline`
     - Decide whether these should be pushed (checkout branch & push as normal) or removed:
-        - `git push -d origin <branch name`
+        - `git push -d origin <branch name>`
         - `git branch -d <branch name>`
 1. Detach this repository from origin
     `git remote rm origin`
