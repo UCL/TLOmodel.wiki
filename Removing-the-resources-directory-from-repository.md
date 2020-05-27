@@ -9,7 +9,7 @@ We have a directory `resources` containing many large Excel files. These have ca
 1. Commit changes and push branches.
 1. Remove branches that have been deleted on remote
     - `git fetch --all --prune`
-1. Check unpushed commits in branches
+1. Check _your_ unpushed commits in branches (ignore branches which aren't yours)
     - `git log --branches --not --remotes --no-walk --decorate --oneline`
     - Decide whether these should be pushed (checkout branch & push as normal) or removed:
         - `git push -d origin <branch name>`
