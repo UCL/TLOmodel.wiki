@@ -21,7 +21,7 @@ We have a directory `resources` containing many large Excel files. These have ca
 
 ### Administrator
 
-1. Make copies of the files in the `resources` directory. Put them somewhere same
+1. Make copies of the files in the `resources` directory. Put them somewhere safe
     - TODO: on every branch?!
 1. Get the blob ids for files to remove. (Follow the procedure outlined in https://github.com/rtyley/bfg-repo-cleaner/issues/12#issuecomment-233701287). In the TLOmodel repository run:
     1. git rev-list --all --objects -- ./resources
