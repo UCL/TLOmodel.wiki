@@ -31,9 +31,9 @@ We have a directory `resources` containing many large Excel files. These have ca
     1. Pipe the above commands together and save to a file (to_delete.txt)
 1. Download BFG cleaner from https://rtyley.github.io/bfg-repo-cleaner/
 1. Do a fresh clone of the repository:
-    `git clone --mirror git@github.com:UCL/TLOmodel.git`
+    - `git clone --mirror git@github.com:UCL/TLOmodel.git`
 1. On mirror copy of repository, run:
-    `java -jar bfg-1.13.0.jar --no-blob-protection --strip-blobs-with-ids ./to_delete.txt TLOmodel.git`
+    - `java -jar bfg-1.13.0.jar --no-blob-protection --strip-blobs-with-ids ./to_delete.txt TLOmodel.git`
 1. Examine the repository, see if everything is intact
     - TODO: how, and check what?
 1. Then clean up:
