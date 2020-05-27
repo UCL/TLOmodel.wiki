@@ -1,7 +1,7 @@
 # Installation
 
 This guide is for a completely fresh set up of everything required to start working with 
-the TLO project. Whilst we currently only have mac setup, windows and linux steps will be similar.
+the TLO project. Whilst we currently only have Windows & Mac setup, Linux steps will be similar.
 
 
 ## Shared steps
@@ -14,6 +14,10 @@ making sure to click the verify email link
 scrolling down the page to the `Apply Now` button. Most likely using your university email and 
 a picture of your university ID card. The process should take a couple of days. In the meantime you
 can use the professional version of pycharm as a trial evaluation. 
+
+## Windows installation
+
+[Video walkthrough](https://liveuclac-my.sharepoint.com/:v:/g/personal/ucbtaut_ucl_ac_uk/EY5NiZhQdxxPr-lm1PtMHm0Bm8P35SKLPnk-lOQgl-AqKA?e=AJC9Q7)
 
 ## Mac installation
 
