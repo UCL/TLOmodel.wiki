@@ -45,7 +45,7 @@ that you created your IntelliJ/PyCharm account with, otherwise click `evaluate f
 
 ### 3. Set up the TLOmodel in PyCharm
 
-- From the PyCharm welcome page, click `Check out from Versino control` and select `git` 
+- From the PyCharm welcome page, click `Check out from Version control` and select `git` 
 ![pycharm vc](images/installation/pycharm_vc.png)
 - Select `Log in to Github...` and enter in your GitHub login information 
 ![github](images/installation/github.png)
