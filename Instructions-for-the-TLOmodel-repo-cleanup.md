@@ -1,3 +1,5 @@
+### Background
+
 The TLOmodel git repository is almost 1TB in size, making it slow to clone and dangerously close to Github repository limits. The size increase is due to commits involving large binary files e.g. Excel or Word files. Because changes between versions cannot be easily determined, historic versions of the file are kept as full copies in the repository.
 
 The solution is to:
@@ -6,6 +8,8 @@ The solution is to:
 2. Use [Git LFS](https://git-lfs.github.com/), an extension to Git designed to version control large files (binary or not).
 
 Before we can execute step (1), all developers of TLOmodel must commit changes and push branches they wish to keep to Github. You must then cease work on TLOmodel, close all programs that have a handle on the TLOmodel directory and archive the TLOmodel directory. The procedure to follow is:
+
+### Procedure
 
 1. Commit all changes to your current working branch. It does not matter if the code is unfinished, broken or otherwise.
 2. Push the branch to Github.
