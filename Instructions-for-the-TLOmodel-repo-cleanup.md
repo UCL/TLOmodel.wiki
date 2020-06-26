@@ -18,7 +18,9 @@ Before we can execute step (1), all developers of TLOmodel must commit changes a
     2. To remove: delete the branch on your machine.
 4. Move any files not part of the TLOmodel source out of that directory to a safe place.
 5. Close all programs working on TLOmodel: Pycharm, Explorer windows, Command prompt windows, Word and Excel etc.
-6. Copy/zip up the `.idea` directory in the TLOmodel directory. Put it somewhere safe, we will put it back after the process is complete.
+6. Copy/zip up the `.idea` directory in the TLOmodel directory. Put it somewhere safe, we will put it back after the process is complete. 
+    - For example, navigate into the TLOmodel directory, and copy the `.idea` to your desktop. 
+    - If you're on a mac then it will be hidden, so in a terminal window navigate into your TLOmodel directory then copy it to somewhere, e.g. to the desktop `cp -r .idea ~/Desktop/idea_backup`
 7. Start a Terminal window. Windows users should use "Anaconda Prompt"
 8. Navigate your prompt to the TLOmodel directory e.g. `cd PycharmProjects\TLOmodel` on Windows
 9. _IMPORTANT_: Type the following command and press return: `git remote rm origin`
