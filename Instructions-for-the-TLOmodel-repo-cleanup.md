@@ -1,6 +1,6 @@
 ### Background
 
-The TLOmodel git repository is almost 1TB in size, making it slow to clone and dangerously close to Github repository limits. The size increase is due to commits involving large binary files e.g. Excel or Word files. Because changes between versions cannot be easily determined, historic versions of the file are kept as full copies in the repository.
+The TLOmodel git repository is almost 1GB in size, making it slow to clone and dangerously close to Github repository limits. The size increase is due to commits involving large binary files e.g. Excel or Word files. Because changes between versions cannot be easily determined, historic versions of the file are kept as full copies in the repository.
 
 The solution is to:
 
