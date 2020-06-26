@@ -30,7 +30,7 @@ Before we can execute step (1), all developers of TLOmodel must commit changes a
 14. Do the above on every single copy of the code you need to. You shouldn't have TLOmodel (other than the archived backup) anywhere on any of your machines. All work should be only on Github.
 15. Delete any forks of the TLOmodel repository.
 
-**You must not work on TLOmodel until we have cleaned up the repo history and given notification that a new copy of the repository can be cloned again.**
+**You must not work on TLOmodel until we have cleaned up the repo history and given notification that a new copy of the repository can be cloned.**
 
 
 
