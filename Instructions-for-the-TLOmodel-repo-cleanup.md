@@ -11,7 +11,7 @@ Before we can execute step (1), all developers of TLOmodel must commit changes a
 
 ### Procedure
 
-1. Commit all changes to your current working branch. It does not matter if the code is unfinished, broken or otherwise. If you are working with others on a branch, you will need to coordinate and make someone responsible for the branch. 
+1. Commit all changes to your current working branch. It does not matter if the code is unfinished, broken or otherwise. If you are working with others on a branch, you will need to coordinate and choose who will be responsible for the branch. 
 2. Push the branch to Github.
 3. Review your other local branches. Determine whether they are to be kept or removed.
     1. To keep: checkout the branch and push it to Github.
