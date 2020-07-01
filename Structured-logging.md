@@ -66,13 +66,18 @@ def run():
     sim.simulate(end_date=end_date)
     return sim
 
-
+# run the simulation
 sim = run()
+# parse the simulation logfile to get the outout dataframes
 log_df = parse_log_file(sim.log_filepath)
 ```
 
 
 ## Data types that can be logged 
+
+Structured logging will convert logged information into a dataframe for each key. 
+The date of logging is automatically added. For each datatype some example code 
+and the dataframe output from parsing the logfile is given. 
 
 ### Recommended types
 
@@ -83,7 +88,9 @@ These are the preferred datatype to be logged. Scalar data types will be preserv
 - Numeric types
 - String types 
 - Categories (will be converted to strings)
+- Timestamps
 - Missing values (`NaN`, `NaT`, `None`)
+
 
 ```python
 death_summary = {
