@@ -4,71 +4,95 @@ to make use of structured logging, all logging though be done through tlo.
 (`from tlo import logging`)
 
 
-## Setting up an analysis script
+## Configuring a simulation
 
-The recommended way to configure a simulation is to follow the `run()` template.
+The recommended way to configure a simulation is during the instantiation of the class. (`sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
+`)
 
 Creating the simulation object with the seed and the logging configuration ensures
 that users don't have to worry about the order of configuration.
 
+###  Log configuration
+
+The default behaviour for a module is to allow logging at the `INFO` level and up to standard out (print to the screen)
+only. 
+
+You can configure logging behaviour by passing options to the `log_config` argument of `Simulation()`
+
+This is a dictionary with the keys:
+
+- `filename`: the prefix for the output file, a timestamp will be added here. 
+  If this is not set, then the logging will not be saved to a file. 
+- `directory`: the default output path is `./outputs`, you can change it here if necessary
+- `custom_levels`: a dictionary that you can define the allowed output for the logging of disease modules.
+  This has a structure of `{'disease_module_reference': logging.LEVEL}` and are applied in order.
+   - using `'*'` as the key matches all loggers, so you can override the default level for all loggers 
+   - You can effectively hide logging from other modules, enable `INFO` or `DEBUG` level logging for specific modules. 
+
 ```python
-def run():
-    # To reproduce the results, you need to set the seed for the Simulation instance. The Simulation
-    # will seed the random number generators for each module when they are registered.
-    # If a seed argument is not given, one is generated. It is output in the log and can be
-    # used to reproduce results of a run
-    seed = 567
-
-    # By default, all output is recorded at the "INFO" level (and up) to standard out. You can
-    # configure the behaviour by passing options to the `log_config` argument of
-    # Simulation.
-    log_config = {
-        "filename": "labour_analysis",   # The prefix for the output file. A timestamp will be added to this.
-        "directory": "./outputs",  # The default output path is `./outputs`. Change it here, if necessary
-        "custom_levels": {  # Customise the output of specific loggers. They are applied in order:
-            "*": logging.WARNING,  # Asterisk matches all loggers - we set the default level to WARNING
-            "tlo.methods.labour": logging.INFO,
-            "tlo.methods.newborn_outcomes": logging.DEBUG
-        }
+log_config = {
+    "filename": "labour_analysis", 
+    "directory": "./outputs",  
+    "custom_levels": { 
+        "*": logging.WARNING,  # set the default level to WARNING
+        "tlo.methods.labour": logging.INFO,  # set labour to allow for 'INFO' and up logging
     }
-    # For default configuration, not saving logs to a file
-    # log_config = dict()
+}
+```
 
-    # Basic arguments required for the simulation
-    start_date = Date(2010, 1, 1)
-    end_date = Date(2020, 1, 1)
-    pop_size = 1000
 
-    # This creates the Simulation instance for this run. Because we"ve passed the `seed` and
-    # `log_config` arguments, these will override the default behaviour.
-    sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
+### Example simulation setup with all configuration
+```python
+# To reproduce the results, you need to set the seed for the Simulation instance. The Simulation
+# will seed the random number generators for each module when they are registered.
+# If a seed argument is not given, one is generated. It is output in the log and can be
+# used to reproduce results of a run
+seed = 567
 
-    # Path to the resource files used by the disease and intervention methods
-    resources = "./resources"
 
-    # Used to configure health system behaviour
-    service_availability = ["*"]
+log_config = {
+    "filename": "labour_analysis",   # The prefix for the output file. A timestamp will be added to this.
+    "directory": "./outputs",  # The default output path is `./outputs`. Change it here, if necessary
+    "custom_levels": {  # Customise the output of specific loggers. They are applied in order:
+        "*": logging.WARNING,  # Asterisk matches all loggers - we set the default level to WARNING
+        "tlo.methods.labour": logging.INFO,
+        "tlo.methods.newborn_outcomes": logging.DEBUG
+    }
+}
 
-    # We register all modules in a single call to the register method, calling once with multiple
-    # objects. This is preferred to registering each module in multiple calls because we will be
-    # able to handle dependencies if modules are registered together
-    sim.register(
-        demography.Demography(resourcefilepath=resources),
-        enhanced_lifestyle.Lifestyle(resourcefilepath=resources),
-        healthsystem.HealthSystem(resourcefilepath=resources, service_availability=service_availability),
-        symptommanager.SymptomManager(resourcefilepath=resources),
-        healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=resources),
-        contraception.Contraception(resourcefilepath=resources),
-        labour.Labour(resourcefilepath=resources),
-        pregnancy_supervisor.PregnancySupervisor(resourcefilepath=resources),
-    )
-    sim.make_initial_population(n=pop_size)
-    sim.simulate(end_date=end_date)
-    return sim
+# Basic arguments required for the simulation
+start_date = Date(2010, 1, 1)
+end_date = Date(2020, 1, 1)
+pop_size = 1000
 
-# run the simulation
-sim = run()
-# parse the simulation logfile to get the outout dataframes
+# This creates the Simulation instance for this run. Because we"ve passed the `seed` and
+# `log_config` arguments, these will override the default behaviour.
+sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
+
+# Path to the resource files used by the disease and intervention methods
+resources = "./resources"
+
+# Used to configure health system behaviour
+service_availability = ["*"]
+
+# We register all modules in a single call to the register method, calling once with multiple
+# objects. This is preferred to registering each module in multiple calls because we will be
+# able to handle dependencies if modules are registered together
+sim.register(
+    demography.Demography(resourcefilepath=resources),
+    enhanced_lifestyle.Lifestyle(resourcefilepath=resources),
+    healthsystem.HealthSystem(resourcefilepath=resources, service_availability=service_availability),
+    symptommanager.SymptomManager(resourcefilepath=resources),
+    healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=resources),
+    contraception.Contraception(resourcefilepath=resources),
+    labour.Labour(resourcefilepath=resources),
+    pregnancy_supervisor.PregnancySupervisor(resourcefilepath=resources),
+)
+# create and run the simulation
+sim.make_initial_population(n=pop_size)
+sim.simulate(end_date=end_date)
+
+# parse the simulation logfile to get the output dataframes
 log_df = parse_log_file(sim.log_filepath)
 ```
 
