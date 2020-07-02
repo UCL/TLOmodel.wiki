@@ -6,8 +6,10 @@ to make use of structured logging, all logging though be done through tlo.
 
 ## Configuring a simulation
 
-The recommended way to configure a simulation is during the instantiation of the class. (`sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
-`)
+The recommended way to configure a simulation is during the instantiation of the class. 
+```python
+sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
+```
 
 Creating the simulation object with the seed and the logging configuration ensures
 that users don't have to worry about the order of configuration.
