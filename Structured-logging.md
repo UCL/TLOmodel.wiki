@@ -1,55 +1,47 @@
-All logging should use the module provided by tlo (`from tlo import logging`)
+All logging should use the module provided by TLOmodel: `from tlo import logging`
 
 ## Configuring a simulation
 
-The recommended way to configure a simulation is during the instantiation of the class. 
+Seeding the random number generator and configuring logging when instantiating the Simulation ensures reproducibility of the run.
+
 ```python
 sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
 ```
 
-Creating the simulation object with the seed and the logging configuration ensures
-that users don't have to worry about the order of configuration.
-
 ###  Log configuration
 
-The default behaviour for a module is to allow logging at the `INFO` level and up to standard out (print to the screen)
-only. 
+By default, all log messages at `INFO` level or higher are printed to screen (stdout). Configure logging behaviour using the `log_config` argument of `Simulation`
 
-You can configure logging behaviour by passing options to the `log_config` argument of `Simulation()`
+`log_config` should be given a dictionary with the keys:
 
-This is a dictionary with the keys:
-
-- `filename`: the prefix for the output file, a timestamp will be added here. 
-  If this is not set, then the logging will not be saved to a file. 
-- `directory`: the default output path is `./outputs`, you can change it here if necessary
-- `custom_levels`: a dictionary that you can define the allowed output for the logging of disease modules.
-  This has a structure of `{'disease_module_reference': logging.LEVEL}` and are applied in order.
-   - using `'*'` as the key matches all loggers, so you can override the default level for all loggers 
-   - You can effectively hide logging from other modules, enable `INFO` or `DEBUG` level logging for specific modules. 
+- `filename`: the name of the output file, to which a timestamp will suffixed. If not given, log is only printed to screen.
+- `directory`: overrides the default output path `./outputs`
+- `custom_levels`: a dictionary defining the log levels for the disease/intervention modules, having a structure of `{'disease_module_path': logging_level}`. These are applied in order.
+   - `'*'` matches all loggers to override the default level for all loggers 
+   - You can hide output from some modules and enable `INFO` or `DEBUG` level for others.
 
 ```python
-log_config = {
+example_log_config = {
     "filename": "labour_analysis", 
     "directory": "./outputs",  
     "custom_levels": { 
-        "*": logging.WARNING,  # set the default level to WARNING
-        "tlo.methods.labour": logging.INFO,  # set labour to allow for 'INFO' and up logging
+        "*": logging.WARNING,  # set the level of all modules to 'WARNING'
+        "tlo.methods.labour": logging.INFO,  # set level of labour to 'INFO'
     }
 }
 ```
 
-
 ### Example simulation setup with all configuration
+
 ```python
-# To reproduce the results, you need to set the seed for the Simulation instance. The Simulation
+# To reproduce the results, you must set the seed for the Simulation instance. The Simulation
 # will seed the random number generators for each module when they are registered.
 # If a seed argument is not given, one is generated. It is output in the log and can be
 # used to reproduce results of a run
 seed = 567
 
-
 log_config = {
-    "filename": "labour_analysis",   # The prefix for the output file. A timestamp will be added to this.
+    "filename": "labour_analysis",   # The name of the output file (a timestamp will be appended).
     "directory": "./outputs",  # The default output path is `./outputs`. Change it here, if necessary
     "custom_levels": {  # Customise the output of specific loggers. They are applied in order:
         "*": logging.WARNING,  # Asterisk matches all loggers - we set the default level to WARNING
@@ -63,7 +55,7 @@ start_date = Date(2010, 1, 1)
 end_date = Date(2020, 1, 1)
 pop_size = 1000
 
-# This creates the Simulation instance for this run. Because we"ve passed the `seed` and
+# This creates the Simulation instance for this run. Because we've passed the `seed` and
 # `log_config` arguments, these will override the default behaviour.
 sim = Simulation(start_date=start_date, seed=seed, log_config=log_config)
 
@@ -94,30 +86,28 @@ sim.simulate(end_date=end_date)
 log_df = parse_log_file(sim.log_filepath)
 ```
 
-
 ## Data types that can be logged 
 
 Structured logging will convert logged information into a dataframe for each key. 
-The date of logging is automatically added. For each datatype some example code 
-and the dataframe output from parsing the logfile is given. 
+The simulation date at the time of logging is automatically added. Below, we show some
+examples of logging different types and the parsed output. 
 
-### Recommended types
+### Recommended types for logging
 
-#### Dictionaries
+#### Simple key/value dictionaries
 
-These are the preferred datatype to be logged. Scalar data types will be preserved, supporting:
+These are the preferred datatype for logging. Simple scalar data types will be preserved, supporting:
 
-- Numeric types
-- String types 
+- Numeric types (integers and floats)
+- String types
 - Categories (will be converted to strings)
 - Timestamps
 - Missing values (`NaN`, `NaT`, `None`)
 
-
 ```python
 death_summary = {
     'died_count': died,
-    'died_ratio': died / len(df),
+    'died_proportion': died / len(df),
     'most_common_symptom_on_death': rng.choice(
         ['fever', 'vomiting', 'stomachache', 'sore_throat', 'respiratory_symptoms', 'headache']
     )
@@ -142,13 +132,12 @@ A dataframe with only one row can be logged without any changes required.
 
 ```python
 # get single row of dataframe (but not a series)
-individual = df.head(1)
+individual = df.loc[[1]]
 
 logger.debug(key='individual_check',
              data=individual,
              description='following an individual through simulation')
 ```
-
 
 > |    | date                | is_alive   | date_of_birth       | date_of_death   | sex   |   mother_id |   age_exact_years |
 > |---:|:--------------------|:-----------|:--------------------|:----------------|:------|------------:|------------------:|
@@ -158,10 +147,9 @@ logger.debug(key='individual_check',
 > |  3 | 2010-04-01 00:00:00 | True       | 2006-08-09 00:00:00 |                 | F     |          -1 |           3.64142 |
 > |  4 | 2010-05-01 00:00:00 | True       | 2006-08-09 00:00:00 |                 | F     |          -1 |           3.72355 |
 
-#### Fixed length lists
+#### Fixed-length lists
 
-Lists that will always have the same number of items can be logged.
-To make them fit into the dataframe structure, each position in a list becomes a column. 
+Lists that will always have the same number of items can be logged. To make them fit into the dataframe structure, each position in a list becomes a column.
 
 ```python
 top_3_symptoms: list = rng.choice(
@@ -202,16 +190,14 @@ logger.info(key='age_years',
 > |  4 | 2010-05-01 00:00:00 |        3 |       53 |       11 |       19 |       32 |        5 |
 
 
-
-### Other (less recommended) types
+### Other less recommended types
 
 You can log other types of data, but you might need to do work after parsing the logfile
 to convert the datatypes back to the right type. 
 
-
 #### Variable length list 
 
-If you're list varies in length, you log it by wrapping it in a dictionary
+If your list varies in length, you log it by wrapping it in a dictionary
 
 ```python
 number_to_pick = rng.randint(1, 4)
@@ -234,9 +220,9 @@ logger.info(key='variable_selection',
 
 #### Dataframe with more than one row
 
-Logging an entire dataframe is possible, this converts it to a multi-index dataframe. 
+Logging an entire dataframe is possible, converting it to a multi-index dataframe. 
 The first index in the pair defines the timepoint that the dataframe was logged, 
-the second index is from the dataframe being logged. 
+the second index is from the dataframe being logged.
 
 
 > |          | date                | is_alive   | date_of_birth       | date_of_death   | sex   |   mother_id |
