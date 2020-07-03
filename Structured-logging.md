@@ -1,8 +1,4 @@
-# Structured logging
-
-to make use of structured logging, all logging though be done through tlo.
-(`from tlo import logging`)
-
+All logging should use the module provided by tlo (`from tlo import logging`)
 
 ## Configuring a simulation
 
