@@ -13,6 +13,7 @@
 * [[Implementing a disease module]]
 * [[Cookbook]] (wip)
 * [[Using the LinearModel helper class]]
+* [[Structured logging]]
 * [The Diagnostic Tests Manager](https://github.com/UCL/TLOmodel/wiki/Diagnostic-Tests-(DxTest)-and-the-Diagnostic-Tests-Manager-(DxManager))
 
 ## Miscellaneous
