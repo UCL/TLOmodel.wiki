@@ -1,6 +1,15 @@
-Some changes have been made to the way to register Symptoms for use in the Symptom Manager. This is to allow information to be tied to the declaration of Symptom on how the symptom is related to healthcare-seeking behaviour.
+Some changes have been made to Symptom Manager:
 
-But, it's still easy:
+1) We now define a Symptom as an instance of a class called `Symptom`. The class holds information about how that symptoms affects healthcare-seeking behaviour.
+
+2) We must register that Symptom with the `SymptomManager` at the `read_parameters()` part of the module.
+
+3) The `SymptomManager` generates "spurious" occurrences of generic symptoms. This are notionally being caused by disease that are not included in the TLO Model. They have no effect other than to perhaps cause someone to seek care and may contribute to a condition being misdiagnosed. This can be turned on/off when you make the SymptomManager: 
+`symptommanager.SymptomManager(resourcefilepath=resourcefilepath, spurious_symptoms=True)`
+
+
+**Changes to Make:**
+
 1) In read_parameters() section of the module, add this:
 ```
         # Register symptoms that this module will use:
