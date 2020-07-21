@@ -19,7 +19,7 @@ Some changes have been made to Symptom Manager:
                 ),
                 Symptom(                   # <-- multiple symptoms can be declared in one call
                     name='craving_sandwiches',
-                    odds_ratio_health_seeking_in_children=1.5, # <-- specify if this symptom increases the likelihood of seeking care (above that of the 'average' symptom)
+                    odds_ratio_health_seeking_in_children=1.5, # <-- specify if this symptom increases the likelihood of seeking care (in comparison to that of the 'average' symptom)
                     odds_ratio_health_seeking_in_adults=3.0
                 )
                 Symptom(
@@ -36,3 +36,4 @@ Some changes have been made to Symptom Manager:
 
 4) No need to edit healthseekingbehaviour.py: the influence of a system registered in this way on healthcare seeking behaviour is handled automatically.
 
+NB. The odds-ratio is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
