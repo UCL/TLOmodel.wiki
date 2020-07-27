@@ -38,4 +38,4 @@ _**Then submit Pull Request**_
 
 And....
 
-13. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or withdraw fix any errors that are found).
+13. Following launching the Pull Request, monitor report from Travis and check that it has found no errors (or fix any errors that are found / add comments for errors that you cannot fix).
