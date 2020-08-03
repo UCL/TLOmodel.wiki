@@ -3,6 +3,7 @@
 - services:
 	- azure batch account
 	- azure storage account
+	- azure container registry
 	- data factory - may be useful for parameterised running
 
 ## Useful tools
@@ -49,56 +50,68 @@ All of these are defined at the pool level.
 
 - Define start task
 	- Each compute node runs this command as it joins the pool
-	- Seems a bit wasteful to run this for each job, or does it do it once?
-- [create an application package](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
+	- Seems slow wasteful to run this for each node
+- [create an application=package](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
 	- zip file with all dependencies
-	- Seems like a pain to redo if you update requirements
 	- can version these and define which version you want to run
+	- Issue with default version of Python on azure batch linuxa
+	- Seems like a pain to do and redo when updating requirements or applications
 - [Use a custom image](https://docs.microsoft.com/en-gb/azure/batch/batch-custom-images)
 	- limit of 2500 dedicated compute nodes or 1000 low priority nodes in a pool
 	- can create a VHD and then import it for batch service mode
-	- [can use Packer directly](https://docs.microsoft.com/en-gb/azure/virtual-machines/linux/build-image-with-packer) to build a linux image for user subscription mode 
+	- [linux image builder](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/image-builder) or [can use Packer directly](https://docs.microsoft.com/en-gb/azure/virtual-machines/linux/build-image-with-packer) to build a linux image for user subscription mode 
+	- Seems like a reasonable option if the framework is stable
 - [Use containers](https://docs.microsoft.com/en-gb/azure/batch/batch-docker-container-workloads)
-	- can prefetch container images but 
+	- can prefetch container images to save on download
+	- They suggest storing and tagging the image on azure container registry
+		- Higher cost tier allows for private azure registry
+	- Can also pull docker images from other repos
+	- Most flexible option without having too much time sent on node setup
 
-### [linux image builder](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/image-builder)
 
-```shell script
-az login
-# register for the new feature
-az feature register --namespace Microsoft.VirtualMachineImages --name VirtualMachineTemplatePreview
+### [Conatiner workloads](https://docs.microsoft.com/en-us/azure/batch/batch-docker-container-workloads)
 
-# check registration status, seems to take a while (more than 10 min, less than an hour)
-az feature show --namespace Microsoft.VirtualMachineImages --name VirtualMachineTemplatePreview | grep state
+- Can use docker images or any OCI images. 
+	- Is there a benefit for sinularity here?
+- VM without RDMA
+	- Publisher: microsoft-azure-batch
+    - Offer: centos-container
+    - Offer: ubuntu-server-container
+- need to configure batch pool to run container workloads by ContainterConfiguration settings in the Pool's VirtualMachineConfiguration 
+- prefetch containers - Use Azure container registry in teh same region as the pool
 
-# once feature is registered, propagate the feature
-az provider register -n Microsoft.VirtualMachineImages
-az provider register -n Microsoft.Compute
-az provider register -n Microsoft.KeyVault
-az provider register -n Microsoft.Storage
+```python
+image_ref_to_use = batch.models.ImageReference(
+    publisher='microsoft-azure-batch',
+    offer='ubuntu-server-container',
+    sku='16-04-lts',
+    version='latest')
 
-## env variables to use
-sigResourceGroup=vm-testing
-location=westus2
-additionalregion=eastus
-# shared image gallery name
-sigName=sp_test_images
-# name of image definition
-imageDefName=sp_test_image
-# image distribution metadata reference name
-runOutputName=sp_linux_test
-# subscription id
-az account show | grep id
-subscriptionID=<Subscription ID>
+"""
+Specify container configuration, fetching the official Ubuntu container image from Docker Hub.
+"""
 
-# if resource group doesn't exist, create it
-az group create -n $sigResourceGroup -l $location
+container_conf = batch.models.ContainerConfiguration(
+    container_image_names=['custom_image'])
 
-## create user-assigned identity and set permissions on the resource group
+new_pool = batch.models.PoolAddParameter(
+    id=pool_id,
+    virtual_machine_configuration=batch.models.VirtualMachineConfiguration(
+        image_reference=image_ref_to_use,
+        container_configuration=container_conf,
+        node_agent_sku_id='batch.node.ubuntu 16.04'),
+    vm_size='STANDARD_D1_V2',
+    target_dedicated_nodes=1)
+...
 
-- [ ] make notes here
- 
 ```
+
+
+
+- [ ] maybe try [batch shipyard](https://github.com/Azure/batch-shipyard) exists for deploying HPC workloads, 
+	- nice monitoring, task factory based on parameter sweeps, random or custom python generators
+	- might be a bit more than we need. 
+
 
 
 ## Orchestrating via python API
@@ -120,6 +133,11 @@ az group create -n $sigResourceGroup -l $location
 - create an azure data factory pipeline to run the python script on inputs and upload outputs
 
 
+### Running docker container, orchestrated by python API
 
+- Have deployed simple docker project <https://github.com/stefpiatek/azure_docker_batch>
+	- uploads multiple scripts and have a node run a script each
+	- then post-processing task run on one node (would be aggregation of runs)
+	- [ ] Write readme to explain setup and usage
 
 
