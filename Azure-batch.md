@@ -3,8 +3,9 @@
 - services:
 	- azure batch account
 	- azure storage account
-	- azure container registry
-	- data factory - may be useful for parameterised running
+	- azure container registry: hosting docker images
+	- azure service principle: allow tasks to pull from azure container registry
+	- ?data factory: could be useful for parameterised running, but expect just upload script with configuration?
 
 ## Useful tools
 
