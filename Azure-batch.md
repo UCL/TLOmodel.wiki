@@ -9,7 +9,7 @@
 
 ## Useful tools
 
-- https://azure.github.io/BatchExplorer/
+- https://azure.github.io/BatchExplorer/ - makes interaction with ongoing runs, node filesystems and storage a lot easier. 
 
 
 ## notes
@@ -23,8 +23,7 @@ Structure of running jobs:
 		- Have jobs use pools dynamically, if moving jobs move them to new pool and once complete delete the old pool
 		- Resize pools to zero every few months
 - Applications
-	- [Zipped code python code, may need dependencies too?](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
-	- 
+	- [Zipped code python code, including dependencies](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
 - Jobs
 	- Set of tasks to be run
 	- Best practice
@@ -36,14 +35,13 @@ Structure of running jobs:
 		- task nodes are ephemeral so any data will be lost unless uploaded to storage via OutputFiles
 		- retention time is a good idea for clarity and cleaning up data
 		- Bulk submit collections of up to 100 tasks at a time 
-		- should build for some retry to withstand failure
+		- should build with some retry to withstand failure
 
 - Images
 	- Custom images with OS
-	- [ ] the storage blob containing the VM?
 	- conda from: [linux datascience vm](https://docs.microsoft.com/en-us/azure/machine-learning/data-science-virtual-machine/tools-included)
 		- windows has python 3.7
-		- linux has python 3.5, but could install fstrings
+		- linux has python 3.5
 
 ## options for running your own packages
 
@@ -52,7 +50,7 @@ All of these are defined at the pool level.
 - Define start task
 	- Each compute node runs this command as it joins the pool
 	- Seems slow wasteful to run this for each node
-- [create an application=package](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
+- [create an application-package](https://docs.microsoft.com/en-gb/azure/batch/batch-application-packages)
 	- zip file with all dependencies
 	- can version these and define which version you want to run
 	- Issue with default version of Python on azure batch linuxa
@@ -75,7 +73,7 @@ All of these are defined at the pool level.
 - Can use docker images or any OCI images. 
 	- Is there a benefit for sinularity here?
 - VM without RDMA
-	- Publisher: microsoft-azure-batch
+    - Publisher: microsoft-azure-batch
     - Offer: centos-container
     - Offer: ubuntu-server-container
 - need to configure batch pool to run container workloads by ContainterConfiguration settings in the Pool's VirtualMachineConfiguration 
