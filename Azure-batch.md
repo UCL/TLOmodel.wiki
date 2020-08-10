@@ -135,9 +135,10 @@ new_pool = batch.models.PoolAddParameter(
 
 ### Running docker container, orchestrated by python API
 
-- Have deployed simple docker project <https://github.com/stefpiatek/azure_docker_batch>
-	- uploads multiple scripts and have a node run a script each
-	- then post-processing task run on one node (would be aggregation of runs)
-	- [ ] Write readme to explain setup and usage
+- Have deployed simple docker project <https://github.com/stefpiatek/azure_batch-with_docker>
+    - uses azure container registry for hosting docker images
+    - uploads multiple scripts and have a node run a script each
+    - then post-processing task run on one node (would be aggregation of runs)
+
 
 
