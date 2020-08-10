@@ -16,6 +16,12 @@ scrolling down the page to the `Apply Now` button. Most likely using your univer
 a picture of your university ID card. The process should take a couple of days. In the meantime you
 can use the professional version of pycharm as a trial evaluation. 
 
+### Git & Git-LFS
+
+MacOS users already have `git` installed. Windows users should install [Git for Windows](https://gitforwindows.org/).
+
+Both MacOS and Linux users need to install [Git LFS](https://git-lfs.github.com/) to handle large files in the repository.
+
 ## Windows installation
 
 [Video walkthrough](https://liveuclac-my.sharepoint.com/:v:/g/personal/ucbtaut_ucl_ac_uk/EY5NiZhQdxxPr-lm1PtMHm0Bm8P35SKLPnk-lOQgl-AqKA?e=AJC9Q7)
