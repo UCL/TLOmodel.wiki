@@ -3,7 +3,7 @@
 This guide is for a completely fresh set up of everything required to start working with 
 the TLO project. Whilst we currently only have Windows & Mac setup, Linux steps will be similar.
 
-NB. Windows users -- this is the video showing the complete setup: <https://www.dropbox.com/s/3ml5kmvh5nghj06/WindowsSetup.mp4?dl=0>
+NB. Windows users -- this is the (outdated but still useful - need to install Git-LFS) video showing the complete setup: <https://www.dropbox.com/s/3ml5kmvh5nghj06/WindowsSetup.mp4?dl=0>
 
 ## Shared steps
 
