@@ -9,7 +9,7 @@
 
 ## Useful tools
 
-- https://azure.github.io/BatchExplorer/
+- [BatchExplorer](https://azure.github.io/BatchExplorer/) allows better interaction with pools, jobs, nodes and data storage
 
 
 ## notes
