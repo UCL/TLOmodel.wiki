@@ -148,3 +148,175 @@ new_pool = batch.models.PoolAddParameter(
 - Create pipeline using azure-piplines.yml (dev ops generates one for you)
 - Can automatically generate your tag [with the commit id](https://djangocas.dev/blog/add-git-commit-to-docker-image-tag-in-azure-pipeline/)
 - Or only build when you've [explicitly tagged in git](https://stackoverflow.com/questions/56326940/how-to-get-git-tag-in-azure-pipelines)
+
+# Suggested usage via tlo CLI
+
+## Envisaged breakdown of simulations:
+
+- A scenario is essentially an analysis script which defines which modules are included and their settings. 
+	- Metadata read into the script:
+		- Includes which parameters will be overriden by a random draw from a distrubition.
+		- Uses seed for simulation
+- Draw: All random draws for parameters that are overridden
+	- 100s of draws for parameters
+	- draw index: enumeration of the draw set for use in the script
+- Sample: 
+	- 1000 of seeds per draw
+	- sample index: enumeration
+
+Metadata files follow pattern `{scenario}_draw-{draw_index}_sample-{sample_index}.json`
+
+### Example scenario script: 
+
+- Could make it into a class and have a separate method or attribute for config (e.g. log config, start date, end date, pop size, registering modules) 
+	- that way we control the order from the run method but maybe that's overkill
+
+```python
+# -------------------------------------------------------------
+# Name: contraception_example
+# Created: 2020-08-11 11:45
+# -------------------------------------------------------------
+import numpy as np
+
+from tlo import Date, Simulation, logging
+from tlo.analysis.utils import parse_log_file
+from tlo.methods import (
+    contraception,
+    demography,
+    enhanced_lifestyle,
+    healthseekingbehaviour,
+    healthsystem,
+    labour,
+    pregnancy_supervisor,
+    symptommanager,
+)
+
+
+# -------------------------------------------------------------
+# Configure run
+# -------------------------------------------------------------
+def run(sim_seed, parameters):
+    # By default, all output is recorded at the "INFO" level (and up) to standard out. You can
+    # configure the behaviour by passing options to the `log_config` argument of
+    # Simulation.
+    log_config = {
+        "filename": "contraception_example",  # The prefix for the output file. A timestamp will be added to this.
+        "custom_levels": {  # Customise the output of specific loggers. They are applied in order:
+            "tlo.methods.demography": logging.INFO,
+            "tlo.methods.enhanced_lifestyle": logging.INFO
+        }
+    }
+    # For default configuration, uncomment the next line
+    # log_config = dict()
+
+    # Basic arguments required for the simulation
+    start_date = Date(2010, 1, 1)
+    end_date = Date(2050, 1, 1)
+    pop_size = 1000
+
+    # This creates the Simulation instance for this run. Because we"ve passed the `seed` and
+    # `log_config` arguments, these will override the default behaviour.
+    sim = Simulation(start_date=start_date, seed=sim_seed, log_config=log_config)
+
+    # Path to the resource files used by the disease and intervention methods
+    resources = "./resources"
+
+    # Used to configure health system behaviour
+    service_availability = ["*"]
+
+    # We register all modules in a single call to the register method, calling once with multiple
+    # objects. This is preferred to registering each module in multiple calls because we will be
+    # able to handle dependencies if modules are registered together
+    sim.register(
+        demography.Demography(resourcefilepath=resources),
+        enhanced_lifestyle.Lifestyle(resourcefilepath=resources),
+        healthsystem.HealthSystem(resourcefilepath=resources, disable=True, service_availability=service_availability),
+        symptommanager.SymptomManager(resourcefilepath=resources),
+        healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=resources),
+        contraception.Contraception(resourcefilepath=resources),
+        labour.Labour(resourcefilepath=resources),
+        pregnancy_supervisor.PregnancySupervisor(resourcefilepath=resources),
+    )
+
+    sim.override_parameters(parameters)
+
+    sim.make_initial_population(n=pop_size)
+    sim.simulate(end_date=end_date)
+    return sim
+
+
+# -------------------------------------------------------------
+# Define how to draw override parameters
+# -------------------------------------------------------------
+
+def draw_parameters(rng: np.random.RandomState):
+    return {
+        demography.Demography: {
+            'fraction_of_births_male': rng.randint(500, 520) / 1000
+        },
+        contraception.Contraception: {
+            'r_init_year': 0.125,
+            'r_discont_year': rng.exponential(0.1),
+        },
+    }
+
+
+# -------------------------------------------------------------
+# Interactive running, using a single draw and seed
+# -------------------------------------------------------------
+if __name__ == '__main__':
+    # setup seed and override_parameters
+    seed = 1
+    rng = np.random.RandomState(seed)
+    override_parameters = draw_parameters(rng)
+    # run the simulation
+    sim = run(seed, override_parameters)
+
+    # read the results
+    output = parse_log_file(sim.log_filepath)
+```
+
+### Interface for interacting with scenario scripts
+
+We create sample metadata 
+
+`tlo create-samples contraception_example.py --seed 100 --draws 70 --samples-per-draw 1000` 
+
+
+example sample metadata file: `contraception_example_5_2.json`
+```
+{"create_sample_seed": 70
+ "sim_seed": 9313386,
+ "path": "src/scripts/contraception_example.py",
+ "draw_index": 5,
+ "sample_index": 2,
+ "override_parameters": {"tlo.methods.demography.Demography": {"fraction_of_births_male": 0.505},
+                         "tlo.methods.contraception.Contraception": {"r_init_year": 0.125,
+                                                                     "r_discont_year": 0.5872725857609721}
+                         }
+ }
+```
+
+You can then run a specific draw and sample, reading in the metadata jso and then running the simulation with this data.  
+
+`tlo run-sample contraception_example.py contraception_example_5_2.json`
+
+## Running on Azure
+
+After you are happy with a local run, you commit the scenario python file and push this to your branch. 
+
+You can log in to a dedicated node in azure, pull your branch, generate samples and run one to make sure that this is working correctly. 
+
+When you are ready to run an entire scenario use the tlo CLI:
+
+`tlo run-azure-scenario contraception_example.py --seed 70 --draws 70 --samples-per-draw 1000 --branch stef/testing --commit-id 8b71b5be5f293387eb270cffe5a0925b0d97830f`
+(if no branch, master is used, if no commit id, latest commit is used)
+
+This uses the configuration data in your repository to:
+
+- create a job for the scenario
+- on startup 
+	- checkout the correct branch and commit
+	- run `tlo create-samples` with the seed, draws and samples-per-draw
+- each node is assigned a task, or series of tasks (if we want a maximum number of nodes) to run an individual sample by the path to the json file
+- After all tasks are complete, postprocessing task pools/zips the sample json files and output dataframes 
