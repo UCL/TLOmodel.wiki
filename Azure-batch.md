@@ -283,7 +283,7 @@ We create sample metadata
 `tlo create-samples contraception_example.py --seed 100 --draws 70 --samples-per-draw 1000` 
 
 
-example sample metadata file: `contraception_example_5_2.json`
+example sample metadata file: `contraception_example_draw-5_sample-2.json`
 ```
 {"create_sample_seed": 70
  "sim_seed": 9313386,
