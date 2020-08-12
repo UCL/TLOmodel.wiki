@@ -151,7 +151,7 @@ new_pool = batch.models.PoolAddParameter(
 
 # Suggested usage via tlo CLI
 
-## Envisaged breakdown of simulations:
+## Breakdown of simulations:
 
 - A scenario is essentially an analysis script which defines which modules are included and their settings. 
 	- Metadata read into the script:
@@ -280,7 +280,7 @@ if __name__ == '__main__':
 
 We create sample metadata 
 
-`tlo create-samples contraception_example.py --seed 100 --draws 70 --samples-per-draw 1000` 
+`tlo create-samples contraception_example.py --seed 70 --draws 100 --samples-per-draw 1000` 
 
 
 example sample metadata file: `contraception_example_draw-5_sample-2.json`
