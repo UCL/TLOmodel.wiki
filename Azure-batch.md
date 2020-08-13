@@ -172,10 +172,6 @@ Metadata files follow pattern `{scenario}_draw-{draw_index}_sample-{sample_index
 	- that way we control the order from the run method but maybe that's overkill
 
 ```python
-# -------------------------------------------------------------
-# Name: contraception_example
-# Created: 2020-08-11 11:45
-# -------------------------------------------------------------
 import numpy as np
 
 from tlo import Date, Simulation, logging
@@ -192,9 +188,8 @@ from tlo.methods import (
 )
 
 
-# -------------------------------------------------------------
+
 # Configure run
-# -------------------------------------------------------------
 def run(sim_seed, parameters):
     # By default, all output is recorded at the "INFO" level (and up) to standard out. You can
     # configure the behaviour by passing options to the `log_config` argument of
@@ -245,10 +240,8 @@ def run(sim_seed, parameters):
     return sim
 
 
-# -------------------------------------------------------------
-# Define how to draw override parameters
-# -------------------------------------------------------------
 
+# Define how to draw override parameters
 def draw_parameters(rng: np.random.RandomState):
     return {
         demography.Demography: {
@@ -261,9 +254,8 @@ def draw_parameters(rng: np.random.RandomState):
     }
 
 
-# -------------------------------------------------------------
+
 # Interactive running, using a single draw and seed
-# -------------------------------------------------------------
 if __name__ == '__main__':
     # setup seed and override_parameters
     seed = 1
