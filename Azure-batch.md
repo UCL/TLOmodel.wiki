@@ -168,8 +168,8 @@ Metadata files follow pattern `{scenario}_draw-{draw_index}_sample-{sample_index
 
 ### Example scenario script: 
 
-- Could make it into a class and have a separate method or attribute for config (e.g. log config, start date, end date, pop size, registering modules) 
-	- that way we control the order from the run method but maybe that's overkill
+- Could make it into a class and have a separate method or attribute for config (e.g. log config, start date, end date, pop size, registering modules, drawing override parameters) 
+	- that way we control the order from the run method, but setting up of a scenario is less flexible (is this a good thing?)
 
 ```python
 import numpy as np
