@@ -153,29 +153,29 @@ new_pool = batch.models.PoolAddParameter(
 
 ## Breakdown of simulations:
 
-- A scenario is essentially an analysis script which defines which modules are included and their settings. 
-	- Metadata read into the script:
-		- Includes which parameters will be overriden by a random draw from a distrubition.
-		- Uses seed for simulation
-- Draw: All random draws for parameters that are overridden
-	- 100s of draws for parameters
-	- draw index: enumeration of the draw set for use in the script
-- Sample: 
-	- 1000 of seeds per draw
-	- sample index: enumeration
+- A scenario is essentially an analysis script, that takes advantage of all of the boilerplate being handled by the
+  parent `BaseScenario` class
+  - Default settings are over riden in the `__init__` method
+  - Two methods must be defined:
+    - `draw_parameters`: defines how overriding parameters for modules are drawn from a distribution
+    - `get_modules`: defines which modules are registered and their configuration
+- Draw: Set of random draws for parameters that are overridden
+	- 100s sets of draws for override parameters
+	- draw index: enumeration of the draw set
+- Sample:
+	- 1000s of seeds per draw
 
-Metadata files follow pattern `{scenario}_draw-{draw_index}_sample-{sample_index}.json`
+Metadata files follow pattern `outputs/{scenario file stem}/draw_{draw_index}/config.json`
 
-### Example scenario script: 
+### Example scenario script:
 
-- Could make it into a class and have a separate method or attribute for config (e.g. log config, start date, end date, pop size, registering modules, drawing override parameters) 
-	- that way we control the order from the run method, but setting up of a scenario is less flexible (is this a good thing?)
+Setup and running of simulation is all handled within the `BaseScenario`. 
 
 ```python
-import numpy as np
+from numbers import Real
+from typing import Dict, List, Type, Union
 
-from tlo import Date, Simulation, logging
-from tlo.analysis.utils import parse_log_file
+from tlo import BaseScenario, Date, Module, logging
 from tlo.methods import (
     contraception,
     demography,
@@ -188,127 +188,110 @@ from tlo.methods import (
 )
 
 
+class EnhancedLifestyleScenario(BaseScenario):
+    def __init__(self, scenario_seed: int = 1):
+        """
+        Example scenario setting up all expected custom configuration for its simulations.
+        :param scenario_seed: seed for the scenario as a whole
+        """
+        # initialise base scenario
+        super().__init__(scenario_seed)
 
-# Configure run
-def run(sim_seed, parameters):
-    # By default, all output is recorded at the "INFO" level (and up) to standard out. You can
-    # configure the behaviour by passing options to the `log_config` argument of
-    # Simulation.
-    log_config = {
-        "filename": "contraception_example",  # The prefix for the output file. A timestamp will be added to this.
-        "custom_levels": {  # Customise the output of specific loggers. They are applied in order:
+        # Set custom data
+        self.start_date = Date(2010, 1, 1)
+        self.end_date = Date(2011, 1, 1)
+        self.pop_size = 1000
+        self.log_config['custom_levels'] = {
+            # Customise the output of specific loggers. They are applied in order:
+            "*": logging.CRITICAL,
             "tlo.methods.demography": logging.INFO,
             "tlo.methods.enhanced_lifestyle": logging.INFO
         }
-    }
-    # For default configuration, uncomment the next line
-    # log_config = dict()
 
-    # Basic arguments required for the simulation
-    start_date = Date(2010, 1, 1)
-    end_date = Date(2050, 1, 1)
-    pop_size = 1000
+    def draw_parameters(self) -> Dict[Type[Module], Dict[str, Union[Real, List[Real]]]]:
+        return {
+            demography.Demography: {
+                'fraction_of_births_male': self.rng.randint(500, 520) / 1000
+            },
+            contraception.Contraception: {
+                'r_init_year': 0.125,
+                'r_discont_year': self.rng.exponential(0.1),
+            },
+        }
 
-    # This creates the Simulation instance for this run. Because we"ve passed the `seed` and
-    # `log_config` arguments, these will override the default behaviour.
-    sim = Simulation(start_date=start_date, seed=sim_seed, log_config=log_config)
+    def get_modules(self) -> List[Module]:
+        # Used to configure health system behaviour
+        service_availability = ["*"]
 
-    # Path to the resource files used by the disease and intervention methods
-    resources = "./resources"
-
-    # Used to configure health system behaviour
-    service_availability = ["*"]
-
-    # We register all modules in a single call to the register method, calling once with multiple
-    # objects. This is preferred to registering each module in multiple calls because we will be
-    # able to handle dependencies if modules are registered together
-    sim.register(
-        demography.Demography(resourcefilepath=resources),
-        enhanced_lifestyle.Lifestyle(resourcefilepath=resources),
-        healthsystem.HealthSystem(resourcefilepath=resources, disable=True, service_availability=service_availability),
-        symptommanager.SymptomManager(resourcefilepath=resources),
-        healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=resources),
-        contraception.Contraception(resourcefilepath=resources),
-        labour.Labour(resourcefilepath=resources),
-        pregnancy_supervisor.PregnancySupervisor(resourcefilepath=resources),
-    )
-
-    sim.override_parameters(parameters)
-
-    sim.make_initial_population(n=pop_size)
-    sim.simulate(end_date=end_date)
-    return sim
+        # list of all modules
+        modules = [
+            demography.Demography(resourcefilepath=self.resources),
+            enhanced_lifestyle.Lifestyle(resourcefilepath=self.resources),
+            healthsystem.HealthSystem(resourcefilepath=self.resources,
+                                      disable=True,
+                                      service_availability=service_availability),
+            symptommanager.SymptomManager(resourcefilepath=self.resources),
+            healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=self.resources),
+            contraception.Contraception(resourcefilepath=self.resources),
+            labour.Labour(resourcefilepath=self.resources),
+            pregnancy_supervisor.PregnancySupervisor(resourcefilepath=self.resources),
+        ]
+        return modules
 
 
-
-# Define how to draw override parameters
-def draw_parameters(rng: np.random.RandomState):
-    return {
-        demography.Demography: {
-            'fraction_of_births_male': rng.randint(500, 520) / 1000
-        },
-        contraception.Contraception: {
-            'r_init_year': 0.125,
-            'r_discont_year': rng.exponential(0.1),
-        },
-    }
-
-
-
-# Interactive running, using a single draw and seed
 if __name__ == '__main__':
-    # setup seed and override_parameters
-    seed = 1
-    rng = np.random.RandomState(seed)
-    override_parameters = draw_parameters(rng)
-    # run the simulation
-    sim = run(seed, override_parameters)
+    # for running simulation locally only
+    scenario = EnhancedLifestyleScenario()
+    output = scenario.run()
+    print(output)
 
-    # read the results
-    output = parse_log_file(sim.log_filepath)
 ```
 
 ### Interface for interacting with scenario scripts
 
-We create sample metadata 
+We create sample metadata
 
-`tlo create-samples contraception_example.py --seed 70 --draws 100 --samples-per-draw 1000` 
+`tlo create-samples enhanced_lifestyle_scenario.py --seed 5 --draws 100`
 
 
-example sample metadata file: `contraception_example_draw-5_sample-2.json`
+example sample metadata file: `enhanced_lifestyle_scenario/draw_3/config.json`
 ```
-{"create_sample_seed": 70
- "sim_seed": 9313386,
- "path": "src/scripts/contraception_example.py",
- "draw_index": 5,
- "sample_index": 2,
- "override_parameters": {"tlo.methods.demography.Demography": {"fraction_of_births_male": 0.505},
-                         "tlo.methods.contraception.Contraception": {"r_init_year": 0.125,
-                                                                     "r_discont_year": 0.5872725857609721}
-                         }
- }
+{
+    "scenario_seed": 5,
+    "path": "scripts/enhanced_lifestyle_analyses/enhanced_lifestyle_scenario.py",
+    "draw": 3,
+    "override_parameters": {
+        "tlo.methods.demography.Demography": {
+            "fraction_of_births_male": 0.509
+        },
+        "tlo.methods.contraception.Contraception": {
+            "r_init_year": 0.125,
+            "r_discont_year": 0.0670234079717601
+        }
+    }
+}
 ```
 
-You can then run a specific draw and sample, reading in the metadata jso and then running the simulation with this data.  
+You can then run a specific draw and sample, reading in the metadata json and then running the simulation with this data.
 
-`tlo run-sample contraception_example.py contraception_example_5_2.json`
+`tlo run-samples enhanced_lifestyle_scenario/draw_1/config.json --samples 1-1000`
 
 ## Running on Azure
 
-After you are happy with a local run, you commit the scenario python file and push this to your branch. 
+After you are happy with a local run, you commit the scenario python file and push this to your branch.
 
-You can log in to a dedicated node in azure, pull your branch, generate samples and run one to make sure that this is working correctly. 
+You can log in to a dedicated node in azure, pull your branch, generate samples and run one to make sure that this is working correctly.
 
 When you are ready to run an entire scenario use the tlo CLI:
 
-`tlo run-azure-scenario contraception_example.py --seed 70 --draws 70 --samples-per-draw 1000 --branch stef/testing --commit-id 8b71b5be5f293387eb270cffe5a0925b0d97830f`
+`tlo run-azure-scenario contraception_example.py --seed 70 --draws 100 --samples 1-1000 --branch stef/testing --commit-id 8b71b5be5f293387eb270cffe5a0925b0d97830f`
 (if no branch, master is used, if no commit id, latest commit is used)
 
 This uses the configuration data in your repository to:
 
 - create a job for the scenario
-- on startup 
+- on startup
 	- checkout the correct branch and commit
-	- run `tlo create-samples` with the seed, draws and samples-per-draw
+	- run `tlo create-samples` with the seed and draws
 - each node is assigned a task, or series of tasks (if we want a maximum number of nodes) to run an individual sample by the path to the json file
-- After all tasks are complete, postprocessing task pools/zips the sample json files and output dataframes 
+- After all tasks are complete, postprocessing task pools/zips the sample json files and output data frames
