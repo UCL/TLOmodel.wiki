@@ -274,7 +274,7 @@ example sample metadata file: `enhanced_lifestyle_scenario/draw_3/config.json`
 
 You can then run a specific draw and sample, reading in the metadata json and then running the simulation with this data.
 
-`tlo run-samples enhanced_lifestyle_scenario/draw_1/config.json --samples 1-1000`
+`tlo run-samples enhanced_lifestyle_scenario/draw_3/config.json --sample 1`
 
 ## Running on Azure
 
