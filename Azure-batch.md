@@ -148,28 +148,70 @@ new_pool = batch.models.PoolAddParameter(
 - Create pipeline using azure-piplines.yml (dev ops generates one for you)
 - Can automatically generate your tag [with the commit id](https://djangocas.dev/blog/add-git-commit-to-docker-image-tag-in-azure-pipeline/)
 - Or only build when you've [explicitly tagged in git](https://stackoverflow.com/questions/56326940/how-to-get-git-tag-in-azure-pipelines)
-
-# Suggested usage via tlo CLI
+# Running simulations in the cloud
 
 ## Breakdown of simulations:
 
-- A scenario is essentially an analysis script, that takes advantage of all of the boilerplate being handled by the
-  parent `BaseScenario` class
-  - Default settings are over riden in the `__init__` method
-  - Two methods must be defined:
-    - `draw_parameters`: defines how overriding parameters for modules are drawn from a distribution
-    - `get_modules`: defines which modules are registered and their configuration
-- Draw: Set of random draws for parameters that are overridden
+- A scenario is essentially an analysis script, where all of the boilerplate is handled by the parent `BaseScenario` class
+- Draw: Set of parameter values that are overridden in the simulation, from a python-defined distribution
 	- 100s sets of draws for override parameters
 	- draw index: enumeration of the draw set
-- Sample:
+- Sample: an individual run of a simulation, each simulation being set with a different seed
 	- 1000s of seeds per draw
 
-Metadata files follow pattern `outputs/{scenario file stem}/draw_{draw_index}/config.json`
+Draw configuration files follow pattern `outputs/{scenario file name}/draw_{draw_index}/config.json`
+
+## Suggested flow of work
+
+Local:
+
+- Create a Scenario class
+    - inheriting from `BaseScenario`, which handles all of the setup and running of the simulation
+    - Set up configuration (start date, pop size etc.)
+    - Define registered modules and their configuration
+    - Define overriding parameters for modules which are drawn from a distribution (a set of these is a draw)
+- Can run this script directly using pycharm at this point
+    - `if __name__ == '__main__':` block sets up and runs the scenario class
+    - can adjust population and duration for local running in this block
+- Ensure that parameter draws look reasonable
+    - Using TLO command line interface, create draw configuration files
+    - `Optional:` run a single sample from a draw configuration file.
+- Commit final changes and push branch
+
+Optional on azure:
+
+- Log into dedicate compute node via ssh (similar to myriad or any other cluster)
+- Pull branch with work on it
+- Using tlo command line too, create draw configuration files
+- Run a single sample from a draw configuration file
+
+Local: submit to azure
+
+- Use TLO command line interface to submit job to azure
+    - python script that contains the scenario class
+    - branch to use (defaults to master)
+    - commit id to use (defaults to latest commit)
+    - scenario seed `5`
+    - number of draws `100`
+    - samples to run `1-1000`
+- Job sucessfully submitted message
+
+Using [BatchExplorer application](https://azure.github.io/BatchExplorer/)
+
+- login and view status of nodes
+- Check status of nodes by looking at the stdout.txt file on a node
+- Job failure: check status or automated email?
+- All samples complete:
+    - All data pooled together - zip of dataframes for each sample or combining of dataframes?
+    - Check status on azure batch? email?
+- Download pooled data using BatchExplorer to local machine
+    - Carry out analysis by reading in pickle files
+
+## Worked example
 
 ### Example scenario script:
 
-Setup and running of simulation is all handled within the `BaseScenario`. 
+Setup and running of simulation is all handled within the `BaseScenario`.
 
 ```python
 from numbers import Real
@@ -199,8 +241,8 @@ class EnhancedLifestyleScenario(BaseScenario):
 
         # Set custom data
         self.start_date = Date(2010, 1, 1)
-        self.end_date = Date(2011, 1, 1)
-        self.pop_size = 1000
+        self.end_date = Date(2050, 1, 1)
+        self.pop_size = 1_000_000
         self.log_config['custom_levels'] = {
             # Customise the output of specific loggers. They are applied in order:
             "*": logging.CRITICAL,
@@ -211,7 +253,7 @@ class EnhancedLifestyleScenario(BaseScenario):
     def draw_parameters(self) -> Dict[Type[Module], Dict[str, Union[Real, List[Real]]]]:
         return {
             demography.Demography: {
-                'fraction_of_births_male': self.rng.randint(500, 520) / 1000
+                'fraction_of_births_male': self.rng.randint(480, 500) / 1000
             },
             contraception.Contraception: {
                 'r_init_year': 0.125,
@@ -242,6 +284,10 @@ class EnhancedLifestyleScenario(BaseScenario):
 if __name__ == '__main__':
     # for running simulation locally only
     scenario = EnhancedLifestyleScenario()
+    # For local testing, use shorter time and smaller population
+    scenario.end_date = Date(2015, 1, 1)
+    sceanrio.pop_size = 1_000
+    # run the scenario
     output = scenario.run()
     print(output)
 
@@ -274,7 +320,7 @@ example sample metadata file: `enhanced_lifestyle_scenario/draw_3/config.json`
 
 You can then run a specific draw and sample, reading in the metadata json and then running the simulation with this data.
 
-`tlo run-samples enhanced_lifestyle_scenario/draw_3/config.json --sample 1`
+`tlo run-samples enhanced_lifestyle_scenario/draw_1/config.json --samples 1-1000`
 
 ## Running on Azure
 
