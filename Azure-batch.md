@@ -251,6 +251,14 @@ class EnhancedLifestyleScenario(BaseScenario):
         }
 
     def draw_parameters(self) -> Dict[Type[Module], Dict[str, Union[Real, List[Real]]]]:
+        """
+        Creates dictionary that defines overriding parameters for specific modules in the form:
+            {tlo.methods.DiseaseModule: {'parameter_1': parameter_value_1, 'parameter_2': parameter_value_2}}.
+
+        Parameters which are not manually set to one value should use self.rng to draw from a distribution.
+
+        :return: dictionary that instructs how to override parameters
+        """
         return {
             demography.Demography: {
                 'fraction_of_births_male': self.rng.randint(480, 500) / 1000
@@ -262,6 +270,12 @@ class EnhancedLifestyleScenario(BaseScenario):
         }
 
     def get_modules(self) -> List[Module]:
+        """
+        Creates list of modules to be registered in the simulation.
+        For the resources at 'TLOmodel/resources' use self.resources
+
+        :return: list of modules to be registered in the simulation.
+        """
         # Used to configure health system behaviour
         service_availability = ["*"]
 
