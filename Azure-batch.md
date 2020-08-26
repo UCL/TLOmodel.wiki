@@ -148,6 +148,8 @@ new_pool = batch.models.PoolAddParameter(
 - Create pipeline using azure-piplines.yml (dev ops generates one for you)
 - Can automatically generate your tag [with the commit id](https://djangocas.dev/blog/add-git-commit-to-docker-image-tag-in-azure-pipeline/)
 - Or only build when you've [explicitly tagged in git](https://stackoverflow.com/questions/56326940/how-to-get-git-tag-in-azure-pipelines)
+
+
 # Running simulations in the cloud
 
 ## Breakdown of simulations:
@@ -158,8 +160,6 @@ new_pool = batch.models.PoolAddParameter(
 	- draw index: enumeration of the draw set
 - Sample: an individual run of a simulation, each simulation being set with a different seed
 	- 1000s of seeds per draw
-
-Draw configuration files follow pattern `outputs/{scenario file name}/draw_{draw_index}/config.json`
 
 ## Suggested flow of work
 
@@ -299,6 +299,7 @@ We create sample metadata
 
 `tlo create-samples enhanced_lifestyle_scenario.py --seed 5 --draws 100`
 
+Draw configuration files follow pattern `outputs/{scenario file name}/draw_{draw_index}/config.json`
 
 example sample metadata file: `enhanced_lifestyle_scenario/draw_3/config.json`
 ```
