@@ -2,7 +2,7 @@ The following updates have been made for the interactions with the health system
 
 ### 1) Requesting consumables
 
-The old method required users to specify their request in a 'footprint' and then interpret the results of the footprint. A common use case is to do something only if *all* of the consumables requested are returned. Now, the HSI_Event base class has a function to streamline it. The additional assumption made is that one of each item or package is required. If this is not the case, you must keep using the full footprint method. 
+The old method required users to specify their request in a 'footprint' and then interpret the results for each item and package code seperately. A common use case is to want to know if *all* of the consumables requested are available. So now the HSI_Event base class has a function to streamline such a test. The additional assumption made is that _one_ of each item or package is required. If this is not the case, you must keep using the full footprint method. 
 
 See example below from ChronicSyndrome:
 
