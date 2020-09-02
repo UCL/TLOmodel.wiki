@@ -33,5 +33,18 @@ New Way:
 ```
 
 
+### 2) Declaring an APPT_FOOTPRINT
 
-### 2) Declaring a footprint (appt_footprint)
+In order to express the APPT_FOOTPRINT (either in the definition of the HSI as `self.EXPECTED_APPT_FOOTPRINT` or at the end of the HSI as `return actual_appt_footprint`, the footprint used to require that a number is given for each possible type of footprint. This required the following typical code:
+
+Old Way:
+```
+        appt_footprint = self.sim.modules['HealthSystem'].get_blank_appt_footprint()
+        appt_footprint['ConWithDCSA'] = 0.5
+        self.EXPECTED_APPT_FOOTPRINT = appt_footprint
+```
+
+This can now be streamlined, where any type of appointment not included in the dictionary is taken to be 0.
+```
+        self.EXPECTED_APPT_FOOTPRINT = {'ConWithDCSA': 0.5}
+```
