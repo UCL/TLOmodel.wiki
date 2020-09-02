@@ -46,5 +46,5 @@ Old Way:
 
 This can now be streamlined, where any type of appointment not included in the dictionary is taken to be 0.
 ```
-        self.EXPECTED_APPT_FOOTPRINT = {'ConWithDCSA': 0.5}
+        self.EXPECTED_APPT_FOOTPRINT = self.make_appt_footprint({'ConWithDCSA': 0.5})
 ```
