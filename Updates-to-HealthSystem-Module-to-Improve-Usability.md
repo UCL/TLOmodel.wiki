@@ -35,7 +35,7 @@ New Way:
 
 ### 2) Declaring an APPT_FOOTPRINT
 
-In order to express the APPT_FOOTPRINT (either in the definition of the HSI as `self.EXPECTED_APPT_FOOTPRINT` or at the end of the HSI as `return actual_appt_footprint`, the footprint used to require that a number is given for each possible type of footprint. This required the following typical code:
+In order to express the APPT_FOOTPRINT (either in the definition of the HSI as `self.EXPECTED_APPT_FOOTPRINT` or at the end of the HSI as `return actual_appt_footprint`, the footprint used to require that a number is given for each possible type of appointment. This required the following typical code:
 
 Old Way:
 ```
