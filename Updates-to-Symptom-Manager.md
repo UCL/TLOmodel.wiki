@@ -7,8 +7,7 @@ Some changes have been made to Symptom Manager:
 3) The `SymptomManager` generates "spurious" occurrences of generic symptoms. This are notionally being caused by disease that are not included in the TLO Model. They have no effect other than to perhaps cause someone to seek care and may contribute to a condition being misdiagnosed. This can be turned on/off when you make the SymptomManager: 
 `symptommanager.SymptomManager(resourcefilepath=resourcefilepath, spurious_symptoms=True)`
 
-
-**Changes to Make:**
+4) The Disease Module must declare itself to be a disease module.
 
 1) In read_parameters() section of the module, add this:
 ```
@@ -35,5 +34,11 @@ Some changes have been made to Symptom Manager:
 3) No need to identify 'emergency symptoms' with the prefix 'em_'
 
 4) No need to edit healthseekingbehaviour.py: the influence of a symptom registered in this way on healthcare seeking behaviour is handled automatically.
+
+5) In the definition (up by `PARAMETERS` and `PROPERTIES` include this line:
+```
+METADATA = {Metadata.DISEASE_MODULE}
+```
+
 
 NB. The odds-ratio is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
