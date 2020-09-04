@@ -34,6 +34,6 @@ Some changes have been made to Symptom Manager:
 
 3) No need to identify 'emergency symptoms' with the prefix 'em_'
 
-4) No need to edit healthseekingbehaviour.py: the influence of a system registered in this way on healthcare seeking behaviour is handled automatically.
+4) No need to edit healthseekingbehaviour.py: the influence of a symptom registered in this way on healthcare seeking behaviour is handled automatically.
 
 NB. The odds-ratio is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
