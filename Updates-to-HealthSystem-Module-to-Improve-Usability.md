@@ -48,3 +48,15 @@ This can now be streamlined, where any type of appointment not included in the d
 ```
         self.EXPECTED_APPT_FOOTPRINT = self.make_appt_footprint({'ConWithDCSA': 0.5})
 ```
+
+### 3) Metadata
+Declare the `METADATA` at the top of the disease module (just after `PROPERTIES` and `PARAMETERS`) to signal what functionality this module should have access to. It can be any combination of:
+```
+    # Declare Metadata
+     METADATA = {
+         Metadata.DISEASE_MODULE,       # Disease modules: Any disease module should carry this label.
+         Metadata.USES_SYMPTOMMANAGER,  # The 'Symptom Manager' recognises modules with this label.
+         Metadata.USES_HEALTHSYSTEM,    # The 'HealthSystem' recognises modules with this label.
+         Metadata.USES_HEALTHBURDEN     # The 'HealthBurden' module recognises modules with this label.
+     }
+```
