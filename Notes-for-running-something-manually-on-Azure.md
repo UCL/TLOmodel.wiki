@@ -10,13 +10,21 @@ Then enter passphrase.
 
 ### Checkout the right branch:
 
+```
+cd TLOmodel
+git pull
+git checkout hiv
+```
 
 ### Get Python ready:
-`conda activate tlo`
-`cd TLOmodel`
+
+```
+conda activate tlo
 
 # Run the command
 
+python src/scripts/profiling/scale_run.py
+```
 
 
 ### Setup (Do once only)
