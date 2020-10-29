@@ -5,8 +5,7 @@ Type:
 `cd .ssh`
 `ssh -i ~/.ssh/scratch1_tbh.pem tbhallett@51.132.130.20`
 
-Then:
-password = `standard option lion`
+Then enter passphrase.
 
 
 ### Checkout the right branch:
