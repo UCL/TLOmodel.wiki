@@ -24,6 +24,8 @@ conda activate tlo
 # Run the command
 
 python src/scripts/profiling/scale_run.py
+
+# See "How to run TLOmodel and leave it running in the background (allowing you to logout)" below
 ```
 
 
