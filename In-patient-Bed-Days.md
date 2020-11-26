@@ -33,7 +33,7 @@ See here for a basic example:
 
         def apply(self, person_id, squeeze_factor):
             print(f'squeeze-factor is {squeeze_factor}')
-            print(f'Fraction of bed-days in footprint that is available is {self.bed_days_allocated_to_this_event}')
+            print(f'Bed-days allocated to this event: {self.bed_days_allocated_to_this_event}')
 
             # check if the entire footprint requested is allocated
             if all([self.bed_days_allocated_to_this_event[k] == self.BEDDAYS_FOOTPRINT[k] for k in self.BEDDAYS_FOOTPRINT]):
