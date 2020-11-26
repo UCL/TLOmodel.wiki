@@ -1,9 +1,9 @@
-HSI Events may require in-patient care to be delivered. This can be specified as a number of “Bed Days”. There are three types of "Bed Days':
+HSI Events may require in-patient care to be delivered. This can be specified as a number of “Bed Days”. There are three types of "Bed Days":
 * “non_bed_space”
 * “general_bed”
 * “high_dependancy_bed” 
 
-An HSI declares requirements of in-patient bed-days, in a ‘footprint’, alongside the declaration of information about the HSI Event:
+An HSI declares its requirements of in-patient bed-days in a ‘footprint’, which is provided alongside its declaration of other information about the HSI Event at ``__init__``:
 
 ```
 BEDDAYS_FOOTPRINT = hsi_nobd.make_beddays_footprint({'non_bed_space': 0, 'general_bed': 4, 'high_dependency_bed': 1})
