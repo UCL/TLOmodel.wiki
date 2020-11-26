@@ -14,6 +14,8 @@ The health-system keeps track of usage of bed-days. The first day on which a bed
 
 The HIS will be run irrespective of the number of the bed-days available. The property of the HSI_Event, ```self.bed_days_allocated_to_this_event```, informs on the bed-days that have been allocated to the HSI_Event. For each type of bed, this will range between 0 and the number specified in the footprint.
 
+It can then be determined if the outcomes of the patients will be affected by the days of in-patient care that are available.
+
 See here for a basic example:
 
 ```
@@ -32,4 +34,12 @@ See here for a basic example:
         def apply(self, person_id, squeeze_factor):
             print(f'squeeze-factor is {squeeze_factor}')
             print(f'Fraction of bed-days in footprint that is available is {self.bed_days_allocated_to_this_event}')
+
+            # check if the entire footprint requested is allocated
+            if all([self.bed_days_allocated_to_this_event[k] == self.BEDDAYS_FOOTPRINT[k] for k in self.BEDDAYS_FOOTPRINT]):
+                print('The entire footprint is allocated')
+
+            # equivalently, use the helper function (provided for consistency for other helper function
+            if self.is_all_beddays_allocated()
+                print('The entire footprint is allocated')
 ```
