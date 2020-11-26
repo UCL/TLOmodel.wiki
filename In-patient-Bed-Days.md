@@ -14,3 +14,22 @@ The health-system keeps track of usage of bed-days. The first day on which a bed
 
 The HIS will be run irrespective of the number of the bed-days available. The property of the HSI_Event, ```self.bed_days_allocated_to_this_event```, informs on the bed-days that have been allocated to the HSI_Event. For each type of bed, this will range between 0 and the number specified in the footprint.
 
+See here for a basic example:
+
+```
+    class HSI_Dummy(HSI_Event, IndividualScopeEventMixin):
+        def __init__(self, module, person_id):
+            super().__init__(module, person_id=person_id)
+            self.TREATMENT_ID = 'Dummy'
+            self.EXPECTED_APPT_FOOTPRINT = self.make_appt_footprint({'Over5OPD': 1})
+            self.ACCEPTED_FACILITY_LEVEL = 1
+            self.ALERT_OTHER_DISEASES = []
+            self.BEDDAYS_FOOTPRINT = self.make_beddays_footprint({
+                'high_dependency_bed': 10,
+                'general_bed': 5,
+                'non_bed_space': 2})
+
+        def apply(self, person_id, squeeze_factor):
+            print(f'squeeze-factor is {squeeze_factor}')
+            print(f'Fraction of bed-days in footprint that is available is {self.bed_days_allocated_to_this_event}')
+```
