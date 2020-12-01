@@ -17,6 +17,8 @@ N.B. (3) You do not need to specify any footprint, in which case it is assumed t
 
 N.B. (4) The "bed-days" request is evaluated in conjunction with the declaration of ```ACCEPTED_FACILITY_LEVEL```. This will mean that if the HSI requests 'high_dependency_beds' and ```ACCEPTED_FACILITY_LEVEL=0```, there will not be an error, but no such beds will be available.
 
+N.B. (5) If more than one HSI requests in-patient days at any one time, usages of each bed-type are assumed to run concurrently, whilst preserving the appropriate sequence of bed-use (see above).
+
 The health-system keeps track of usage of bed-days. The first day on which a bed-day is consumed is the day on which the HSI is run. If more than one type of bed-days is specified, then it assumed that they run on sequential days, in order of decreasing intensity (i.e. ‘high_dependancy_bed > general_bed > non_bed_space). 
 
 The HSI Event will be run irrespective of the number of the bed-days available. When the HSI Event is running, its property ```self.bed_days_allocated_to_this_event```, informs on the bed-days that have been allocated to the HSI_Event. For each type of bed, this will range between 0 and the number specified in the footprint.
