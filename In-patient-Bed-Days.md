@@ -52,3 +52,5 @@ See here for a basic example:
             if self.is_all_beddays_allocated()
                 print('The entire footprint is allocated')
 ```
+
+A property in the main ```population.props``` data-frame called ```hs_is_in_patient``` is a ```bool``` that indicates whether or not the person is currently an in-patient. 
