@@ -53,4 +53,4 @@ See here for a basic example:
                 print('The entire footprint is allocated')
 ```
 
-A property in the main ```population.props``` data-frame called ```hs_is_in_patient``` is a ```bool``` that indicates whether or not the person is currently an in-patient. 
+A property in the main ```population.props``` data-frame called ```hs_is_inpatient``` is a ```bool``` that indicates whether or not the person is currently an in-patient. 
