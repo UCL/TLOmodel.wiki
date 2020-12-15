@@ -1,12 +1,12 @@
 HSI Events may require in-patient care to be delivered. This can be specified as a number of “Bed Days”. There are three types of "Bed Days":
-* “non_bed_space”
-* “general_bed”
-* “high_dependancy_bed” 
+* “high_dependancy_bed”: this may be requested but the space is limited; if not available another bed type may be allocated.
+* “general_bed”: this may be requested but the space is limited; if not available another bed type may be allocated.
+* “non_bed_space”: this may _not_ be requested, but may be allocated if other beds are not available.
 
 An HSI declares its requirements of in-patient bed-days in a ‘footprint’, which is provided alongside its declaration of other information about the HSI Event at ``__init__``:
 
 ```
-BEDDAYS_FOOTPRINT = hsi_nobd.make_beddays_footprint({'non_bed_space': 0, 'general_bed': 4, 'high_dependency_bed': 1})
+BEDDAYS_FOOTPRINT = hsi_nobd.make_beddays_footprint({'general_bed': 4, 'high_dependency_bed': 1})
 ```
 
 N.B. (1) The number of bed-days is given in terms of ‘whole days’: the numbers provided in the footprint must be integer values.
