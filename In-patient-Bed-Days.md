@@ -48,7 +48,7 @@ See here for a basic example:
             if all([self.bed_days_allocated_to_this_event[k] == self.BEDDAYS_FOOTPRINT[k] for k in self.BEDDAYS_FOOTPRINT]):
                 print('The entire footprint is allocated')
 
-            # equivalently, use the helper function (provided for consistency for other helper function
+            # equivalently, use the helper function 
             if self.is_all_beddays_allocated()
                 print('The entire footprint is allocated')
 ```
