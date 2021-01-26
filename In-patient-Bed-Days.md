@@ -6,7 +6,7 @@ HSI Events may require in-patient care to be delivered. This can be specified as
 An HSI declares its requirements of in-patient bed-days in a ‘footprint’, which is provided alongside its declaration of other information about the HSI Event at ``__init__``:
 
 ```
-BEDDAYS_FOOTPRINT = hsi_nobd.make_beddays_footprint({'general_bed': 4, 'high_dependency_bed': 1})
+BEDDAYS_FOOTPRINT = self.make_beddays_footprint({'general_bed': 4, 'high_dependency_bed': 1})
 ```
 
 N.B. (1) The number of bed-days is given in terms of ‘whole days’: the numbers provided in the footprint must be integer values.
