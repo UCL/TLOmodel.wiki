@@ -8,7 +8,6 @@
 * `conda activate tlo38`
 * `pip install -r requirements/dev.txt`
 * `pip install -e .`
-* `conda activate tlo38`
 * `pytest tests/test_basic_sims.py`
 * Start Pycharm
 * Switch environment to use tlo38
