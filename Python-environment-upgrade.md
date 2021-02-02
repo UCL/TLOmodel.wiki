@@ -11,6 +11,8 @@
 * `pytest tests/test_basic_sims.py`
 * Start Pycharm
 * Switch environment to use tlo38
+* Switch back to your working branch and merge master into current
+
 
 
 
