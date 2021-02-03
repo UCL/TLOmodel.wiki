@@ -698,8 +698,7 @@ plt.show()
 plt.close()
 ```
 
-![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/matplotlib_examples/master/sankey_example.png)
-
+![Sankey Diagram Example](https://raw.githubusercontent.com/RobertManningSmith/sankey_diagram/main/sankey_example.png)
 
 ## Logging
 
