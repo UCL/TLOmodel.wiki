@@ -39,9 +39,6 @@ Add requests in this [document](https://docs.google.com/document/d/1FxeeI0c2DxVf
      
 
 
-## Building dataframes iteratively
-## Merging two dataframes together
-
 ## Date arithmetic
 [Pandas timeseries documentation](https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html)
 
