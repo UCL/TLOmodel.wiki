@@ -1,6 +1,6 @@
 ## Documentation
 
-The [pertinent chapter](https://pandas.pydata.org/pandas-docs/stable/indexing.html) in the Pandas documentation.
+The [pertinent chapter](https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html) in the Pandas documentation.
 
 ## Nomenclature
 
