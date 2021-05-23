@@ -17,21 +17,97 @@ The causes of death and disability used in each module remains unchanged. But, n
 * Some modules are responsible for many different causes of death whilst others are responsible for only one.
 * In some cases, two modules are responsible for the same cause. 
 * The mapping between the causes defined in the module and causes in the GBD is "many-to-many": i.e. some causes of death in the model map to many different causes in the GBD dataset (e.g. 'OtherCancerDeath' --> many different specific causes of cancer in GBD); whilst in other modules many different causes of death are defined which map to a single cause in the GBD data (e.g. a lot of different outcomes in pregnancy map --> 'Maternal Outcomes' in the GBD data). 
-* The relationship between causes of death and causes of disability
+* The should be a very clear relationship between causes of death and disability: when a disease/condition causes disability and death, this should be identified in order that DALYS (which derive from the sum of years lived with disability and life years lost) can be computed.
 
 In some cases, this complexity can probably be resolved by authors of disease modules (e.g. sometimes different names given to disabilities or causes of death, without a good reason) and this should be resolved where possible. But, in most cases, we have to find a solution.
 
-Therefore, we must define:
+Therefore, we must define for each cause of death or disability
+* a "label": this the category of deaths to which the cause of disability belongs. It is used for two things:
+   - causes of death and causes of disability *with the same label* are combined to give an estimate of DALY: e.g. if 'HIV' is the cause of disability and 'AIDS' if the cause of death, then these can be married under the label 'HIV/AIDS' such that DALYS for 'HIV/AIDS' comprise the disabilities of 'HIV' and the years of life lost to 'AIDS'.
+   - to attach multiple causes of death defined in the module and/or defined in the GBD data.
 
+* the "gbd_causes": this is the list of strings of causes (in the GBD dataset), to which the cause of death/disability corresponds.
 
 
 ### Syntax
+Each disease module (identified by `m.DISEASE_MODULE` in the module's `metadata`) must declare it's `CAUSES_OF_DEATH` and `CAUSES_OF_DISABILITY` thusly:
+```
+    # Declare Causes of Death
+    CAUSES_OF_DEATH = {
+        'name_of_each_cause_of_death_in_this_module':
+            Cause(gbd_causes=['list_of_strings_of_gbd_causes_to_which_this_cause_corresponds'],
+                  label='the_category_of_which_this_cause_is_a_part')
+    }
+
+    # Declare Causes of Disability
+    CAUSES_OF_DISABILITY = {
+        'name_of_each_cause_of_disability_in_this_module':
+            Cause(gbd_causes=['list_of_strings_of_gbd_causes_to_which_this_cause_corresponds'],
+                  label='the_category_of_which_this_cause_is_a_part')
+    }
+```
+
+Note that this is using the `Cause` data structure defined in tlo.core so you will need `from tlo.core import Cause`.
+
+
+### Notes
+
+* The declare names for the 'cause of death' and the 'causes of disability' is assumed to be UNIQUE.
+   - If more than one modules declare a cause of death/disability with the same name, the definitions of each must be identical (an error is thrown otherwise).
+   - When two modules declare a cause of death/disability with the same name, these are combined together.
+* Declared names for 'causes of death' can be the same as 'causes of disability' and these can be the same as the 'label' of each. 
+* The causes of death defined in the GBD from among all the 'causes of death' declared in a simulation are removed as potential causes of death in the `OtherDeathPoll` in `Demography`.
+
+* Checks are made as follows:
+   - A death must have a cause declared by the originating module. It will fail otherwise.
+   - If more than one 'cause of disability' is defined then `report_dalys` must return a `pd.DataFrame` with one column for each 'cause of disability', with the column name set to the declare name.
+
+
+### Examples
+
+The most simple example:
+```
+    # Declare Causes of Death
+    CAUSES_OF_DEATH = {
+        'BladderCancer': Cause(gbd_causes='Bladder cancer', label='Cancer'),
+    }
+
+    # Declare Causes of Disability
+    CAUSES_OF_DISABILITY = {
+        'BladderCancer': Cause(gbd_causes='Bladder cancer', label='Cancer'),
+    }
+```
+
+A more complicated example:
+```
+    # Declare Causes of Death
+    CAUSES_OF_DEATH = {
+        'diabetes': Cause(
+            gbd_causes='Diabetes mellitus', label='Diabetes'),
+        'chronic_ischemic_hd': Cause(
+            gbd_causes=['Ischemic heart disease', 'Hypertensive heart disease'], label='Heart Disease'),
+        'heart_attack': Cause(
+            gbd_causes=['Ischemic heart disease', 'Hypertensive heart disease'], label='Heart Disease'),
+        'stroke': Cause(
+            gbd_causes='Stroke', label='Stroke'),
+        'chronic_kidney_disease': Cause(
+            gbd_causes='Chronic kidney disease', label='Kidney Disease')
+    }
+```
 
 
 ### Usage
 
 As before, the deaths (by the cause provided by the module) and disability (by the cause provided by the module) are found in the logged output as follows:
-* Deaths: ```['tlo.methods.demography']['deaths']``` : each row is a death, and the column 'cause' is the cause that is passed by the disease module.
-* Years Life Lost: ```[tlo.methods.healtburden]['yll_by_causes_of_death']``` : This is a table (by sex, age-group and year) of the years of live lost by the causes of death that are passed by the disease module.
-* Years Lived with Disability:  ```[tlo.methods.healtburden]['yld_by_causes_of_disability']``` : This is a table (by sex, age-group and year) of the years lived with disability by the causes of disability that is reported by the module in ```report_daly_values```.
+* Deaths: `['tlo.methods.demography']['deaths']` : each row is a death, and the column 'cause' is the cause that is passed by the disease module.
+* Years Life Lost: `[tlo.methods.healtburden]['yll_by_causes_of_death']` : This is a table (by sex, age-group and year) of the years of live lost by the causes of death that are passed by the disease module.
+
+But now, also output are:
+* Years Lived with Disability:  `[tlo.methods.healtburden]['yld_by_causes_of_disability']` : This is a table (by sex, age-group and year) of the years lived with disability by the causes of disability that is reported by the module in `report_daly_values`.
+* The 'Label' for each death is also given in each row of `['tlo.methods.demography']['deaths']` and `dict`s that cab be used to recode recode deaths and disability causes in GBD data into a form that is comparable with with the model are also provided in `['tlo.methods.demography']['mapper_from_tlo_cause_to_common_label']` and `['tlo.methods.demography']['mapper_from_gbd_cause_to_common_label']`
+
+
+### Modules where this needs to be considered carefully
+* Malaria (unnecessary declaration of different names)
+* Ncds (report_dalys not yet implemented)
 
