@@ -23,8 +23,8 @@ The names of causes of death and disability used in each module remain unchanged
 
 Therefore, we must define for each cause of death or disability used in the model:
 * a **"label"**: this the category to which the cause of death or disability belongs: It has two purposes:
-   - it attaches multiple causes of death defined in the model or multiple causes of disability defined in the model: i.e., multiple different causes can be aggregated under a unifying label.
-   - it attached causes of death defined in the model with causes of disability defined in the model: i.e., causes of death and causes of disability with the same label both contribute to the DALYs under that label.
+   - it attaches multiple causes of death defined in the model or multiple causes of disability defined in the model: i.e., multiple different causes (from within one module or multiple) can be aggregated under a unifying label.
+   - it attaches causes of death defined in the model with causes of disability defined in the model: i.e., causes of death and causes of disability with the same label both contribute to the DALYs under that label.
 
 * the **"gbd_causes"**: this is the list of strings of causes (in the GBD dataset), to which the cause of death/disability corresponds. (Look at any GBD file, e.g. `ResourceFile_Deaths_And_Causes_DeathRates_GBD.csv`. We using GBD's "level 3" causes.)
 
@@ -32,7 +32,7 @@ Therefore, we must define for each cause of death or disability used in the mode
 ### Important Notes
 
 * The declared names of 'causes of death' are assumed to be UNIQUE; similarly, the declare names of 'causes of disability' are assumed to be unique.
-   - If more than one modules declare a cause of death/disability with the same name, the definitions of each must be identical (an `AssertionError` is thrown otherwise).
+   - If more than one module declares a cause of death/disability with the same name, the definitions of each must be identical (an `AssertionError` is thrown otherwise).
    - When two modules declare a cause of death/disability with the same name, these are combined together.
 
 * A `gbd_cause` (a cause of death or disability defined define by the GBD) **cannot** be associated with more than one `label`. (An `AssertionError` is thrown otherwise). This is because in the calibration procedures `gbd_causes` must map many-to-one to `labels`.
