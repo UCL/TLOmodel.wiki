@@ -71,12 +71,16 @@ The most simple example:
 ```
     # Declare Causes of Death
     CAUSES_OF_DEATH = {
-        'BladderCancer': Cause(gbd_causes='Bladder cancer', label='Cancer'),
+        'tlo_name_of_a_cause_of_death_in_this_module':
+            Cause(gbd_causes={'set_of_strings_of_gbd_causes_to_which_this_cause_corresponds'},
+                  label='the_category_of_which_this_cause_is_a_part')
     }
 
     # Declare Causes of Disability
     CAUSES_OF_DISABILITY = {
-        'BladderCancer': Cause(gbd_causes='Bladder cancer', label='Cancer'),
+        'tlo_name_of_a_cause_of_disability_in_this_module':
+            Cause(gbd_causes={'set_of_strings_of_gbd_causes_to_which_this_cause_corresponds'},
+                  label='the_category_of_which_this_cause_is_a_part')
     }
 ```
 
