@@ -13,8 +13,7 @@ By doing this, we will be able to:
 
 Whilst we need to enforce a coherence between disease modules, it remains acceptable (desirable, in fact!) for different disease modules to represent the effects with differing degrees of granularity. We have aimed to develop a system that is sufficiently flexible allow for that and also to require a minimum of changes in each disease module. [Note: these changes have already made for all modules in `master`.]
 
-
-### Approach
+### Approach
 The names of causes of death and disability used in each module remain unchanged. But, now, each module must "explain" what is meant by these causes. This becomes a bit complicated because: 
 * Some modules are responsible for many different causes of death whilst others modules are responsible for only one.
 * In some cases, two modules are responsible for the same cause of death or disability. 
@@ -26,7 +25,7 @@ Therefore, we must define, for each cause of death or disability used in the mod
    - it attaches multiple causes of death defined in the model or multiple causes of disability defined in the model: i.e., multiple different causes (from within one module or multiple) can be aggregated under a unifying label.
    - it attaches causes of death defined in the model with causes of disability defined in the model: i.e., causes of death and causes of disability with the same label both contribute to the DALYs under that label.
 
-* the _**"gbd_causes"**_: this is the list of strings of causes (in the GBD dataset), to which the cause of death/disability corresponds. (Look at any GBD file, e.g. `ResourceFile_Deaths_And_Causes_DeathRates_GBD.csv`. We using GBD's "level 3" causes.)
+* the _**"gbd_causes"**_: this is the set of strings of causes (in the GBD dataset), to which the cause of death/disability corresponds. (Look at any GBD file, e.g. `ResourceFile_Deaths_And_Causes_DeathRates_GBD.csv`. We using GBD's "level 3" causes.)
 
 
 ### Important Notes
@@ -52,17 +51,18 @@ Each disease module (identified by `m.DISEASE_MODULE` in the module's `metadata`
 ```
     # Declare Causes of Death
     CAUSES_OF_DEATH = {
-        'tlo_cause_of_death':      # <-- how this death is referred in the TLO model
-            Cause(gbd_causes=['list_of_strings_of_gbd_causes_to_which_this_cause_corresponds'],
+        'tlo_name_of_each_cause_of_death_in_this_module':
+            Cause(gbd_causes={'set_of_strings_of_gbd_causes_to_which_this_cause_corresponds'},
                   label='the_category_of_which_this_cause_is_a_part')
     }
 
     # Declare Causes of Disability
     CAUSES_OF_DISABILITY = {
-        'tlo_cause_of_disability':  # <-- how this disability is referred in the TLO model
-            Cause(gbd_causes=['list_of_strings_of_gbd_causes_to_which_this_cause_corresponds'],
+        'tlo_name_of_each_cause_of_disability_in_this_module':
+            Cause(gbd_causes={'set_of_strings_of_gbd_causes_to_which_this_cause_corresponds'},
                   label='the_category_of_which_this_cause_is_a_part')
     }
+
 ```
 
 Note that this is using the `Cause` data structure defined in `tlo.core` so you will need `from tlo.core import Cause`.
@@ -87,15 +87,15 @@ A more complicated example:
     # Declare Causes of Death
     CAUSES_OF_DEATH = {
         'diabetes': Cause(
-            gbd_causes='Diabetes mellitus', label='Diabetes'),
+            gbd_causes={'Diabetes mellitus'}, label='Diabetes'),
         'chronic_ischemic_hd': Cause(
-            gbd_causes=['Ischemic heart disease', 'Hypertensive heart disease'], label='Heart Disease'),
+            gbd_causes={'Ischemic heart disease', 'Hypertensive heart disease'}, label='Heart Disease'),
         'heart_attack': Cause(
-            gbd_causes=['Ischemic heart disease', 'Hypertensive heart disease'], label='Heart Disease'),
+            gbd_causes={'Ischemic heart disease', 'Hypertensive heart disease'}, label='Heart Disease'),
         'stroke': Cause(
-            gbd_causes='Stroke', label='Stroke'),
+            gbd_causes={'Stroke'}, label='Stroke'),
         'chronic_kidney_disease': Cause(
-            gbd_causes='Chronic kidney disease', label='Kidney Disease')
+            gbd_causes={'Chronic kidney disease'}, label='Kidney Disease')
     }
 ```
 
@@ -112,7 +112,6 @@ But now, also output are:
 * `dict`s that can be used to recode deaths and disability causes in GBD data into a form that is comparable with output from the model. (Note that this recoding is specific to a simulation because the 'gbd_causes' that are associated under a `label` is defined by the disease modules, including the GBD causes of death that are combined under the 'Other' label used in the `OtherDeathPoll`).
    -  `['tlo.methods.demography']['mapper_from_tlo_cause_to_common_label']`
    -  `['tlo.methods.demography']['mapper_from_gbd_cause_to_common_label']`
-
 
 
 ### Modules where this needs to be considered carefully
