@@ -115,10 +115,3 @@ But now, also output are:
 * `dict`s that can be used to recode deaths and disability causes in GBD data into a form that is comparable with output from the model. (Note that this recoding is specific to a simulation because the 'gbd_causes' that are associated under a `label` is defined by the disease modules, including the GBD causes of death that are combined under the 'Other' label used in the `OtherDeathPoll`).
    -  `['tlo.methods.demography']['mapper_from_tlo_cause_to_common_label']`
    -  `['tlo.methods.demography']['mapper_from_gbd_cause_to_common_label']`
-
-
-### Modules where this needs to be considered carefully
-In some cases, this complexity can probably be resolved by authors of disease modules (e.g. sometimes different names given to disabilities or causes of death, without a good reason or because the work is still in progress). Look at:
-* Malaria
-* Ncds 
-
