@@ -34,8 +34,6 @@ A lot of the above would become less important with this (quite desirable to me)
 
 * If the HSI runs and has a different `APPT_FOOTPRINT` to that in it's `EXPECTED_APPT_FOOTPRINT` (line 1405), then let the logged usage of healthcare worker time reflect this. (This is a rare occurrence). Currently, nothing comes back from calling `event.run()` (https://github.com/UCL/TLOmodel/issues/291)
 
-* Modularise-out the three components of the module: health-care worker time, bed-days (in progress) and consumables. (per issue: https://github.com/UCL/TLOmodel/issues/169)
-
 * Log `facility_level` of each run HSI and (create analysis script to display summaries of time consumed of each HCW at each level)  (per issue: https://github.com/UCL/TLOmodel/issues/169)
 
 * Incorporate 'scaling' of healthsystem capabilities (through `capabilities_coefficient` (?) to match population size.  (per issue: https://github.com/UCL/TLOmodel/issues/169)
@@ -46,6 +44,7 @@ A lot of the above would become less important with this (quite desirable to me)
 
 
 # Non-Essential Improvements to Functionality
+* Modularise-out the three components of the module: health-care worker time, bed-days (in progress) and consumables. (per issue: https://github.com/UCL/TLOmodel/issues/169)
 * Communication between the `HealthSystem` module and the `HSI_Event` is done in a different way for each resource being tracked. It may be nice to unify these in some way!
     * Consumables: the `HSI_Event` requests the consumables at run-time (using `request_consumables` or via the helper function `get_all_consumables`)
     * Squeeze-factors: these are passed to the HSI_Event run it's run as an argument to its member function `apply`
