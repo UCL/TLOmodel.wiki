@@ -51,7 +51,7 @@ A lot of the above would become less important with this (quite desirable to me)
     * Squeeze-factors: these are passed to the HSI_Event run it's run as an argument to its member function `apply`
     * Bed-Days: this is written into a `@property` called `bed_days_allocated_to_this_event`.
 
-* The system for alerting other modules (line 533) is not used and can be removed
+* The system for alerting other modules (`broadcast_healthsystem_interaction` line 514) is not used and can be removed
 
 * Consumables: differentiate between optional and essential, whereby optional consumables are logged, but are immaterial to a signal computed on whether all 'non-optional' consumables are available.
 
