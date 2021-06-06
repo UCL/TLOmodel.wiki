@@ -1,10 +1,10 @@
 For discussion with Matt/Asif, 7th June 2021
 
 # Ideas for improving performance
-* Computing Squeeze-Factors  (lines 1349-1381):
+* Computing Squeeze-Factors  (lines 1349-1381) (The squeeze factor is the "sf = (total time requested of healthcare workers / total time available of healthcare workers) -1"):
     * Do not recompute squeeze factors if an HSI has a different `APPT_FOOTPRINT` to that in it's `EXPECTED_APPT_FOOTPRINT` (lines 1410-1422). This is a rare occurrence and it is not necessary from the 'squeeze factors' to be recomputed for minor updates.
-    * Computing of squeeze-factors does not need to be exact as done currently: it can simply be to the level of whether the squeeze is "any" or "none". (The squeeze factor is the "(<total time requested of healthcare workers> / <total time available of healthcare workers>) -1")
-    * Computing of squeeze-factors does (see above) does not need to be _at all_ when running in `mode=0`
+    * Computing of squeeze-factors does not need to be exact as done currently: it can simply be to the level of whether the squeeze is "any" (sf > 0) or "none" (sf <= 0). 
+    * Computing of squeeze-factors does not need to be _at all_ when running in `mode=0`
 
 
 * Things arising from `get_appt_footprint_as_time_request` (per discussion on Matt's earlier PR: https://github.com/UCL/TLOmodel/pull/287):
@@ -51,6 +51,7 @@ A lot of the above would become less important with this (quite desirable to me)
     * Squeeze-factors: these are passed to the HSI_Event run it's run as an argument to its member function `apply`
     * Bed-Days: this is written into a `@property` called `bed_days_allocated_to_this_event`.
 
+* The system for alerting other modules (line 533) is not used and can be removed
 
 * Consumables: differentiate between optional and essential, whereby optional consumables are logged, but are immaterial to a signal computed on whether all 'non-optional' consumables are available.
 
