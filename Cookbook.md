@@ -823,6 +823,23 @@ logfile = parse_log_file(f)
 
 ```
 
+### Compare outputs of model with data
+
+When a simulation is run, it is often useful to compare the number of deaths from a particular cause with the GBD calibration data. Do this using a utility function as;
+
+
+```
+# Get comparison
+comparison = compare_number_of_deaths(logfile=sim.log_filepath, resourcefilepath=resourcefilepath)
+
+# Make a simple bar chart
+comparison.loc[('2015-2019', slice(None), '0-4', 'Childhood Diarrhoea')].sum().plot.bar()
+plt.title('Deaths per year due to Childhood Diarrhoea, 2015-2019')
+plt.tight_layout()
+plt.show()
+```
+
+
 ### Logging based on cumulative (TODO)
 TODO: Insert code to show how logging can be the cumulative since the last logging event
 
