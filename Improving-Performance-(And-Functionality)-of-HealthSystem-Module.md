@@ -42,6 +42,8 @@ A lot of the above would become less important with this (quite desirable to me)
 
 * Modularise/Vecotrize the Generic HSI: to make run each day and to people in batches. And to make it easier to manage all the disease modules editing this. Perhaps sending in function handles, and conditions. (Currently there is a lot of editing and dependency in this file and it needs to be cleaned up such that disease modules register the logic that they would like the generic first appt to do for them: sending function handles etc.) (per issue: https://github.com/UCL/TLOmodel/issues/169)
 
+* Need to report on the impact of removing each HSI, or set of HSI, on health gains (to isolate effect of each HSI).
+
 
 # Non-Essential Improvements to Functionality
 * Modularise-out the three components of the module: health-care worker time, bed-days (in progress) and consumables. (per issue: https://github.com/UCL/TLOmodel/issues/169)
