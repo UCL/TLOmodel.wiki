@@ -1,7 +1,3 @@
-NB. This is under-development here: https://github.com/UCL/TLOmodel/pull/276
-
-***
-
 ### Background
 Each disease module can cause two outcomes: death and disability.
 
