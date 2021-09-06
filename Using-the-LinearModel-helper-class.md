@@ -5,7 +5,7 @@
 * [Calling a LinearModel](#calling-a-linearmodel)
 * [Which LinearModelType do I want?](#which-linearmodeltype-do-i-want)
 * [Predictors](#predictors)
-  * [Important Notes](#important-notes)
+  * [Performance tips](#performance-tips)
 * [Multinomial Logistic Regression](#multinomial-logistic-regression)
 * [Caveats](#caveats)
 * [TLDR -- give me a good shortcut for what I am mostly going to use this for](#shortcut)
@@ -154,19 +154,25 @@ Predictor('property_name').when('string_condition_one', value_for_condition_one)
                           .otherwise(value_for_otherwise)
 ```
 
-* **A property for which particular range are to be selected**
-
-NB. `.between` is an *inclusive* range, such that `.between(a,b)` is `True` for values _a_ and _b_ and _all values in-between_.
+* **A property for which particular range are to be selected**:
 ```
 Predictor('property_name').when('.between(low_value, high_value)', value_for_condition).otherwise(value_for_otherwise)
 ```
+The [Pandas series `between` method](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html) can be used to specify a range of values to select. By default `.between` specifies an *inclusive* range, such that `.between(a,b)` is `True` for values _a_ and _b_ and _all values in-between_. To specify a non-inclusive range the optional `inclusive` keyword argument can be set to an appropriate value, for example `.between(a, b, inclusive="left")` will be `True` for all values `> a` and `<= b`, `.between(a, b, inclusive="right")` will be `True` for all values `>= a` and `< b` and `.between(a, b, inclusive="neither")` will be `True` for all values `> a` and `< b`.
 
-An alternative specification uses inequalities. Note that successive `.when()` conditions on a Predictor are not evaluated for a row if a prior `.when()` condition has been satisfied.
+By default successive `.when()` conditions on a Predictor are not evaluated for a row if a prior `.when()` condition has been satisfied. Therefore the following
 ```
 Predictor('property_name').when('<10', value_for_less_than_ten)
                           .when('<20', value_for_10_to_20)
                           .when('<30', value_for_20_to_30)
 ```
+will be equivalent in output to
+```
+Predictor('property_name').when('<10', value_for_less_than_ten)
+                          .when('.between(10, 20, inclusive="left")', value_for_10_to_20)
+                          .when('.between(20, 30, inclusive="left")', value_for_20_to_30)
+```
+Note that however when possible it is preferential from a performance perspective to define the conditions so that they are *mutually exclusive* and annotating them as so - see [*Performance tips*](#performance-tips) section for details.
 
 * **A condition that is based on more than one variable**
 Here the `Predictor` is defined with an empty set of parentheses and the condition is given in the `.when()` as a string verbatim as it should be evaluated; the value for when is assigned to the row when that condition is `True`.
@@ -218,10 +224,21 @@ Or:
 
 ```
 
-### Important Notes
-* Any number of `.when()` conditions can be specified on a Predictor but the order is important: for one row / individual, successive `.when()` conditions are not evaluated if a previous `.when()` condition has been satisfied. This allows simple specification of mapping of an effect to different contiguous ranges (see example above)
+### Performance tips
 
-* An `.otherwise()` condition is not needed. If one is not specified and the no other condition is met for that row, then the predictor has no effect. That is, there is an implicit `.otherwise(0.0)` for `ADDITIVE` models, an implicit `.otherwise(1.0)` for `MULTIPLICATIVE` models, and an implicit `.otherwise()` condition of Odds Ratio = 1.0 for `LOGISTIC` models.
+To get the best performance, the set of conditions for each predictor should be  *mutually exclusive* (for any pair of conditions, one condition evaluating to `True` implies the other must evaluate to `False`) and *exhaustive* (at least one condition will always be `True`). Either of these properties holding can be indicated by setting `conditions_are_mutually_exclusive` or `conditions_are_exhaustive` to `True` in the `Predictor` initialiser, for example
+```
+# conditions are mutually exclusive and exhaustive
+Predictor('variable_name', conditions_are_mutually_exclusive=True, conditions_are_exhaustive=True)
+# conditions are mutually exclusive but not necessarily exhaustive
+Predictor('variable_name', conditions_are_mutually_exclusive=True)
+```
+
+By default, the `LinearModel.predict` evaluation evaluates conditions sequentially in the order defined on the subset which has not already matched any previous conditions. For a predictor with `N` conditions this results in a cost of evaluating the predictor which scales quadratically in `N` which can become signifcant for predictors with many conditions. Defining the conditions such that they are mutually exclusive and annotating the predictor with the `conditions_are_mutually_exclusive=True` keyword argument, allows using a more efficient method of evaluating the predictor which scales linearly in `N`.
+
+If a predictor does not specify an explicit 'catch-all' `.otherwise` condition, by default a 'no-effect' value is outputted by the predictor (zero for additive, one for multiplicative models and an odds ratio of one for logistic models) when none of the conditions has been matched. As this requires tracking the rows for which conditions have been matched, this incurs an overhead which scales linearly with the number of conditions specified in the model. If the set of conditions is exhaustive and covers all possible cases already this no-effect term is redundant and so can safely be skipped. Setting `conditions_are_exhaustive=True` in the predictor indicates the conditions are exhaustive and so this optimisation can be exploited.
+
+**Important note:** In both cases it is assumed that if `conditions_are_mutually_exclusive` or `conditions_are_exhaustive` have been set to `True`, then these properties do actually hold for the conditions, with no checking that this is actually the case. This means that if these flags are set to `True` incorrectly the model will have an erroneous output.
 
 ## Multinomial Logistic Regression
 
@@ -391,7 +408,11 @@ eq = LinearModel.multiplicative(              # <--- all the "usual stuff" hidde
 ```
 
 ## Get Outcome
-If the `LinearModel` is giving a probability of the occurrence of something, you are often going to create some random numbers in order to see if that something will happen. The `LinearModel` can do that for you in one step -- just pass in the relevant `np.random.RandomState` (usually `self.module.rng` inside an HSI event or `self.rng` in the module) and it will return bools. Handily, if you are evaluating a model in this way for one row of the data frame, it returns just the result for that one row (instead of a pd.Series of length 1 containing the bool). 
+
+If the `LinearModel` is giving a probability of the occurrence of something, you are often going to create some random numbers in order to see if that something will happen. The `LinearModel` can do that for you in one step -- just pass in the relevant `np.random.RandomState` (usually `self.module.rng` inside an HSI event or `self.rng` in the module) and it will return bools.
+
+By default, if you are evaluating a model in this way for one row of the data frame, it returns just the result for that one row (instead of a Pandas `Series` of length 1 containing the bool). To disable this behaviour and return a Pandas `Series` object even for single-row inputs specify `squeeze_single_row_output = False` as a keyword argument to `predict`.
+
 See here:
 ```
 eq = LinearModel(
@@ -405,3 +426,5 @@ import numpy as np
 rng = np.random.RandomState(0) # <--- replace with self.module.rng in an HSI or self.rng in a module
 outcome = eq.predict(df, rng=rng)
 ```
+
+
