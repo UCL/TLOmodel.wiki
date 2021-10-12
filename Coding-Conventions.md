@@ -6,6 +6,7 @@ These are additional conventions that have been agreed that cannot be represente
 * main module definition in `/src/tlo/methods/`
 * resource files in `/resources/` [filename prefix `ResourceFile_`] (or consider making a folder if there are many files).
 * pytest in `/tests/` [filename prefix `test`]
+* write-ups in `docs/write-ups` (pointed to in `docs/write-up.rst`): the filename should be the same as the module it describes.
 * analysis scripts in `/src/scripts/YourModuleName/` [and this should expect to be run from the root path] [filename prefix `analysis_`]
 * files used formatting in `/src/scripts/data file processing/` [filename prefix `formatting`]
 * outputs made at runtime (logfiles, figures etc) in `/outputs/`
