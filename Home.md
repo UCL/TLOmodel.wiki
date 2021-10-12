@@ -12,17 +12,15 @@
 * [Declaring Causes of Death](https://github.com/UCL/TLOmodel/wiki/Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY)
 * [In-patient Bed-days](https://github.com/UCL/TLOmodel/wiki/In-patient-Bed-Days)
 
-## Miscellaneous Help
+## Coding Tips
 * [Checking numbers of deaths for calibration](https://github.com/UCL/TLOmodel/wiki/Calibration)
 * [Template for Running Model](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
+* [Template for a standard local model run](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
+* [[Working with Dataframes in Pandas]]
+* [[Cookbook]]
 
 ## General Guidance
 * [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
 * [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules)
 * [[Implementing a disease module]]
 * [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
-* [Template for a standard local model run](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
-
-## Coding Tips
-* [[Working with Dataframes in Pandas]]
-* [[Cookbook]]
