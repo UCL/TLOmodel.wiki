@@ -7,7 +7,6 @@ from tlo.methods import (
     chronicsyndrome,
     contraception,
     demography,
-    dx_algorithm_child,
     enhanced_lifestyle,
     healthburden,
     healthseekingbehaviour,
@@ -28,25 +27,19 @@ log_config = {'filename': 'LogFile'}
 
 sim = Simulation(start_date=start_date, seed=0, log_config=log_config)
 
-# Make all services available:
-service_availability = ['*']
-
-# Register the appropriate 'core' modules
+# Register the appropriate 'core' modules and do not let healthsystem constraints operate
 sim.register(
+    # Core Modules
     demography.Demography(resourcefilepath=resourcefilepath),
-    contraception.Contraception(resourcefilepath=resourcefilepath),
+    simplifiedBirths.SimplifiedBirths(resourcefilepath=resourcefilepath),
     enhanced_lifestyle.Lifestyle(resourcefilepath=resourcefilepath),
-    healthsystem.HealthSystem(resourcefilepath=resourcefilepath,
-                                       service_availability=service_availability,
-                                       mode_appt_constraints=2,
-                                       capabilities_coefficient=1.0,
-                                       ignore_cons_constraints=False,
-                                       disable=False),
-    # (NB. will run much faster with disable=True in the declaration of the HealthSystem)
     symptommanager.SymptomManager(resourcefilepath=resourcefilepath),
     healthseekingbehaviour.HealthSeekingBehaviour(resourcefilepath=resourcefilepath),
-    dx_algorithm_child.DxAlgorithmChild(resourcefilepath=resourcefilepath),
     healthburden.HealthBurden(resourcefilepath=resourcefilepath),
+
+    # The HealthSystem
+    healthsystem.HealthSystem(resourcefilepath=resourcefilepath, disable=True),
+
     # Register disease modules of interest
     # ....
 )
