@@ -1,7 +1,8 @@
 ### Phase 1: Initial Design
 1.1. Confirm the definition of the disease, the sequalae and associated interventions that are within scope for the TLO Model:
    - Look up the Malawi EHP and the DCP3
-   - Consult Alison
+   - Consult any subject matters experts collaborating
+
 
 1.2. Identify others who are working in related or adjacent areas and find/create the slack channel that will be used for all discussion and documents regarding this module.
 
