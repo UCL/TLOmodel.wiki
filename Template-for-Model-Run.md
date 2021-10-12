@@ -25,7 +25,7 @@ end_date = Date(year=2010, month=12, day=31)
 popsize = 2000
 log_config = {'filename': 'LogFile'}
 
-sim = Simulation(start_date=start_date, seed=0, log_config=log_config)
+sim = Simulation(start_date=start_date, seed=0, log_config=log_config, show_progress_bar=True)
 
 # Register the appropriate 'core' modules and do not let healthsystem constraints operate
 sim.register(
