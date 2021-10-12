@@ -191,8 +191,8 @@ Then update the `simulation()` method.
 @pytest.fixture
 def simulation():
     sim = Simulation(start_date=start_date)
-    sim.register(demography.Demography(resourcefilepath=resourcefilepath))
-    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+    sim.register(demography.Demography(resourcefilepath=resourcefilepath),
+                 contraception.Contraception(resourcefilepath=resourcefilepath))
 
     # Instantiate and add the mymockitis module to the simulation
     mymockitis_module = mymockitis.MyMockitis()
