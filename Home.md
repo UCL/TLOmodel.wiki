@@ -16,11 +16,13 @@
 * [Checking numbers of deaths for calibration](https://github.com/UCL/TLOmodel/wiki/Calibration)
 * [Template for Running Model](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
 
-## Archive
-* [[Implementing a disease module]]
-* [[Depression play]]
+## General Guidance
 * [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
-* [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
 * [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules)
+* [[Implementing a disease module]]
+* [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
+
+
+## Coding Tips
 * [[Working with Dataframes in Pandas]]
 * [[Cookbook]]
