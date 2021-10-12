@@ -2,6 +2,12 @@
 * [Installation and setup guide](https://github.com/UCL/TLOmodel/wiki/Installation)
 * [Azure Batch](https://github.com/UCL/TLOmodel/wiki/Azure-batch)
 
+## General Guidance
+* [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
+* [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules)
+* [[Implementing a disease module]]
+* [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
+
 ## Help On Key Utility Modules
 * [[Using the LinearModel helper class]]
 * [[Structured logging]]
@@ -16,9 +22,3 @@
 * [Template for a standard local model run](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
 * [[Working with Dataframes in Pandas]]
 * [[Cookbook]]
-
-## General Guidance
-* [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
-* [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules)
-* [[Implementing a disease module]]
-* [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
