@@ -1,4 +1,4 @@
-### Things To Do Before Submitting a Pull Request
+### Things To Do Before Submitting a Pull Request For a New Disease Module
 
 NB. If you are not ready to complete all these steps and want help and advice: submit a _Draft Pull Request_
 
