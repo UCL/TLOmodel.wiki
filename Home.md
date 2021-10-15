@@ -1,5 +1,6 @@
 ## Getting Started
 * [Installation and setup guide](https://github.com/UCL/TLOmodel/wiki/Installation)
+* [Introduction to PyCharm, Git and GitHub](https://github.com/UCL/TLOmodel/wiki/Introduction-to-PyCharm,-Git-and-GitHub)
 * [Azure Batch](https://github.com/UCL/TLOmodel/wiki/Azure-batch)
 
 ## General Guidance
