@@ -7,7 +7,7 @@
 * [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
 * [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules)
 * [[Implementing a disease module]]
-* [Things to do before submitting a pull request](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist)
+* [Things to do before submitting a pull request for a new disease module](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist-For-A-New-Disease-Module)
 
 ## Help On Key Utility Modules
 * [[Using the LinearModel helper class]]
