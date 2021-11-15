@@ -29,7 +29,8 @@ e.g.
 item_code = sim.modules['HealthSystem'].get_item_codes_from_package_name("HIV Testing Services")
 ```
 
-It is common to store all the `item_code`s in a convenient structure and to create a method on the disease `module` called `find_cons_item_codes` or similar, which contains the routines needed to find the `item_code` for each consumable that is needed. This can be called at `initialise_simulation()`. A common format would be:
+
+It is best to store all the `item_code`s in a convenient structure (e.g. a `dict`) and to create a method on the disease `module` called `find_cons_item_codes` or similar, which contains the routines needed to populate that structure. This can be called at `initialise_simulation()`. A common format would be:
 
 ```python
 def `get_item_code`(self) --> dict:
