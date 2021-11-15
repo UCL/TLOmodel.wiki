@@ -1,12 +1,12 @@
-## Definitions
-* Consumables are used in the provision of a service in the healthcare system (e.g. (e.g. medicines and other necessary materials)
-* Consumables are referred to by an `item_code`.
+## Introduction
+
+* Consumables are used in the provision of a service in the healthcare system (e.g. medicines and other necessary materials).
+* Consumables are referred to with a unique `item_code`.
 * A 'request' for consumables is made during a during an `HSI` event and can be for one or many items at once.
 
+There are a number of steps to using Consumables, described in turn below.
 
 ***
-
-There are a number of steps to using Consumables;
 
 ### 1) Find the `item_code`
 There are two helper function that can assist in finding them `item_code` you need.
@@ -30,20 +30,25 @@ item_code = sim.modules['HealthSystem'].get_item_codes_from_package_name("HIV Te
 ```
 
 
-It is best to store all the `item_code`s in a convenient structure (e.g. a `dict`) and to create a method on the disease `module` called `find_cons_item_codes` or similar, which contains the routines needed to populate that structure. This can be called at `initialise_simulation()`. A common format would be:
+It is best to store all the `item_code`s in a convenient structure (e.g. a `dict`) and to create a method on the disease `module` called `find_cons_item_codes` or similar, which contains the routines needed to populate that structure. This can be called at `initialise_simulation()`. The requests for consumables in the HSI can then refer to that structure. 
+
+A common format for the method on the module would be:
 
 ```python
-def `get_item_code`(self) --> dict:
+# ... within the module:
+
+def get_item_code(self) --> dict:
    get_item_code = self.sim.modules['HealthSystem'].get_item_codes_from_package_name
-   rtn = dict()
-   rtn['treatment_A'] = get_item_code("item_name_for_treatment_A")
-   rtn['treatment_B'] = [get_item_code("item_name_for_treatment_B")] + [get_item_code("item_name_something_else")]
-   rtn['treatment_C'] = get_item_code("item_name_for_treatment_C")
+   _codes = dict()
+   _codes['treatment_A'] = get_item_code("item_name_for_treatment_A")
+   _codes['treatment_B'] = [get_item_code("item_name_for_treatment_B")] + [get_item_code("item_name_something_else")]
+   _codes['treatment_C'] = get_item_code("item_name_for_treatment_C")
+   return _codes
 ```
 
 
 Do:
-* * Group all the requests in one place: e.g. factorize the looking-up of the `item_code`s into a method and call it at `initialise_simulation`.
+* Group all the requests in one place: e.g. factorise the looking-up of the `item_code`s into a method and call it at `initialise_simulation`.
 * Use the helper functions in `HealthSystem` : `get_item_code_from_item_name` and `get_item_codes_from_package_name`
 
 Do not:
@@ -55,7 +60,7 @@ Do not:
 
 ### 2) Make the Request
 
-All request for consumables are done using `get_consumables`, which is a method on the `HSI_Event` base-class. So, within an `HSI` it's accessed with `self.get_consumable()`. It's signature is:
+All request for consumables are done using `get_consumables`, which is a method on the `HSI_Event` base-class. So, within an `HSI` it's accessed with `self.get_consumables(...)`. It's signature is:
 
 ```python
     def get_consumables(self,
@@ -72,16 +77,20 @@ Note that:
   * a `list` or `set`, representing the collection of `item_code`s that are needed (for each of a which a quantity of 1 is assumed);
   * a `dict` of the form `{<item_code>: <quantity>}`, in which the quantity of each `item_code` is specified;
 
-* The argument `to_log`, determines if the request (whatever its outcome) is logged (to `['tlo.methods.healthsystem']['Consumables']`). The defaults to `True` but can over-ridden (e.g. to query availability only).
+* The argument `to_log` determines if the request (whatever its outcome) is logged (to `['tlo.methods.healthsystem']['Consumables']`). The defaults to `True` but can over-ridden (e.g. to query availability only).
 
 * The method return either a `bool` [default] (indicating that all the items requested are available) or a `dict` (indicating the availability of each requested `item_code`).
-  * The default is always to return a `bool` but this can be over-ridden with the argument `return_individual_results=True`
+  * The default is always to return a `bool` but this can be over-ridden with the argument `return_individual_results=True`.
+  * If the a consumable is _not_ available then the HSI must not represent it having an effect. Instead, the effect of an alternative treatment or not treatment must be represented.
+
 
 Examples:
 
 ```python
 if self.get_consumables(self.module.cons_codes['treatment_A']):
    # do the treatment
+else:
+   # determine the outcome if there is no treatment
 ``` 
 
 ```python
@@ -90,9 +99,6 @@ cons = {_i: 10 for _i in self.module.cons_codes['treatment_B']}
 
 # Check availability (getting individual results)
 avail = self.get_consumables(cons, return_individual_results=True)
-
-# Check if most of the items are available
-most_avail = sum(a.values())/len(a) > 0.5
 
 ``` 
 
