@@ -42,13 +42,13 @@ def `get_item_code`(self) --> dict:
 
 
 Do:
-* Factorize the looking-up of the `item_code`s into a method and call it at `initialise_simulation`.
+* * Group all the requests in one place: e.g. factorize the looking-up of the `item_code`s into a method and call it at `initialise_simulation`.
 * Use the helper functions in `HealthSystem` : `get_item_code_from_item_name` and `get_item_codes_from_package_name`
 
 Do not:
 * Look-up the item_code at run-time in the HSI (this will cause the look-up to happen every time the HSI is created, which could be a lot!)
+* Scatter looking up of consumables throughout the code.
 * Look-up the codes manually using the internal data of the `HealthSystem` module.
-
 
 ***
 
