@@ -12,7 +12,7 @@
 ## Help On Key Utility Modules
 * [[Using the LinearModel helper class]]
 * [[Structured logging]]
-* [The Symptom Manager](https://github.com/UCL/TLOmodel/wiki/Updates-to-Symptom-Manager)
+* [The Symptom Manager](https://github.com/UCL/TLOmodel/wiki/Symptoms-and-the-SymptomManager)
 * [The Diagnostic Tests Manager](https://github.com/UCL/TLOmodel/wiki/Diagnostic-Tests-(DxTest)-and-the-Diagnostic-Tests-Manager-(DxManager))
 * [Declaring Causes of Death](https://github.com/UCL/TLOmodel/wiki/Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY)
 * [Using Consumables](https://github.com/UCL/TLOmodel/wiki/Using-Consumables)
