@@ -69,34 +69,32 @@ Used to add or remove a disease module as the cause for one or more symptoms fro
 
 In the below we assume `symptom_manager` corresponds to an initialised instance of `SymptomManager`, `disease_module` to the disease module responsible for the symptom changes, `person_ids` to a list of integer indices for persons in the population dataframe and `symptom_strings` to a list of symptom names associated with the disease module.
 
-_Adding single symptom for an individual_
+_Adding then removing a single symptom for an individual_
 
 ```Python
 symptom_manager.change_symptom(person_ids[0], symptom_strings[0], '+', disease_module)
+symptom_manager.change_symptom(person_ids[0], symptom_strings[0], '-', disease_module)
 ```
 
-_Removing a single symptom for an individual_
-
-```Python
-symptom_manager.change_symptom(person_ids[0], symptom_strings[0], '+', disease_module)
-```
-
-_Adding single symptom for multiple persons_
+_Adding then removing a single symptom for multiple persons_
 
 ```Python
 symptom_manager.change_symptom(person_ids, symptom_strings[0], '+', disease_module)
+symptom_manager.change_symptom(person_ids, symptom_strings[0], '-', disease_module)
 ```
 
-_Adding multiple symptoms for a single person_
+_Adding then removing multiple symptoms for a single person_
 
 ```Python
 symptom_manager.change_symptom(person_ids[0], symptom_strings, '+', disease_module)
+symptom_manager.change_symptom(person_ids[0], symptom_strings, '-', disease_module)
 ```
 
-_Adding multiple symptoms for multiple persons_
+_Adding then removing multiple symptoms for multiple persons_
 
 ```Python
 symptom_manager.change_symptom(person_ids, symptom_strings, '+', disease_module)
+symptom_manager.change_symptom(person_ids, symptom_strings, '-', disease_module)
 ```
 
 ### `SymptomManager.clear_symptoms`
