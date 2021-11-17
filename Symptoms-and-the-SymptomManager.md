@@ -52,7 +52,7 @@ NB. The odds-ratio is giving information about the tendency to seek care in comp
 
 The `SymptomManager` class provides two main methods for changing the symptoms associated with one or more persons
 
-### `SymptonManager.change_symptom`
+### `SymptomManager.change_symptom`
 
 Used to add or remove a disease module as the cause for one or more symptoms from one or more persons.
 
