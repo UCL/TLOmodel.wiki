@@ -20,7 +20,7 @@ e.g.
 item_code = sim.modules['HealthSystem'].get_item_code_from_item_name("Tenofovir (TDF)/Emtricitabine (FTC), tablet, 300/200 mg")
 ```
 
-#### If you have the name a "package" use `get_item_codes_from_package_name`
+#### If you have the name of a "package" use `get_item_codes_from_package_name`
 
 This will return a `dict` of the form ```{<item_code>: <quantity>}``` that corresponds to that package.
 
