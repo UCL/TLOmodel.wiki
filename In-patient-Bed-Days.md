@@ -1,3 +1,4 @@
+# Definitions and Usage
 HSI Events may require in-patient care to be delivered. This can be specified as a number of “Bed Days”. There are three types of "Bed Days":
 * “high_dependancy_bed”: this may be requested but the space is limited; if not available another bed type may be allocated.
 * “general_bed”: this may be requested but the space is limited; if not available another bed type may be allocated.
@@ -27,7 +28,7 @@ It can then be determined if the outcomes of the patients will be affected by th
 
 See here for a basic example:
 
-```
+```python
     class HSI_Dummy(HSI_Event, IndividualScopeEventMixin):
         def __init__(self, module, person_id):
             super().__init__(module, person_id=person_id)
@@ -54,3 +55,10 @@ See here for a basic example:
 ```
 
 A property in the main ```population.props``` data-frame called ```bd_is_inpatient``` is a ```bool``` that indicates whether or not the person is currently an in-patient. 
+
+
+# Allocation of Beds 
+The rules for the allocation of beds to an HSI are as follows:
+* For each type of bed required by the HSI, check if there are sufficient bed-days available of that type in the relevant facility;
+  * If Yes, allocate the beds to that HSI and move to the next type of bed in the footprint.
+  * If No, allocate as many consecutive bed-days as possible to this HSI and consider that the remainder can be placed in a bed of the next type. Move to the next type.
