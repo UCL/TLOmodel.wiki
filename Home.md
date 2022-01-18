@@ -2,6 +2,7 @@
 * [Installation and setup guide](https://github.com/UCL/TLOmodel/wiki/Installation)
 * [Introduction to PyCharm, Git and GitHub](https://github.com/UCL/TLOmodel/wiki/Introduction-to-PyCharm,-Git-and-GitHub)
 * [Azure Batch](https://github.com/UCL/TLOmodel/wiki/Azure-batch)
+* [Setting up custom test run configurations](https://github.com/UCL/TLOmodel/wiki/Setting-up-test-configurations-with-PyCharm)
 
 ## General Guidance
 * [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
