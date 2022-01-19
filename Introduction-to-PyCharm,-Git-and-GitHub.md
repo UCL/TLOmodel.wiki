@@ -14,7 +14,7 @@ Other IDEs with Python support are available such as VSCode, Atom and Spyder and
 
 ### PyCharm interface
 
-![](https://i.imgur.com/GqtPvOg.png)
+![](images/pycharm-git-github-intro/GqtPvOg.png)
 
 Depending on your configuration and version some elements may appear different / in different locations.
 
@@ -36,7 +36,7 @@ Main components that we will use
 
 ### Project explorer
 
-![](https://i.imgur.com/66E5nx6.png)
+![](images/pycharm-git-github-intro/66E5nx6.png)
 
 Main point of entry for opening and creating files.
 
@@ -50,7 +50,7 @@ Colours of filenames indicate Git status - for example ignored files in yellow, 
 
 ### File editor
 
-![](https://i.imgur.com/vc0xynR.png)
+![](images/pycharm-git-github-intro/vc0xynR.png)
 
 Allows viewing and editing text based files, most commonly `.py` Python source files.
 
@@ -68,7 +68,7 @@ Problems tab and highlighting in editor help flag up potential issues in code.
 
 ### File editor
 
-![](https://i.imgur.com/4eMCfYn.png)
+![](images/pycharm-git-github-intro/4eMCfYn.png)
 
 PyCharm also includes support for other text file formats including Markdown and reStructuredText documents.
 
@@ -79,7 +79,7 @@ In-built rich-text preview simplifies writing documentation pages.
 
 ### Terminal
 
-![](https://i.imgur.com/MbAo34w.png)
+![](images/pycharm-git-github-intro/MbAo34w.png)
 
 Allows running commands in system shell (terminal).
 
@@ -92,7 +92,7 @@ Can be useful for using `git` command-line interface or submitting Azure runs.
 
 ### Python console
 
-![](https://i.imgur.com/Tj8uEKD.png)
+![](images/pycharm-git-github-intro/Tj8uEKD.png)
 
 Python interpreter running in virtual environment created as part of environment set up.
 
@@ -105,7 +105,7 @@ Variable inspector allows inspecting objects in current namespace.
 
 ### Running scripts and tests
 
-![](https://i.imgur.com/kL9352Q.png)
+![](images/pycharm-git-github-intro/kL9352Q.png)
 
 Shortcut toolbar under top menu bar allows quick access to running scripts and tests.
 
@@ -117,7 +117,7 @@ We can specify run configurations for commonly used scripts and tests.
 
 ### Run configurations
 
-![](https://i.imgur.com/XnwLyce.png)
+![](images/pycharm-git-github-intro/XnwLyce.png)
 
 Dialog can be used to add pre-defined configurations for running commonly used scripts or test suites.
 
@@ -129,7 +129,7 @@ Can be useful to set up configurations for analysis scripts and tests for module
 
 ### Running scripts
 
-![](https://i.imgur.com/qdzQwEi.png)
+![](images/pycharm-git-github-intro/qdzQwEi.png)
 
 When running a script any output, for example logger output or the simulation progress bar will be shown in a Python interpreter in the Run tab.
 
@@ -139,7 +139,7 @@ We can halt a running script at any time using the :black_square_for_stop: stop 
 
 ### Running tests
 
-![](https://i.imgur.com/Lk9xuD0.png)
+![](images/pycharm-git-github-intro/Lk9xuD0.png)
 
 When tests are running the Run tab will show details of currently running test and test passes / fails.
 
@@ -156,7 +156,7 @@ Git is free and open-source and currently the most widely used VCS.
 
 Git has a distributed design which makes it simple for multiple people to be working on a project concurrently - ideal for TLO!
 
-[GitHub](https://en.wikipedia.org/wiki/GitHub) is a web service which allows hosting Git repositories online and provides a web interface with 
+[GitHub](https://en.wikipedia.org/wiki/GitHub) is a web service which allows hosting Git repositories online and provides a web interface with
 additional features for collaboration.
 
 ----
@@ -226,7 +226,7 @@ A branch present in many repositories is the `master` or `main` branch, which by
 
 Each copy of a repository will have its own set of branches, however we can *pull* changes from a branch on a remote repository to a branch on our local repository and conversely we can *push* changes from a branch on our local repository to a branch on a remote repository
 
-The GitHub `TLOModel` branches are listed at 
+The GitHub `TLOModel` branches are listed at
 https://github.com/UCL/TLOmodel/branches
 
 ----
@@ -235,7 +235,7 @@ https://github.com/UCL/TLOmodel/branches
 
 We will now go through a worked example of the basics of interacting with Git and GitHub in PyCharm.
 
-We will use an example 'Travel guide' repository rather than the actual `TLOModel` repository to allow us to make edits without polluting the TLO codebase! 
+We will use an example 'Travel guide' repository rather than the actual `TLOModel` repository to allow us to make edits without polluting the TLO codebase!
 
 https://github.com/matt-graham/git-example
 
@@ -247,11 +247,11 @@ This example is taken from an exercise designed by David Perez-Suarez for the UC
 
 To create a new project from a Git repository in PyCharm we need to *clone* the repository by going to `Git > Clone...` on the menu bar
 
-![](https://i.imgur.com/qfJ6AeI.png)
+![](images/pycharm-git-github-intro/qfJ6AeI.png)
 
 A `Get from Version Control` dialog will then appear
 
-![](https://i.imgur.com/skX1Ftd.png)
+![](images/pycharm-git-github-intro/skX1Ftd.png)
 
 In the URL field enter https://github.com/matt-graham/git-example
 
@@ -259,13 +259,13 @@ By default the repository will be cloned to a directory named `git-example` in y
 
 Once you have entered the URL and if desired changed the directory, click the `Clone` button at the bottom right of the dialog
 
-![](https://i.imgur.com/9aiBA93.png)
+![](images/pycharm-git-github-intro/9aiBA93.png)
 
 This will then show a progress bar while the repository is cloned to your machine - as this is a very small Git repository this should be quick!
 
 Once the repository has finished loading you should be able to browse the files from the `Project` tab on the left of the PyCharm interface. You should see a list of directories for each continent and a `README.md` file like the following
 
-![](https://i.imgur.com/XAsvuuz.png)
+![](images/pycharm-git-github-intro/XAsvuuz.png)
 
 ----
 
@@ -275,7 +275,7 @@ By default when you clone the `git-example` repository the `master` branch is *c
 
 If we open the `Git` tab from the toolbar at the bottom of the interface you will see something like the following
 
-![](https://i.imgur.com/Ztm7S1s.png)
+![](images/pycharm-git-github-intro/Ztm7S1s.png)
 
 The tabular area in the centre shows the commit history of the current `master` branch. We can see there are three commits, each with an associated commit message, author, commit time and (short) hexadecimal hash.
 
@@ -291,21 +291,21 @@ As well as the current `master` branch we see that there is folder icon :file_fo
 
 The branch is shown in this directory tree like manner as it was given the name `mmg/wuerzburg-entry` with the forward slash being interpreted as a directory separator. While naming branches like this is not necessary it can be a useful way of organizing the branches you are personally working on to allow easier access in a large repository like TLO.
 
-![](https://i.imgur.com/xGNQzS3.png)
+![](images/pycharm-git-github-intro/xGNQzS3.png)
 
 We can switch to the `mmg/wuerzburg-branch` by right-clicking on the entry in the navigator and selecting `Checkout` from the context menu.
 
 If we select `Branch: HEAD` from the dropdown in the central history viewer column, we will see the commit history for the branch we just checked out with `HEAD` being the Git term for the currently checked out branch (or other commit).
 
-![](https://i.imgur.com/L0htfzr.png)
+![](images/pycharm-git-github-intro/L0htfzr.png)
 
 We see that the `mmg/wuerzburg-entry` branch currently has one commit on top of the current `master` branch with message `Adding initial entry for Würzburg, Germany`. There are now two :label: tags showing the commits pointed to by the `mmg/wuerzburg-entry` and `master` branches.
 
-![](https://i.imgur.com/BxZPvwH.png)
+![](images/pycharm-git-github-intro/BxZPvwH.png)
 
 Although we will not do so at the moment, we can also create new branches *from the currently checked out branch* from the Git tab by clicking the :heavy_plus_sign: icon in the left sidebar.
 
-![](https://i.imgur.com/ckXq43w.png)
+![](images/pycharm-git-github-intro/ckXq43w.png)
 
 A `Create branch from ...` dialogue will then show where the new branch name can be specified and a checkbox used to select whether to also checkout (switch to) this new branch at the same time as creating it.
 
@@ -313,7 +313,7 @@ A `Create branch from ...` dialogue will then show where the new branch name can
 
 ### Adding changes to be committed
 
-A typical workflow is for a branch to be used to manage the changes associated with a particular unit of work for example adding a new feature. 
+A typical workflow is for a branch to be used to manage the changes associated with a particular unit of work for example adding a new feature.
 
 While we are working on this feature, we commit changes we make as we proceed to the branch. This allows us to keep track of what changes we have made and also allows for the possibility of going back to an earlier point in the commit history or reverting certain changes.
 
@@ -321,19 +321,19 @@ Ideally we should make small regular commits and give the informative descriptio
 
 As an example, here we will consider adding a commit to the `mmg/wuerzburg-entry` branch which performs some file reorganisation.
 
-If we browse the files from the Project explorer tab we see that this branch has two new files `README.md` and `wuerzburg.md` under `europe`. 
+If we browse the files from the Project explorer tab we see that this branch has two new files `README.md` and `wuerzburg.md` under `europe`.
 
 We might later decide we would prefer to have the files associated with each place further grouped in to per country directories.
 
 To make this changes we would create a new directory `germany` in the `europe` directory
 
-![](https://i.imgur.com/Rit1fqm.png)
+![](images/pycharm-git-github-intro/Rit1fqm.png)
 
 We then move the `wuerzburg.md` file in to this new subdirectory by dragging it in the Project explorer.
 
 PyCharm will then display a `Move` dialog. As well as actually moving the files, PyCharm has the useful feature that it can automatically update any references to the files in other files to reflect the updated location. Here the `wuerzburg.md` file is linked to from the `README.md` file in the `europe` directory so if we select `Search for references` and click `Refactor`, PyCharm will automatically update this link for us.
 
-![](https://i.imgur.com/VpJ8cpj.png)
+![](images/pycharm-git-github-intro/VpJ8cpj.png)
 
 ----
 
@@ -341,13 +341,13 @@ PyCharm will then display a `Move` dialog. As well as actually moving the files,
 
 We have now updated the files in our local working copy of the branch but we have not yet *commited* these changes to the local repository. To do this we use the `Commit` tab on left sidebar of the PyCharm interface.
 
-![](https://i.imgur.com/cZtUNJv.png)
+![](images/pycharm-git-github-intro/cZtUNJv.png)
 
 The `Commit` tab shows a tree navigator interface listing two top-level options `Changes` and `Unversioned Files`. We will ignore the latter for now. If we expand the `Changes` entry we will the `europe/README.md` and `europe/wuerzburg.md` files are both listed as having changes.
 
 If we click on the `README.md` entry we are shown a summary of the changes made to this file as a side-by-side `diff` (difference).
 
-![](https://i.imgur.com/7iuKVHm.png)
+![](images/pycharm-git-github-intro/7iuKVHm.png)
 
 We see that the URL for the Würzburg link has been updated to reflect the new location.
 
@@ -355,13 +355,13 @@ To *stage* these changes ready for committing we add them to the commit by toggl
 
 Once we have added the changes to be committed, our final task is to write a short descriptive message for the changes made in the commit in the text field at the bottom of the `Commit` tab.
 
-![](https://i.imgur.com/hAlzzh1.png)
+![](images/pycharm-git-github-intro/hAlzzh1.png)
 
 Once we have entered a commit message we click the `Commit` button in the bottom left to perform the commit.
 
 If we now look at the commit history in the `Git` tab we see the new commit has been added
 
-![](https://i.imgur.com/bfyoqZH.png)
+![](images/pycharm-git-github-intro/bfyoqZH.png)
 
 Importantly there are now separate :label: tags for the local `mmg/wuerzburg-entry` branch and the `mmg/wuerzburg` branch on the remote `origin` repository, with the later still pointing to the previous commit. This is because while we have added this commit to our local branch we have not yet *pushed* this update to the remote repository.
 
@@ -377,7 +377,7 @@ While we want to ultimately push our changes to the remote repository here, a go
 
 In PyCharm we can update our local branch by right clicking on it within the the branch tree navigator column in the Git tab and selecting `Update` from the context menu.
 
-![](https://i.imgur.com/TuTS7pS.png)
+![](images/pycharm-git-github-intro/TuTS7pS.png)
 
 This will pull in any commits from the branch on the remote repository and merge them in to the local branch. If there are commits to be pulled in, in some cases Git can automatically 'rewind' your local commits and reapply them on top of the incoming commits. In other cases there may be conflicts between the commits that need to be resolved.
 
@@ -385,17 +385,17 @@ Here there have been no commits made so no updates occur.
 
 We are now finally ready to *push* our local changes to the remote repository. To do this we again right-click the branch name in the branch tree explorer in the Git tab and select `Push...` from the context menu.
 
-![](https://i.imgur.com/Jgvj3pT.png)
+![](images/pycharm-git-github-intro/Jgvj3pT.png)
 
 A `Push Commits to git-example` dialogue will then appear. This summarises the commits that will be pushed and allows reviewing the changes made to the files. It is a good idea to double-check you have not unintentionally added any changes you did not want to commit at this point as undoing changes that are only present in your local repository is much simpler than doing so once they have been pushed to a remote repository.
 
 
-![](https://i.imgur.com/PRbyNL5.png)
+![](images/pycharm-git-github-intro/PRbyNL5.png)
 
 Once you are happy that you do want to push the commits, clock the `Push` button at the bottom right of the dialogue.
 
 
-![](https://i.imgur.com/LwJzwhz.png)
+![](images/pycharm-git-github-intro/LwJzwhz.png)
 
 As pulling and pushing changes to the current branch is a very common operation, PyCharm provides shortcut icons to update (pull to) and push from the currently checked out branch on the toolbar at the top right of the interface, with the :arrow_lower_left: indicating updating / pulling and the :arrow_upper_right: indicating pushing.
 
@@ -418,11 +418,11 @@ Once a branch has been pushed to the remote repository on GitHub, we can go to t
 
 This is performed using the `Pull Requests` tab accessible from the left sidebar.
 
-![](https://i.imgur.com/122QTzV.png)
+![](images/pycharm-git-github-intro/122QTzV.png)
 
 On first opening the `Pull Requests` tab a list of any open pull requests will be shown along with a search bar that can be used to search within / filter the pull requests. To create a new pull request we click the :heavy_plus_sign: icon on the top toolbar.
 
-![](https://i.imgur.com/FX96Z4W.png)
+![](images/pycharm-git-github-intro/FX96Z4W.png)
 
 A `New Pull Request at ...` dialogue then appears. In the main `Info` tab we can enter a title for the pull request as well as a longer description of the changes made. Ideally the description should both summarise the changes made and the rationale for them, and provide pointers for reviewers of things you think need checking. The pull request opening description can use [GitHub Flavor Markdown](https://docs.github.com/en/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) to add rich formatting, and can also uses [autolinking](https://docs.github.com/en/github/writing-on-github/working-with-advanced-formatting/autolinked-references-and-urls) features to automatically link to related GitHub *issues* or other pull requests, and to tag people with their GitHub username.
 
@@ -434,7 +434,7 @@ Once you are happy with the information entered for the pull request, the `Creat
 
 ----
 
-### Exercise: 
+### Exercise:
 
 
   1. Create a new branch named `<initials>/<place>-entry` where `<initials>` are your initials and `<place>` is the name of place you would like to visit or have visited.
