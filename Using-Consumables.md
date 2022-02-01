@@ -64,24 +64,28 @@ All request for consumables are done using `get_consumables`, which is a method 
 
 ```python
     def get_consumables(self,
-                        item_codes: Union[np.integer, int, list, set, dict],
-                        to_log=True,
-                        return_individual_results=False
+                        item_codes: Optional[Union[np.integer, int, list, set, dict]] = None,
+                        optional_item_codes: Optional[Union[np.integer, int, list, set, dict]] = None,
+                        to_log: Optional[bool] = True,
+                        return_individual_results: Optional[bool] = False
                         ) -> Union[bool, dict]:
 ```
 
 Note that:
 
-* The argument `item_code` can be provided as:
+* The argument `item_codes` [and `optional_item_codes`] can be provided as:
   * an `int`, representing the single `item_code` requested (and for which a quantity of 1 is assumed);
   * a `list` or `set`, representing the collection of `item_code`s that are needed (for each of a which a quantity of 1 is assumed);
   * a `dict` of the form `{<item_code>: <quantity>}`, in which the quantity of each `item_code` is specified;
 
+* The item `optional_item_codes` is optional and can be used to specify items that should be requested (and logged) but which should not affect the summary result for availability/non-availability of all the items requested. This is useful when a large set of items may be used, but the viability of a subsequent operation depends only on a subset.
+
 * The argument `to_log` determines if the request (whatever its outcome) is logged (to `['tlo.methods.healthsystem']['Consumables']`). The defaults to `True` but can over-ridden (e.g. to query availability only).
 
-* The method return either a `bool` [default] (indicating that all the items requested are available) or a `dict` (indicating the availability of each requested `item_code`).
-  * The default is always to return a `bool` but this can be over-ridden with the argument `return_individual_results=True`.
-  * If the a consumable is _not_ available then the HSI must not represent it having an effect. Instead, the effect of an alternative treatment or not treatment must be represented.
+* The method return either a `bool` [default] (indicating that all the (non-optional) items (in `item_codes`) requested are available), or a `dict` (indicating the availability of each requested `item_codes` and `optional_item_codes`).
+  * The default is always to return the summary result (a `bool`) but this can be over-ridden with the argument `return_individual_results=True`.
+ 
+N.B. If the a consumable is _not_ available then the HSI must not represent it having an effect. Instead, the effect of an alternative treatment or not treatment must be represented.
 
 
 Examples:
