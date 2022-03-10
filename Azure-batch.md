@@ -1,4 +1,14 @@
-# Azure batch 
+#  NOTE: THIS PAGE IS OUT-OF-DATE
+
+Please visit [this page](https://github.com/UCL/TLOmodel/blob/master/docs/azure_batch.rst) to setup your environment to use Azure Batch.
+
+
+***
+***
+***
+
+
+### Azure batch 
 
 - services:
 	- azure batch account
@@ -356,3 +366,4 @@ This uses the configuration data in your repository to:
 	- run `tlo create-samples` with the seed and draws
 - each node is assigned a task, or series of tasks (if we want a maximum number of nodes) to run an individual sample by the path to the json file
 - After all tasks are complete, postprocessing task pools/zips the sample json files and output data frames
+***
