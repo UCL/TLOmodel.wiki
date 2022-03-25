@@ -112,7 +112,29 @@ Notes:
 
 ***
 
-### 3) Control behaviour of the `HealthSystem`
+### 3) Over-riding values for availability
+
+At any point from `initialise_simulation` onwards, the probability with which an item is available can be edited using this helper function on the `HealthSystem` module.
+
+```python
+    def override_availability_of_consumables(self, item_codes) -> None:
+         """Over-ride the availability (for all months and all facilities) of certain consumables item_codes.
+         :param item_codes: Dictionary of the form {<item_code>: probability_that_item_is_available}
+         :return: None
+         """
+```
+
+For example:
+```
+self.sim.modules['HealthSystem'].override_availability_of_consumables({item_code: updated_probability_of_being_available.})
+```
+
+Note that this will affect the availability of that consumable at all facilities and for the rest of the simulation (unless the value is over-ridden again).
+
+
+***
+
+### 4) Controlling behaviour of the `HealthSystem`
 
 The following options (passed to the `HealthSystem`) are relevant:
 
