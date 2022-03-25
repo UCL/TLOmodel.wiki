@@ -38,11 +38,11 @@ A common format for the method on the module would be:
 # ... within the module:
 
 def get_item_code(self) --> dict:
-   get_item_code = self.sim.modules['HealthSystem'].get_item_codes_from_package_name
+   _get_item_code = self.sim.modules['HealthSystem'].get_item_codes_from_package_name
    _codes = dict()
-   _codes['treatment_A'] = get_item_code("item_name_for_treatment_A")
-   _codes['treatment_B'] = [get_item_code("item_name_for_treatment_B")] + [get_item_code("item_name_something_else")]
-   _codes['treatment_C'] = get_item_code("item_name_for_treatment_C")
+   _codes['treatment_A'] = _get_item_code("item_name_for_treatment_A")
+   _codes['treatment_B'] = [_get_item_code("item_name_for_treatment_B")] + [_get_item_code("item_name_something_else")]
+   _codes['treatment_C'] = _get_item_code("item_name_for_treatment_C")
    return _codes
 ```
 
