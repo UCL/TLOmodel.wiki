@@ -114,7 +114,7 @@ Notes:
 
 ### 3) Control behaviour of the `HealthSystem`
 
-The following options (parsed to the `HealthSystem`) are relevant:
+The following options (passed to the `HealthSystem`) are relevant:
 
 * `cons_availability`: This can be `none` (no consumable is available) `all` (all consumables are available) or `default`[default] (consumables are available according to a probability specified in a the relevant `ResourceFile`).
 
