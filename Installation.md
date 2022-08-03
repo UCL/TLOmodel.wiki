@@ -62,8 +62,7 @@ then click on the `clone` button ![TLO repo](images/installation/tlo_repo.png)
 - In the dialogue box navigate to `Project: TLOmodel` > `Project Interpreter` 
 ![interpreter](images/installation/interpreter.png)
 - Click on the settings cog on the right and select `Add...`
-- Select `Conda environment` from the left hand panel, and set the Python Version to `3.6`,
-then click `OK`. ![Add conda env](images/installation/add_condaenv.png)
+- Select `Conda environment` from the left hand panel, and set the Python Version to `3.6` (outdated: Version `3.8` should be used, also the print screens are outdated a bit), then click `OK`. ![Add conda env](images/installation/add_condaenv.png)
 - In the Preferences window there will be a green circle button that is highlighted, click it
 to remove the highlighting and then click `Apply` 
 (this will now install packages using pip, not conda). 
