@@ -95,6 +95,8 @@ hitting the enter key after each line.
 - A new configuration will appear ![Empty Pytest config](images/installation/pytest_empty.png)
 - Set the Target input by clicking on the folder icon, and select `TLOmodel` > `tests`, 
 click the `Open` button  ![Test Directory](images/installation/tests_dir.png)
+- Set up default working directory by clicking on the folder icon in the Working directory option,
+and use this to set it to be the base of the TLOmodel directory and click `Apply`
 - The configuration window should now look something like this, click `OK` 
 ![Configured pytest](images/installation/pytest_configured.png)
 - At the top of the screen, there will now be a configuration, you can click on the green arrow to 
@@ -102,7 +104,8 @@ run the tests ![Run pytest](images/installation/run_pytest.png)
 - A new run pane will open up and pytest will run for a fair while, after it completes it will
 say that all of the tests have passed ![pytest running](images/installation/pytest_running.png)
 - You can scroll down the window and the final lines should look something like this 
-![pytest complete](images/installation/pytest_complete.png)
+![pytest complete](
+![pytest_configured](images/installation/pytest_complete.png)
 
 ### 6. If you have not set up git before
 
