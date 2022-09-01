@@ -20,9 +20,10 @@
 * [Using Consumables](https://github.com/UCL/TLOmodel/wiki/Using-Consumables)
 * [In-patient Bed-days](https://github.com/UCL/TLOmodel/wiki/In-patient-Bed-Days)
 
-## Coding Tips
+## Help and Tips
 * [Checking numbers of deaths for calibration](https://github.com/UCL/TLOmodel/wiki/Calibration)
 * [Template for Running Model](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
 * [Template for a standard local model run](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
 * [[Working with Dataframes in Pandas]]
 * [[Cookbook]]
+* [Useful resources for background](https://github.com/UCL/TLOmodel/wiki/Useful-Resources-For-Background)
