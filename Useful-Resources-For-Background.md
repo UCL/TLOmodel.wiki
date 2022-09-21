@@ -1,3 +1,7 @@
+<<<THIS PAGE SHOULD REDIRECT TO THE CORRESPONDING PAGE ON TLOMODEL.ORG>>>
+
+
+
 ## Health-Economics
 
 0.	TLO resources on the [Global Health Economics Network website](https://globalhealtheconomics.tghn.org/training/short-courses/)
