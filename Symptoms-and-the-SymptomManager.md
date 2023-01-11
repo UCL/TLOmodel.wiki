@@ -2,7 +2,7 @@
 
 ## Symptoms
 
-We define a symptom as an instance of a class called `Symptom`. The class holds information about how that symptoms affects healthcare-seeking behaviour. Symptoms must be registered with the `SymptomManager` in the `read_parameters` method of a `Module` subclass.
+We define a symptom as an instance of a class called `Symptom`. The class holds information about how that symptom affects healthcare-seeking behaviour. Symptoms must be registered with the `SymptomManager` in the `read_parameters` method of a `Module` subclass.
 
 ## Spurious symptoms
 
@@ -13,14 +13,14 @@ symptommanager.SymptomManager(resourcefilepath=resourcefilepath, spurious_sympto
 
 ## Registering symptoms in a disease module
 
-1) To use, Symptoms a disease module must declare itself to be a disease module. To do this, in the class definition (near to where the `PARAMETERS` and `PROPERTIES` class attributes are defined) include this line:
+1) To use symptoms, a disease module must declare itself to be a disease module. To do this, in the class definition (near to where the `PARAMETERS` and `PROPERTIES` class attributes are defined) include this line:
 ```Python
 METADATA = {Metadata.DISEASE_MODULE}
 ```
 
-2) In the `read_parameters` method of the module, add (an adaptation of) the following:
+2) Then the symptoms must be created and registered. In the `read_parameters` method of the module, add (an adaptation of) the following:
 ```Python
-        # Register symptoms that this module will use:
+        # Create and register symptoms that this module will use:
         self.sim.modules['SymptomManager'].register_symptom(
                 Symptom(
                     name='inappropriate_jokes',           # <-- the name of the symptom
@@ -41,14 +41,13 @@ METADATA = {Metadata.DISEASE_MODULE}
 ```
 
 When defining a `Symptom` remember:
-* The "odds_ratio" parameter is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
-* The "prob_seeks_emergency_appt" parameter is giving information about the probability that the care that is sought (if care is sought) is emergency care [care is sought immediately and at a level '1b' facility (`HSI_GenericEmergencyFirstApptAtFacilityLevel1`)] or not [care is sought after a short delay at a level '0' facility (`HSI_GenericFirstApptAtFacilityLevel0`)]
+* The "odds_ratio" parameter is giving information about the tendency of a person with this symptom onset to seek care in comparison to the 'average symptom'. (Other characteristics of the person also influence this: see the `HealthSeekingBehaviour` module.)
+* The "prob_seeks_emergency_appt" parameter is giving information about the probability that the care that is sought (if care is sought) is emergency care [care is sought immediately and at a level '1b' facility (`HSI_GenericEmergencyFirstApptAtFacilityLevel1`)] rather than [care is sought after a short delay at a level '0' facility (`HSI_GenericFirstApptAtFacilityLevel0`)]
 * The "classical" emergency symptom (which certainly causes emergency care seeking upon onset) can be created even more simply using:
 ```python
 Symptom.emergency('leg_has_completely_fallen_off'),  # <-- emergency care seeking for all, or ....
 Symptom.emergency('leg_has_completely_fallen_off', which='adults'),   # <--- ... just among those aged 15+ years
-Symptom.emergency('leg_has_completely_fallen_off', which='children),  # <--- ... just among those aged <15 years.
-
+Symptom.emergency('leg_has_completely_fallen_off', which='children'),  # <--- ... just among those aged <15 years.
 ```
 
 
