@@ -13,9 +13,12 @@ symptommanager.SymptomManager(resourcefilepath=resourcefilepath, spurious_sympto
 
 ## Registering symptoms in a disease module
 
-Each disease module must declare itself to be a disease module and register all the required symptoms.
+1) To use, Symptoms a disease module must declare itself to be a disease module. To do this, in the class definition (near to where the `PARAMETERS` and `PROPERTIES` class attributes are defined) include this line:
+```Python
+METADATA = {Metadata.DISEASE_MODULE}
+```
 
-1) In the `read_parameters` method of the module, add (an adaptation of) the following:
+2) In the `read_parameters` method of the module, add (an adaptation of) the following:
 ```Python
         # Register symptoms that this module will use:
         self.sim.modules['SymptomManager'].register_symptom(
@@ -26,27 +29,34 @@ Each disease module must declare itself to be a disease module and register all 
                     name='craving_sandwiches',
                     odds_ratio_health_seeking_in_children=1.5, # <-- specify if this symptom increases the likelihood of seeking care (in comparison to that of the 'average' symptom)
                     odds_ratio_health_seeking_in_adults=3.0
-                )
+                ),
                 Symptom(
-                    name='leg_has_fallen_off',           # <-- declare an emergency symptom like this:
-                    emergency_in_adults=True,
-                    emergency_in_children=True
+                    name='leg_has_not_quite_yet_fallen_off',           
+                    odds_ratio_health_seeking_in_adults=2.0,
+                    odds_ratio_health_seeking_in_children=2.0,
+                    prob_seeks_emergency_appt_in_adults=0.25,   # <--- includes these parameters to allow for some chance of emergency healthcare seeking.
+                    prob_seeks_emergency_appt_in_children=0.75,
                 )
         )
 ```
 
-2) If present remove the `SYMPTOMS = {}` declaration (an older now deprecated method of declaring symptoms)
+When defining a `Symptom` remember:
+* The "odds_ratio" parameter is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
+* The "prob_seeks_emergency_appt" parameter is giving information about the probability that the care that is sought (if care is sought) is emergency care [care is sought immediately and at a level '1b' facility (`HSI_GenericEmergencyFirstApptAtFacilityLevel1`)] or not [care is sought after a short delay at a level '0' facility (`HSI_GenericFirstApptAtFacilityLevel0`)]
+* The "classical" emergency symptom (which certainly causes emergency care seeking upon onset) can be created even more simply using:
+```python
+Symptom.emergency('leg_has_completely_fallen_off'),  # <-- emergency care seeking for all, or ....
+Symptom.emergency('leg_has_completely_fallen_off', which='adults'),   # <--- ... just among those aged 15+ years
+Symptom.emergency('leg_has_completely_fallen_off', which='children),  # <--- ... just among those aged <15 years.
 
-3) There is no need to identify 'emergency symptoms' with the prefix `em_`. Symptoms can instead be indicated as emergencies by setting the `emergency_in_adults` and `emergency_in_children` arguments in the `Symptom` class initialiser.
-
-4) There should be no need to edit `healthseekingbehaviour.py`: the influence of a symptom registered in this way on healthcare seeking behaviour is handled automatically.
-
-5) In the class definition (near to where the `PARAMETERS` and `PROPERTIES` class attributes are defined) include this line:
-```Python
-METADATA = {Metadata.DISEASE_MODULE}
 ```
 
-NB. The odds-ratio is giving information about the tendency to seek care in comparison to the 'average symptom', for someone with a particular set of demographic characteristics: the information about this is specified in the `HealthSeekingBehaviour` module.
+
+N.B. There should be no need to edit `healthseekingbehaviour.py`: the influence of a symptom registered in this way on healthcare seeking behaviour is handled automatically.
+
+
+
+
 
 ## Using `SymptomManager` in a disease module
 
