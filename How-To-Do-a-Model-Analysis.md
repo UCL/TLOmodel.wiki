@@ -69,15 +69,19 @@ OR on Azure using:
 
 ### STEP THREE: CHECK STATUS AND PICK-UP RESULTS
 
+For now, we can use this run_id: `scenario_impact_of_consumables_availability-2023-01-12T131247Z`, which was run by Tim (tbh03@ic.ac.uk), so we retrieve using:
+```tlo batch-download --user tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z```
+
 
 ### STEP FOUR: DO AN ANALYSIS
 
 The code opens the results and produces an informative plot of a key statistic of the model results.
 
-```python
+```
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from tlo.analysis.utils import (
@@ -150,9 +154,104 @@ deaths_summarized.plot.bar(ax=ax)
 ax.set_ylabel('Total number of deaths')
 fig.tight_layout()
 fig.show()
-fig.close()
+
+
+
+
+# Include the confidence intervals for variability across the runs:
+
+deaths_summarized_with_ci = summarize(deaths_extracted)  # <-- don't use "mean_only" this time
+
+fig, ax = plt.subplots()
+
+for i, _p, in enumerate(param_strings):
+    central_val = deaths_summarized_with_ci[(i, 'mean')].values
+    lower_val = deaths_summarized_with_ci[(i, 'lower')].values
+    upper_val = deaths_summarized_with_ci[(i, 'upper')].values
+
+    ax.bar(i, central_val, label=_p, alpha=0.5)
+    ax.plot((i, i), (lower_val, upper_val), color='black', label="_")
+    ax.set_ylabel('Total number of deaths')
+ax.legend()
+ax.set_xticks([])
+fig.tight_layout()
+fig.show()
+
+
+# Compute the difference between the deaths in the two runs
+deaths_difference_by_run = [
+    deaths_extracted[0][_run]['Total'] - deaths_extracted[1][_run]['Total']
+    for _run in range(info['runs_per_draw'])
+]
+
+mean_deaths_difference = np.mean(deaths_difference_by_run)
+
+
+
+# Now look at things in more detail with an age/time breakdown:
+
+def _extract_deaths_by_age_group(_df: pd.DataFrame) -> pd.Series:
+    """Constructs a pd.Series with index age-range/time-period and value of the number of deaths from the `death`
+    dataframe logged in `tlo.methods.demography`."""
+
+    _, agegrplookup = make_age_grp_lookup()
+    _, calperiodlookup = make_calendar_period_lookup()
+
+    _df['Age_Grp'] = _df['age'].map(agegrplookup).astype(make_age_grp_types())
+    _df = _df.rename(columns={'sex': 'Sex'})
+
+    return _df.groupby(['Age_Grp'])['person_id'].count()
+
+
+deaths_summarized_by_age = summarize(
+    extract_results(
+        results_folder,
+        module="tlo.methods.demography",
+        key="death",
+        custom_generate_series=_extract_deaths_by_age_group,
+        do_scaling=True
+    ),
+)
+
+# Compute the difference for each age-group between the two runs
+
+fig, ax = plt.subplots()
+colors = ['red', 'blue']
+for i, _p, _color in zip(range(len(param_strings)), param_strings, colors):
+    central_val = deaths_summarized_by_age[(i, 'mean')].values
+    lower_val = deaths_summarized_by_age[(i, 'lower')].values
+    upper_val = deaths_summarized_by_age[(i, 'upper')].values
+
+    ax.plot(
+        deaths_summarized_by_age.index, central_val,
+        color=_color,
+        label=_p
+    )
+    ax.fill_between(
+        deaths_summarized_by_age.index, lower_val, upper_val,
+        alpha=0.5,
+        color=_color,
+        label='_'
+    )
+ax.set_xticklabels(labels=deaths_summarized_by_age.index, rotation=90)
+ax.set_xlabel('Age-Group')
+ax.set_ylabel('Total deaths')
+ax.legend()
+fig.tight_layout()
+fig.show()
 
 ```
+
+
+# Directory of Useful Utility Functions (in analysis.utils)
+* extract_params
+* extract_results
+* summarise
+* compute_mean_across_runs
+* plot_stacked_bar_chart
+* get_grid
+
+
 
 # Extensions
 
@@ -160,7 +259,9 @@ The above describes a very basic work flow. Here are some other things that you 
 
 ## Create a grid of parameters to explore
 
-## ...
+## Nicer plots
+(good intro reference to matplotlib?)
+
 
 
 
