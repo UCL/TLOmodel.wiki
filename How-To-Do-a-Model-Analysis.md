@@ -77,7 +77,7 @@ For now, we can use this run_id: `scenario_impact_of_consumables_availability-20
 
 The code opens the results and produces an informative plot of a key statistic of the model results.
 
-```
+```python
 from pathlib import Path
 
 import matplotlib.pyplot as plt
