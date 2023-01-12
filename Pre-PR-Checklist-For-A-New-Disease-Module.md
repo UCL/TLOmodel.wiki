@@ -2,7 +2,7 @@
 
 NB. If you are not ready to complete all these steps and want help and advice: submit a _Draft Pull Request_
 
-1. Check that all the usual [coding conventions](https://github.com/UCL/TLOmodel/wiki/Notes-on-Conventions-Used-in-Design-of-Disease-Modules) have been used for file names and location of files.
+1. Check that all the usual [coding conventions](https://github.com/UCL/TLOmodel/wiki/Coding-Conventions) have been used for file names and location of files.
 
 2. Check that extensive comments are made throughout - including:
     * docstring at the top of each module file
