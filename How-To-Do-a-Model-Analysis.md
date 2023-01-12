@@ -63,7 +63,8 @@ LOCALLY using:
 
 OR on Azure using:
 
-```tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
+* Committing changes and pushing to GitHub
+* Running: ```tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
 
 
 ### STEP THREE: CHECK STATUS AND PICK-UP RESULTS
