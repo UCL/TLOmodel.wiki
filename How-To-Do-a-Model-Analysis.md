@@ -1,14 +1,10 @@
 # Introduction
-This document explains how to do a model analysis, from the conception of the model "experiment" to run to the presentation of those results in a graph.
+This document explains how to do a simple model analysis, beginning with thinking of a model "experiment" and ending with the presentation of results in a graph.
 
 # Pre-Requisites
 Your system is set-up correctly if you can achieve the following two things:
 * Run all tests from the tip of branch `master` without errors. (If this not achieved, go back to [Installation](https://github.com/UCL/TLOmodel/wiki/Installation)).
 * At the command line run `tlo batch-list`. (You should see a list of jobs. If not, go back to [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html)).
-
-# References
-* The class used used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
-* The documentation for the command line interface tool is here: (?????) 
 
 # An Example Model Analysis
 
@@ -62,20 +58,21 @@ class ImpactOfConsumablesAvailability(BaseScenario):
 ### STEP TWO: Run the Scenario
 We can run this....
 
-LOCALLY using:
+* LOCALLY using:
 
-```tlo scenario-run src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
+  ```tlo scenario-run src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
 
-OR on Azure using:
+* OR on Azure using:
 
-* Committing changes and pushing to GitHub
-* Running: ```tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
+  * Committing changes and pushing to GitHub 
+
+  * Running: ```tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
 
 
 ### STEP THREE: CHECK STATUS AND PICK-UP RESULTS
 
 For now, we can use this run_id: `scenario_impact_of_consumables_availability-2023-01-12T131247Z`, which was run by Tim (tbh03@ic.ac.uk), so we retrieve using:
-```tlo batch-download --user tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z```
+```tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z```
 
 
 ### STEP FOUR: DO AN ANALYSIS
@@ -269,7 +266,10 @@ The above describes a very basic work flow. Here are some other things that you 
 
 
 
+# References
 
+* The class used used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
+* The documentation for the command line interface tool is here: (?????) 
 
 
 
