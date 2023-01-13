@@ -13,7 +13,12 @@ Your system is set-up correctly if you can achieve the following two things:
 # An Example Model Analysis
 
 ## Motivation
-Say we wish to understand how much les jelpconsumables being unavailable reduces health in the population. We could examine this in the model by running the model under three different scenarios:
+Say we wish to understand how much health is lost in the population through some consumables being unavailable. We could examine this in the model by running the model under three different scenarios:
+
+* A Scenario which mimics the real-world situation (where some consumables are sometimes not available)
+* A "Counterfactual" Scenario, in which all consumables are always available.
+
+The difference in the health outcomes in the model between these two scenarios will be an estimate of the effect of consumables sometimes not being available.
 
 ## Code
 The example code is given below and is also found on the branch `hallett/example-analysis` in `src/script/example_analysis/`.
