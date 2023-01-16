@@ -9,7 +9,7 @@ Your system is set-up correctly if you can achieve the following two things:
 # An Example Model Analysis
 
 ## Motivation
-Say we wish to understand how much health is lost in the population through some consumables being unavailable. We could examine this in the model by running the model under three different scenarios:
+Say we wish to understand how much health is lost in the population through some consumables being unavailable. We could examine this in the model by running the model under two different scenarios:
 
 * A Scenario which mimics the real-world situation (where some consumables are sometimes not available)
 * A "Counterfactual" Scenario, in which all consumables are always available.
