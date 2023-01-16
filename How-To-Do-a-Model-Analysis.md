@@ -1,25 +1,30 @@
-# Introduction
-This document explains how to do a simple model analysis, beginning with thinking of a model "experiment" and ending with the presentation of results in a graph.
+## Introduction
+This document explains how to do a simple model analysis, beginning with thinking of a model "experiment" and ending with the presentation of results as a plot.
 
-# Pre-Requisites
+## Pre-requisites
+
 Your system is set-up correctly if you can achieve the following two things:
-* Run all tests from the tip of branch `master` without errors. (If this not achieved, go back to [Installation](https://github.com/UCL/TLOmodel/wiki/Installation)).
-* At the command line run `tlo batch-list`. (You should see a list of jobs. If not, go back to [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html)).
 
-# An Example Model Analysis
+* Run all tests from the tip of branch `master` without errors. If this not achieved, make sure you have run through all the steps on the [Installation](https://github.com/UCL/TLOmodel/wiki/Installation) page.
+* At the command line run `tlo batch-list`. You should see a list of jobs. If not, make sure you have run all the steps on the [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html) page.
 
-## Motivation
-Say we wish to understand how much health is lost in the population through some consumables being unavailable. We could examine this in the model by running the model under two different scenarios:
+## An example model analysis
 
-* A Scenario which mimics the real-world situation (where some consumables are sometimes not available)
-* A "Counterfactual" Scenario, in which all consumables are always available.
+### Motivation
+
+Say we wish to understand the loss in health outcomes in a population through some consumables being unavailable. We could examine this in the model by running the model under two different settings:
+
+* A setting which mimics the real-world situation where some consumables are sometimes not available.
+* A counterfactual setting in which all consumables are always available.
 
 The difference in the health outcomes in the model between these two scenarios will be an estimate of the effect of consumables sometimes not being available.
 
-## Code
-The example code is given below and is also found on the branch `hallett/example-analysis` in `src/script/example_analysis/`.
+### Code
 
-### STEP ONE: Designing The Scenario
+The example code is given below and is also found on the branch [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) in [`src/script/example_analysis/scenario_impact_of_consumables_availability.py`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/scenario_impact_of_consumables_availability.py).
+
+#### Step 1: Create a scenario file
+
 The following is how we define a `Scenario` for the analysis described above.
 
 ```python
@@ -55,29 +60,70 @@ class ImpactOfConsumablesAvailability(BaseScenario):
         }
 ```
 
-### STEP TWO: Run the Scenario
-We can run this....
+#### Step 2: Run the scenario
 
-* LOCALLY using:
+We can run the scenario file we just created either
 
-  ```tlo scenario-run src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
+* locally by running
 
-* OR on Azure using:
+  ```sh
+  tlo scenario-run src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
+  ```
 
-  * Committing changes and pushing to GitHub 
+* or on as a batch job on Azure by
 
-  * Running: ```tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py```
+  * committing the scenario file to a branch and pushing to GitHub 
 
+  * and then running
+    ```sh
+    tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
+    ```
 
-### STEP THREE: CHECK STATUS AND PICK-UP RESULTS
+#### Step 3: check job status 
 
-For now, we can use this run_id: `scenario_impact_of_consumables_availability-2023-01-12T131247Z`, which was run by Tim (tbh03@ic.ac.uk), so we retrieve using:
-```tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z```
+When running scenarios on Azure we can see a list of currently running (active) jobs by running
 
+```sh
+tlo batch-list --active
+```
 
-### STEP FOUR: DO AN ANALYSIS
+To instead show a list of recently completed jobs instead run
 
-The code opens the results and produces an informative plot of a key statistic of the model results.
+```sh
+tlo batch-list --completed
+```
+
+For a job identifier `{job-id}` (which have the general format `{stem_of_scenario_filename}-{timestamp}`) we can get more details about the progress of the job's tasks by running
+
+```sh
+tlo batch-job --tasks {job-id}
+```
+
+#### Step 4: download results
+
+Once a job has completed we can download the scenario outputs by running
+
+```sh
+tlo batch-download {job-id}
+```
+
+where `{job-id}` is the relevant identifier for the job. By default this command will look for jobs run under the username specified in your `tlo.conf` configuration file. To instead download results from a job run by a different user we can instead run 
+
+```sh
+tlo batch-download --username {username} {job-id}
+```
+
+where `{username}` is the relevant user name (typically an email) and `{job-id}` is the job identifier as previously.
+
+As a job submitted with the above scenario file will take a will to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. We can retrieve the results of this job by running:
+
+```sh
+tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z
+```
+
+#### Step 5: write an analysis script
+
+The following script opens the scenario results and produces an informative plot of a key summary statistic of the simulation output.
 
 ```python
 from pathlib import Path
@@ -158,8 +204,6 @@ fig.tight_layout()
 fig.show()
 
 
-
-
 # Include the confidence intervals for variability across the runs:
 
 deaths_summarized_with_ci = summarize(deaths_extracted)  # <-- don't use "mean_only" this time
@@ -187,7 +231,6 @@ deaths_difference_by_run = [
 ]
 
 mean_deaths_difference = np.mean(deaths_difference_by_run)
-
 
 
 # Now look at things in more detail with an age/time breakdown:
@@ -244,18 +287,22 @@ fig.show()
 
 ```
 
+#### Step 6: run the analysis
 
-# Directory of Useful Utility Functions (in analysis.utils)
-* extract_params
-* extract_results
-* summarise
-* compute_mean_across_runs
-* plot_stacked_bar_chart
-* get_grid
+...
 
+## Useful utility functions 
 
+The following functions in the `tlo.analysis.utils` modules can be useful for helping with analysing the output from a scenario run
 
-# Extensions
+* `extract_params`
+* `extract_results`
+* `summarise`
+* `compute_mean_across_runs`
+* `plot_stacked_bar_chart`
+* `get_grid`
+
+## Extensions
 
 The above describes a very basic work flow. Here are some other things that you can do.
 
@@ -264,9 +311,7 @@ The above describes a very basic work flow. Here are some other things that you 
 ## Nicer plots
 (good intro reference to matplotlib?)
 
-
-
-# References
+## References
 
 * The class used used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
 * The documentation for the command line interface tool is here: (?????) 
