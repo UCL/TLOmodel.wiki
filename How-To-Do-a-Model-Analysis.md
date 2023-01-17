@@ -8,6 +8,61 @@ Your system is set-up correctly if you can achieve the following two things:
 * Run all tests from the tip of branch `master` without errors. If this not achieved, make sure you have run through all the steps on the [Installation](https://github.com/UCL/TLOmodel/wiki/Installation) page.
 * At the command line run `tlo batch-list`. You should see a list of jobs. If not, make sure you have run all the steps on the [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html) page.
 
+## Overview of TLO simulation structure
+
+```mermaid
+erDiagram
+    Simulation ||--|{ Module : contains
+    Module ||--|{ Parameter : contains
+    Module ||--|{ Property : contains
+    Simulation {
+        int seed
+        Date date
+        Date end_date
+        int initial_pop_size
+        dict log_config
+        EventQueue event_queue
+        Population population
+    }
+    Module {
+        str name
+        RandomState rng
+    }
+    Parameter {
+        Type type
+        str description
+    }
+    Property {
+        Type type
+        str description
+    }
+```
+
+## Scenarios, draws and samples
+
+```mermaid
+erDiagram
+    Scenario ||--|{ Draw : contains
+    Draw ||--|{ Sample: contains
+    Scenario {
+        int seed
+        Date start_date
+        Date end_date
+        int pop_size
+        dict log_configuration
+        list modules
+    }
+    Draw {
+        int draw_number
+        int draw_seed
+        dict parameters
+    }
+    Sample {
+        int sample_number
+        int simulation_seed
+    }
+```
+
 ## An example model analysis
 
 ### Motivation
