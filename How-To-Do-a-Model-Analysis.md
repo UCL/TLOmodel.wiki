@@ -162,7 +162,7 @@ Once a job has completed we can download the scenario outputs by running
 tlo batch-download {job-id}
 ```
 
-where `{job-id}` is the relevant identifier for the job. By default this command will look for jobs run under the username specified in your `tlo.conf` configuration file. To instead download results from a job run by a different user we can instead run 
+where `{job-id}` is the relevant identifier for the job. By default this command will look for jobs run under the username specified in your `tlo.conf` configuration file. To download the results from a job run by a different user we can instead run 
 
 ```sh
 tlo batch-download --username {username} {job-id}
