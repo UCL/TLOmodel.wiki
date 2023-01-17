@@ -170,7 +170,7 @@ tlo batch-download --username {username} {job-id}
 
 where `{username}` is the relevant user name (typically an email) and `{job-id}` is the job identifier as previously.
 
-As a job submitted with the above scenario file will take a will to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. We can retrieve the results of this job by running:
+As a job submitted with the above scenario file will take a while to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. We can retrieve the results of this job by running:
 
 ```sh
 tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z
