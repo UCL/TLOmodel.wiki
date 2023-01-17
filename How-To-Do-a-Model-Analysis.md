@@ -142,7 +142,7 @@ When running scenarios on Azure we can see a list of currently running (active) 
 tlo batch-list --active
 ```
 
-To instead show a list of recently completed jobs instead run
+To show a list of recently completed jobs instead run
 
 ```sh
 tlo batch-list --completed
