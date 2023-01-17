@@ -63,6 +63,12 @@ erDiagram
     }
 ```
 
+## Azure Batch
+
+[Azure Batch](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) is a service offered as part of the Microsoft Azure cloud platform for running batches of jobs in parallel on a pool of compute nodes.
+
+The `TLOmodel` package contains a command line interface (CLI) tool `tlo` for submitting jobs corresponding to the runs (samples) of a particular `Scenario` to Azure Batch, checking the status of jobs running on Azure Batch and retrieving the results of completed jobs.
+
 ## An example model analysis
 
 ### Motivation
