@@ -357,11 +357,17 @@ fig.show()
 The following functions in the `tlo.analysis.utils` modules can be useful for helping with analysing the output from a scenario run
 
 * `extract_params`
+> Gets the overridden parameters from scenario runs in the form of a dataframe summarizing the parameters that change across the draws. 
 * `extract_results`
+> Unpacks the results of the successful runs in the form of a dataframe with the column multi-index for the draw/run.  
 * `summarise`
+>Computes summary statistics. Finds mean value and 95% interval across the runs for each draw.
 * `compute_mean_across_runs`
+>Computes the mean across scenario runs of a dictionary of counters keyed by draw and run.
 * `plot_stacked_bar_chart`
+>Plots a stacked bar chart using count data binned over two levels of grouping.  
 * `get_grid`
+>Creates the arrays needed to plot a heatmap, returns grid as a dictionary.
 
 ## Extensions
 
