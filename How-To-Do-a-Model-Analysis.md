@@ -100,23 +100,45 @@ The difference in the health outcomes in the model between these two scenarios w
 
 ### Code
 
-The example code is given below and is also found on the branch [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) in [`src/script/example_analysis/scenario_impact_of_consumables_availability.py`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/scenario_impact_of_consumables_availability.py).
+The example code is given below and is also found on the branch [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) in [`src/scripts/analysis_example/`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/).
 
 #### Step 1: Create a scenario file
 
-The following is how we define a `Scenario` for the analysis described above.
+The following breaks down how we define a `Scenario` programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
+
+```python
+from tlo import Date, DateOffset, logging
+from tlo.methods.fullmodel import fullmodel
+from tlo.scenario import BaseScenario
+```
+
+We first import the names of objects we need to use from other Python modules (libraries). Here we import various names from the `tlo` package which contains the `TLOModel` code -
+
+  * `Date` - a type for representing dates in the simulation.
+  * `DateOffset` - a type for representing offsets (differences) between dates in the simulation.
+  * `logging` - a module which defines the types and functions for logging simulation output.
+  * `fullmodel` - a function which returns a list of all `Module` instances that should be registered in a run of the full model.
+  * `BaseScenario` - an abstract type that custom `Scenario` classes should inherit from that implements some shared functionality.
+
 
 ```python
 class ImpactOfConsumablesAvailability(BaseScenario):
+```
+
+We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAvailability` - the name we use for the scenario class should be descriptive of what the scenario is meant to help analyse.
+
+```python
     def __init__(self):
         super().__init__()
         self.seed = 0
         self.start_date = Date(2010, 1, 1)
-        self.end_date = self.start_date + pd.DateOffset(years=5)
+        self.end_date = self.start_date + DateOffset(years=5)
         self.pop_size = 10_000 
         self.number_of_draws = 2
         self.runs_per_draw = 2
+```
 
+```python
     def log_configuration(self):
         return {
             'filename': 'impact_of_consumables_availability',
@@ -127,10 +149,14 @@ class ImpactOfConsumablesAvailability(BaseScenario):
                 'tlo.methods.healthburden': logging.INFO,
             }
         }
+```
 
+```python
     def modules(self):
         return fullmodel(resourcefilepath=self.resources)
+```
 
+```python
     def draw_parameters(self, draw_number, rng):
         return {
             'HealthSystem': {
