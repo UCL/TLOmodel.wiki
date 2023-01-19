@@ -8,21 +8,32 @@ Your system is set-up correctly if you can achieve the following two things:
 * Run all tests from the tip of branch `master` without errors. If this not achieved, make sure you have run through all the steps on the [Installation](https://github.com/UCL/TLOmodel/wiki/Installation) page.
 * At the command line run `tlo batch-list`. You should see a list of jobs. If not, make sure you have run all the steps on the [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html) page.
 
-## Overview of TLO simulation structure
+## Overview of TLOModel simulation structure
+
+For the purposes of running a model analysis we need to understand a few key points about how simulation are structured.
 
 ```mermaid
 erDiagram
-    Simulation ||--|{ Module : contains
-    Module ||--|{ Parameter : contains
-    Module ||--|{ Property : contains
+    Simulation ||--|{ Module : registers
+    Module ||--|{ Event: schedules
+    Module ||--|{ Parameter : defines
+    Module ||--|{ Property : defines
+    EventQueue ||--|{ Event: prioritizes
+    Event }|--|| Population: updates
+    Simulation ||--|| Population: contains
+    Population ||--|{ Property: contains
+    Simulation ||--|| EventQueue: controls
+
     Simulation {
         int seed
         Date date
         Date end_date
-        int initial_pop_size
         dict log_config
         EventQueue event_queue
-        Population population
+
+    }
+    Population {
+        int initial_pop_size
     }
     Module {
         str name
@@ -36,9 +47,15 @@ erDiagram
         Type type
         str description
     }
+    Event {
+       Date date
+       Priority priority
+    }
 ```
 
 ## Scenarios, draws and samples
+
+While we can interact directly with `Simulation` objects, typically we instead create a `Scenario` which encapsulates the set up of a simulation, one or more sets of parameters to run the simulation with corresponding to different settings of interest and the possibility of running multiple instances for each set of parameters to capture statistical variability.
 
 ```mermaid
 erDiagram
