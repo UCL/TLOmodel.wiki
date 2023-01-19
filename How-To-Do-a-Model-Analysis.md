@@ -8,9 +8,9 @@ Your system is set-up correctly if you can achieve the following two things:
 * Run all tests from the tip of branch `master` without errors. If this not achieved, make sure you have run through all the steps on the [Installation](https://github.com/UCL/TLOmodel/wiki/Installation) page.
 * At the command line run `tlo batch-list`. You should see a list of jobs. If not, make sure you have run all the steps on the [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html) page.
 
-## Overview of TLOModel simulation structure
+## Overview of `TLOModel` simulation structure
 
-For the purposes of running a model analysis we need to understand a few key points about how simulation are structured.
+A high level description of the key object types in `TLOModel` and how they relate to each other is given in the below _entity relationship diagram_
 
 ```mermaid
 erDiagram
@@ -23,17 +23,20 @@ erDiagram
     Simulation ||--|| Population: contains
     Population ||--|{ Property: contains
     Simulation ||--|| EventQueue: controls
+```
 
+For the purposes of running a model analysis the three key object types we need to know about are the simulation, modules and parameters
+
+```mermaid
+erDiagram
+    Simulation ||--|{ Module : registers
+    Module ||--|{ Parameter : defines
     Simulation {
         int seed
+        int initial_pop_size
         Date date
         Date end_date
-        dict log_config
-        EventQueue event_queue
-
-    }
-    Population {
-        int initial_pop_size
+        dict log_config 
     }
     Module {
         str name
@@ -43,19 +46,11 @@ erDiagram
         Type type
         str description
     }
-    Property {
-        Type type
-        str description
-    }
-    Event {
-       Date date
-       Priority priority
-    }
 ```
 
 ## Scenarios, draws and samples
 
-While we can interact directly with `Simulation` objects, typically we instead create a `Scenario` which encapsulates the set up of a simulation, one or more sets of parameters to run the simulation with corresponding to different settings of interest and the possibility of running multiple instances for each set of parameters to capture statistical variability.
+While we can interact directly with `Simulation` objects, typically we instead create a `Scenario` which encapsulates multiple simulation runs across one or more sets of parameters corresponding to different settings of interest. By running simulations multiple times for each set of parameters we can capture statistical variability in the simulation outcomes due to the randomness that enters the simulation from drawing from (pseudo-)random number generators.
 
 ```mermaid
 erDiagram
@@ -79,6 +74,12 @@ erDiagram
         int simulation_seed
     }
 ```
+
+The top-level `Scenario` object controls the global set up of the simulations - for example the simulation start and end dates, initial population size, set of modules to register and configuration for the loggers used to record the simulation output.
+
+A `Scenario` will constitute one or more _draws_, with each draw corresponding to a specific set of model parameters (associated with each module) to run simulations for. Each module sets default values for the parameters it defines (often by reading in values from external resource files), with each draw defining _overrides_ to these default values (with any parameters not specified left as their default values).
+
+Each draw itself is associated with one or more _samples_ or _runs_ corresponding to running the simulation with the parameters for a particular draw with a specific seed for the random number generators used in the simulation. By having each run use a different random seed, we sample from the distribution of simulation outcomes / outputs given a set of parameter values.
 
 ## Azure Batch
 
