@@ -102,6 +102,18 @@ The difference in the health outcomes in the model between these two scenarios w
 
 The example code is given below and is also found on the branch [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) in [`src/scripts/analysis_example/`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/).
 
+#### Step 0: Create a new Git branch
+
+```mermaid
+%%{init: { 'gitGraph': { 'mainBranchName': 'master'}} }%%
+gitGraph
+  commit
+  commit
+  branch user/example-analysis
+  checkout user/example-analysis
+  commit
+```
+
 #### Step 1: Create a scenario file
 
 The following breaks down how we define a `Scenario` programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
