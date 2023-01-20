@@ -406,13 +406,11 @@ fig.show()
 
 #### Step 6: run the analysis
 
-after downloading the results, one way of running the analysis script is by switching to the [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) branch with Git: 
+After downloading the results, one way of running the analysis script is by switching to the [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) branch with Git: 
 
 ```git switch hallett/example-analysis```
 
-and running the script through the terminal on PyCharm: 
-
-```python src/scripts/analysis_example/analysis_impact_of_consumables_availability.py```
+and running the script through the terminal or by adding a run configuration on PyCharm. 
 
 
 ## Useful utility functions 
