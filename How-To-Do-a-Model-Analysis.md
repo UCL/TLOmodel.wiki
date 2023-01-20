@@ -412,18 +412,12 @@ fig.show()
 
 The following functions in the `tlo.analysis.utils` modules can be useful for helping with analysing the output from a scenario run
 
-* `extract_params`
-> Gets the overridden parameters from scenario runs in the form of a dataframe summarizing the parameters that change across the draws. 
-* `extract_results`
-> Unpacks the results of the successful runs in the form of a dataframe with the column multi-index for the draw/run.  
-* `summarize`
->Computes summary statistics. Finds mean value and 95% interval across the runs for each draw.
-* `compute_mean_across_runs`
->Computes the mean across scenario runs of a dictionary of counters keyed by draw and run.
-* `plot_stacked_bar_chart`
->Plots a stacked bar chart using count data binned over two levels of grouping.  
-* `get_grid`
->Creates the arrays needed to plot a heatmap, returns grid as a dictionary.
+* `extract_params` - gets the overridden parameters from scenario runs in the form of a dataframe summarizing the parameters that change across the draws. 
+* `extract_results` - unpacks the results of the successful runs in the form of a dataframe with the column multi-index for the draw/run.  
+* `summarize`- computes summary statistics. Finds mean value and 95% interval across the runs for each draw.
+* `compute_mean_across_runs` - computes the mean across scenario runs of a dictionary of counters keyed by draw and run.
+* `plot_stacked_bar_chart` - plots a stacked bar chart using count data binned over two levels of grouping.  
+* `get_grid`- creates the arrays needed to plot a heatmap, returns grid as a dictionary.
 
 ## Extensions
 
@@ -436,7 +430,7 @@ The above describes a very basic work flow. Here are some other things that you 
 
 ## References
 
-* The class used used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
+* The class used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
 * The documentation for the command line interface tool is here: (?????) 
 
 
