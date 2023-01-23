@@ -532,7 +532,8 @@ The above describes a very basic work flow. Here are some other things that you 
 ## Create a grid of parameters to explore
 
 ## Nicer plots
-(good intro reference to matplotlib?)
+
+A breadth of information including tutorials for beginner, intermediate and advanced levels can be found at [matplotlib.org](https://matplotlib.org/stable/tutorials/introductory/index.html)
 
 ## References
 
