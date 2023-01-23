@@ -580,7 +580,7 @@ A breadth of information including tutorials for beginner, intermediate and adva
 ## References
 
 * The class used to define the experiment is documented here: [Scenario](https://www.tlomodel.org/reference/tlo.scenario.html).
-* The documentation for the command line interface tool is here: (?????) 
+* The documentation for the command line interface tool is here: [Interacting with Azure Batch](https://www.tlomodel.org/azure_batch.html#interacting-with-azure-batch) 
 
 
 
