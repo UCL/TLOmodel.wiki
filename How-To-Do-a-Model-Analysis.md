@@ -567,7 +567,7 @@ def draw_parameters(self, draw_number, rng):
     grid = self.make_grid({'p_infection_set': np.linspace(0, 1.0, 2)})
     return {
     'Mockitis': {
-        `p_infection':grid['p_infection_set'][draw_number]
+        'p_infection':grid['p_infection_set'][draw_number]
         }
 }
 ```
