@@ -287,6 +287,11 @@ The `log_configuration` method should return a dictionary configuring the logger
         return fullmodel(resourcefilepath=self.resources)
 ```
 
+The `modules` method should return a list of modules (instances of subclasses of the `tlo.Module` class corresponding to self-contained model components) to be registered in the simulation. This list can be constructed explicitly by importing module classes from the relevant Python modules (with module here instead referring to a single importable Python file) in `tlo.methods`, which can be useful if you wish to run a simulation with only a subset of the available modules included. If you wish to run a scenario with all currently 'complete' modules, a helper function `fullmodel` is provided in `tlo.methods.fullmodel`, which will return a list of instances of the relevant modules. The `fullmodel` function has one required argument - the path to the directory containing the resource files to use when initializing the modules, which is here set to the `resources` attribute automatically defined for instances of `BaseScenario` as a relative path `./resources`. There are also two optional arguments to `fullmodel`:
+
+* `use_simplified_births`: A boolean argument specifying whether to use the `SimplifiedBirths` module in place of the full pregnancy related modules. This reduces the computational cost (and so run time) of the simulation at the cost of using a much simpler and less realistic model of birth events.
+* `module_kwargs`: A dictionary mapping from module class names to dictionaries of keyword argument names and values to set for the module.
+
 ```python
     def draw_parameters(self, draw_number, rng):
         return {
