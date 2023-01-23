@@ -169,7 +169,7 @@ The difference in the health outcomes in the model between these two scenarios w
 
 The example code is given below and is also found on the branch [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) in [`src/scripts/analysis_example/`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/).
 
-#### Step 0: Create a new Git branch
+#### Step 0: create a new Git branch
 
 The file defining a scenario is accessed on the Azure Batch nodes by fetching a Git _commit_ from the `TLOmodel` repository on GitHub. To be able to submit a scenario job to Azure Batch we therefore need to create a new local Git _branch_ which will be used to track the files associated with the scenario on your computer, _add_ and _commit_ the changes to the scenario files to this branch, and _push_ these changes to GitHub.
 
@@ -213,7 +213,7 @@ To do this in PyCharm, first select `Git > Update Project...` from the main menu
 
 Then select `Git > Branches...` from the main menu bar, and under the `Remote branches` section in the resulting list select the `origin/hallet/example-analysis` branch. In the `New branch name` field in the resulting dialog box enter the name `{user-prefix}/example-analysis` where `{user-prefix}` is replaced with a short prefix unique to you - for example your initials or surname, then click the `Create` button.
 
-#### Step 1: Create a scenario file
+#### Step 1: create a scenario file
 
 Once we have a create a new branch, the next step will typically be to create a Python file defining the scenario for the analysis we wish to run. Within the top-level `TLOmodel` directory the `src` (shorthand for _source code_) contains two sub-directories `tlo` (which contains the source code for the `tlo` Python package defining the model framework) and `scripts`. Any analysis specific files you create, for example defining a scenario or a script to analyze the results of a scenario run, should be placed in a relevantly named subdirectory of `scripts`. Here we will use the `src/scripts/analysis_example` directory already created on the `hallett/example-analysis` branch.
 
@@ -303,7 +303,7 @@ The `draw_parameters` method, should, given an integer draw number `draw_number`
 
 In the example here, a single parameter `cons_availability` (controlling consumable availability) in the `HealthSystem` module is overridden, with draw number 0 using the string value `'default'` (corresponding to the default behaviour of consumables not always being available) and draw number 1 using the string value `'all'` (corresponding to all consumables always being available). Indexing into a list of values to use for a parameter for each draw number is a simple way to set parameter values when only one parameter is being changed across draws. An alternative approach for generating grids corresponding to Cartesian products of sets of values for multiple parameters [is demonstrated below](#create-a-grid-of-parameters-to-explore). The `rng` random number generator can also be used to generate random values for parameters to use within a Monte Carlo method.
 
-#### Step 2: Run the scenario
+#### Step 2: run the scenario
 
 We can run the scenario file we just created either
 
