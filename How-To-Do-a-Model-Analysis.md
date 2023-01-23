@@ -81,11 +81,78 @@ A `Scenario` will constitute one or more _draws_, with each draw corresponding t
 
 Each draw itself is associated with one or more _samples_ or _runs_ corresponding to running the simulation with the parameters for a particular draw with a specific seed for the random number generators used in the simulation. By having each run use a different random seed, we sample from the distribution of simulation outcomes / outputs given a set of parameter values.
 
+For example for a scenario with `number_of_draws = 2` and `runs_per_draw = 3` we would have something like the following
+
+```mermaid
+graph TD;
+    subgraph S[ ]
+      Scenario --> d1[Draw 1];
+      Scenario --> d2[Draw 2];
+      subgraph D1[ ]
+        d1 --> s11[Sample 1/1];
+        d1 --> s12[Sample 1/2];
+        d1 --> s13[Sample 1/3];
+      end
+      subgraph D2[ ]
+        d2 --> s21[Sample 2/1];
+        d2 --> s22[Sample 2/2];
+        d2 --> s23[Sample 2/3];
+      end
+    end
+```
+
 ## Azure Batch
 
 [Azure Batch](https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview) is a service offered as part of the Microsoft Azure cloud platform for running batches of jobs in parallel on a pool of compute nodes.
 
 The `TLOmodel` package contains a command line interface (CLI) tool `tlo` for submitting jobs corresponding to the runs (samples) of a particular `Scenario` to Azure Batch, checking the status of jobs running on Azure Batch and retrieving the results of completed jobs.
+
+On Azure Batch, a submitted job is executed in parallel across a collection _nodes_  organized in to a _pool_.
+
+```mermaid
+graph TD
+    subgraph P["Pool"]
+      subgraph N1["Node 1"]
+      end
+      subgraph N2["Node 2"]
+      end
+      subgraph N3["Node 3"]
+      end
+      subgraph N4["Node 4"]
+      end
+      subgraph N...["..."]
+      end
+    end
+```
+
+An Azure Batch job consists of a list of one or more _tasks_ which are distributed across the nodes in a pool. The `tlo` CLI creates one task per scenario sample and creates a pool size equal to the total number of samples with one sample running on each node.
+
+```mermaid
+graph TD
+    subgraph P["Pool"]
+      subgraph N1["Node 1"]
+      end
+      subgraph N2["Node 2"]
+      end
+      subgraph N3["Node 3"]
+      end
+      subgraph N4["Node 4"]
+      end
+      subgraph N...["..."]
+      end
+    end
+    subgraph Tasks
+      s11
+      s12
+      s13
+      s21
+      s...[...]
+    end
+    N1 -.- s11[Sample 1/1]
+    N2 -.- s12[Sample 1/2]
+    N3 -.- s13[Sample 1/3]
+    N4 -.- s21[Sample 2/1]
+```
 
 ## An example model analysis
 
