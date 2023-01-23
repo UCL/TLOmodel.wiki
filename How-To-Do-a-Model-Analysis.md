@@ -541,7 +541,8 @@ if __name__ == "__main__":
 
     if args.save_figures:
         fig_1.savefig("total_deaths_across_scenario_draws.pdf")
-        fig_2.savefig("death_by_age_across_scenario_draws.pdf")```
+        fig_2.savefig("death_by_age_across_scenario_draws.pdf")
+```
 
 #### Step 6: run the analysis
 
