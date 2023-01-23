@@ -562,15 +562,16 @@ It is typically used in `draw_parameters` determining a set of parameters for a 
 
 An example for 2 draws is:
 
-```
+```python
 def draw_parameters(self, draw_number, rng):
-    grid = self.make_grid({'p_infection_range': np.linspace(0, 1.0, 2)})
+    grid = self.make_grid({'p_infection_set': np.linspace(0, 1.0, 2)})
     return {
     'Mockitis': {
-        `p_infection':grid['p_infection_range'][draw_number]
+        `p_infection':grid['p_infection_set'][draw_number]
         }
 }
 ```
+where the `Mockitis` class is a dummy infectious disease, `p_infection` is a parameter that describes the probability that an uninfected individual becomes infected and `p_infection_set` refers to the set of values `p_infection` can take.
 
 ## Nicer plots
 
