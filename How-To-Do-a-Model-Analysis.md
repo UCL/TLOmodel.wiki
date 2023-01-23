@@ -217,7 +217,14 @@ Then select `Git > Branches...` from the main menu bar, and under the `Remote br
 
 Once we have a create a new branch, the next step will typically be to create a Python file defining the scenario for the analysis we wish to run. Within the top-level `TLOmodel` directory the `src` (shorthand for _source code_) contains two sub-directories `tlo` (which contains the source code for the `tlo` Python package defining the model framework) and `scripts`. Any analysis specific files you create, for example defining a scenario or a script to analyze the results of a scenario run, should be placed in a relevantly named subdirectory of `scripts`. Here we will use the `src/scripts/analysis_example` directory already created on the `hallett/example-analysis` branch.
 
-The following breaks down how we define a `Scenario` programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
+To navigate to the `src/scripts/analysis_example` we can use the tree navigator in the `Project` tab on the left-hand side of the interface. Within the `analysis_example` directory you should see two `.py` Python source files:
+
+* `analysis_impact_of_consumables_availability.py` 
+* `scenario_impact_of_consumables_availability.py`
+
+It is the latter of these two files we will be interested in for now, which defines the scenario class we will use to in our analysis. If we were creating a new analysis scenario from scratch we could instead right click on the relevant subdirectory within the `src/scripts` directory in the `Projects` tree explorer in PyCharm, and select `New > Python file` from the context file, and then give the file an appropriate name (typically all lower case with underscore characters `_` as word separators).
+
+We will now break down how we define a scenario programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
 
 ```python
 from tlo import Date, DateOffset, logging
@@ -231,14 +238,14 @@ We first import the names of objects we need to use from other Python modules (l
   * `DateOffset` - a type for representing offsets (differences) between dates in the simulation.
   * `logging` - a module which defines the types and functions for logging simulation output.
   * `fullmodel` - a function which returns a list of all `Module` instances that should be registered in a run of the full model.
-  * `BaseScenario` - an abstract type that custom `Scenario` classes should inherit from that implements some shared functionality.
+  * `BaseScenario` - an abstract type that custom scenario classes should inherit from that implements some shared functionality.
 
 
 ```python
 class ImpactOfConsumablesAvailability(BaseScenario):
 ```
 
-We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAvailability` - the name we use for the scenario class should be descriptive of what the scenario is meant to help analyse.
+We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAvailability` - the name we use for the scenario class should be descriptive of what the scenario is meant to help analyze. Python class names should generally be in [camel case](https://en.wikipedia.org/wiki/Camel_case).
 
 ```python
     def __init__(self):
@@ -250,6 +257,15 @@ We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAva
         self.number_of_draws = 2
         self.runs_per_draw = 2
 ```
+
+The initializer method `__init__` of the class performs an initial set up of the class, including setting class attribute values. The `super().__init__()` line calls the `__init__` method of the superclass of the object - here `BaseScenario`, and makes sure for example any code defining attributes there is called. The `self` argument here will be the instance of the newly created class with `self.{attribute-name} = {value}` assigning `{value} to an attribute of the object named `{attribute-name}`. We set several attributes here which need to be defined for any scenario: 
+
+* `seed`: The top-level integer seed to use for generating per run simulation seeds for random number generators (here zero),
+* `start_date`: Date to start simulation at (here January 1st 2010).
+* `end_date`: Date to end simulation at (here January 1st 2015).
+* `initial_population_size`: Number of individuals to initialize population with (here 10&thinsp;000).
+* `number_of_draws`: Number of draws (distinct parameter sets) over which to run simulation (here two).
+* `runs_per_draw`: Number of independent model runs to perform per draw (here two).
 
 ```python
     def log_configuration(self):
@@ -263,6 +279,8 @@ We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAva
             }
         }
 ```
+
+The `log_configuration` method should return a dictionary configuring the loggers used to record the simulation output. A structured logging system is used with a hierarchy of loggers for the different modules, and it possible to control the verbosity of the output of each logger by specifying custom levels - for more details on how to configure logging see the [[Structured logging]] wiki page. Here we specify the default logging level to be `WARNING` (a relatively high level which will give sparse output for most modules as only log messsages at level `ERROR` or `WARNING` will be outputted), but specify a lower `INFO` logging level for two key modules of interest, `Demography` and `HealthBurden`, to ensure we record the output we need for our analysis from these modules. As a general principle it is good to keep log levels as high as possible while still retaining the log output needed for a specific analysis, as log files can grow very large for long simulations when log levels are set too low which can lead to simulations exceeding resources on nodes and jobs failing.
 
 ```python
     def modules(self):
