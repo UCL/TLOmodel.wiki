@@ -560,7 +560,17 @@ The `make_grid` ([source](https://www.tlomodel.org/_modules/tlo/scenario.html#Ba
 
 It is typically used in `draw_parameters` determining a set of parameters for a draw. The number of draws of the scenario is equal to the number of the coordinates in the grid. The function will return a DataFrame where each key is a column and each row represents a single coordinate in the grid.
 
-An example relevant to the current analysis is:
+An example for 2 draws is:
+
+```
+def draw_parameters(self, draw_number, rng):
+    grid = self.make_grid({'p_infection_range': np.linspace(0, 1.0, 2)})
+    return {
+    'Mockitis': {
+        `p_infection':grid['p_infection_range'][draw_number]
+        }
+}
+```
 
 ## Nicer plots
 
