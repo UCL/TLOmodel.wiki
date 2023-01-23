@@ -8,9 +8,9 @@ Your system is set-up correctly if you can achieve the following two things:
 * Run all tests from the tip of branch `master` without errors. If this not achieved, make sure you have run through all the steps on the [Installation](https://github.com/UCL/TLOmodel/wiki/Installation) page.
 * At the command line run `tlo batch-list`. You should see a list of jobs. If not, make sure you have run all the steps on the [Setting up Azure Batch](https://www.tlomodel.org/azure_batch.html) page.
 
-## Overview of `TLOModel` simulation structure
+## Overview of `TLOmodel` simulation structure
 
-A high level description of the key object types in `TLOModel` and how they relate to each other is given in the below _entity relationship diagram_
+A high level description of the key object types in `TLOmodel` and how they relate to each other is given in the below _entity relationship diagram_
 
 ```mermaid
 erDiagram
@@ -171,7 +171,7 @@ The example code is given below and is also found on the branch [`hallett/exampl
 
 #### Step 0: Create a new Git branch
 
-The file defining a scenario is accessed on the Azure Batch nodes by fetching a Git _commit_ from the `TLOModel` repository on GitHub. To be able to submit a scenario job to Azure Batch we therefore need to create a new local Git _branch_ which will be used to track the files associated with the scenario on your computer, _add_ and _commit_ the changes to the scenario files to this branch, and _push_ these changes to GitHub.
+The file defining a scenario is accessed on the Azure Batch nodes by fetching a Git _commit_ from the `TLOmodel` repository on GitHub. To be able to submit a scenario job to Azure Batch we therefore need to create a new local Git _branch_ which will be used to track the files associated with the scenario on your computer, _add_ and _commit_ the changes to the scenario files to this branch, and _push_ these changes to GitHub.
 
 Typically we would want to create a branch from the latest commit on the `master` branch.
 
@@ -189,7 +189,7 @@ In this case we would first switch to (checkout) the `master` locally. In PyChar
 
 Once we have checked out our local `master` branch we need to make sure it is up to date with any changes on the corresponding `master` branch on the remote repository on GitHub since we last updated. To do this select `Git > Pull...` from the main menu bar, ensure that the dialog box shows `git pull origin master` (`pull` is the name of the Git command to fetch changes from a remote branch and merge them in the local branch, `origin` is the default name for the remote repository) and the click the `Pull` button.
 
-Now that our `master` branch is up to date with the latest commits on GitHub we are ready to create a new branch. To do select `Git > New Branch...` from the main menu bar. In the resulting dialog enter the new branch name in the text field. As a convention, it can be useful to give all your branches a common prefix separated from the rest of the branch name by a forward slash for example `personal-prefix/name-of-branch`, as this will make it easier to find your branches in the PyCharm branch list and on GitHub. Once you have entered the branch name, ensure the `Checkout branch` tick box is ticked and then click the `Create` button.
+Now that our `master` branch is up to date with the latest commits on GitHub we are ready to create a new branch. To do select `Git > New Branch...` from the main menu bar. In the resulting dialog enter the new branch name in the text field. As a convention, it can be useful to give all your branches a common prefix separated from the rest of the branch name by a forward slash for example `user-prefix/name-of-branch`, as this will make it easier to find your branches in the PyCharm branch list and on GitHub. Once you have entered the branch name, ensure the `Checkout branch` tick box is ticked and then click the `Create` button.
 
 For the purposes of this tutorial, rather than creating a new branch from `master` we will instead create a branch from the `hallett/example-analysis` branch as this already contains the example scenario files we will use here.
 
@@ -232,7 +232,7 @@ from tlo.methods.fullmodel import fullmodel
 from tlo.scenario import BaseScenario
 ```
 
-We first import the names of objects we need to use from other Python modules (libraries). Here we import various names from the `tlo` package which contains the `TLOModel` code -
+We first import the names of objects we need to use from other Python modules (libraries). Here we import various names from the `tlo` package which contains the `TLOmodel` code -
 
   * `Date` - a type for representing dates in the simulation.
   * `DateOffset` - a type for representing offsets (differences) between dates in the simulation.
@@ -295,11 +295,13 @@ The `modules` method should return a list of modules (instances of subclasses of
 ```python
     def draw_parameters(self, draw_number, rng):
         return {
-            'HealthSystem': {
-                'cons_availability': ['default', 'all'][draw_number]
-                }
+            'HealthSystem': {'cons_availability': ['default', 'all'][draw_number]}
         }
 ```
+
+The `draw_parameters` method, should, given an integer draw number `draw_number` between 0 and `number_of_draws - 1` (inclusive), and a seeded random number generator `rng`, return a dictionary mapping from module names to dictionaries specifying override values for the parameters in that module for this particular draw. This method is what controls the different parameter sets used for each draw of the scenario. The dictionaries specifying the parameter overrides for each module should map from string parameter names to the parameter value to use in place of the default for this draw. 
+
+In the example here, a single parameter `cons_availability` (controlling consumable availability) in the `HealthSystem` module is overridden, with draw number 0 using the string value `'default'` (corresponding to the default behaviour of consumables not always being available) and draw number 1 using the string value `'all'` (corresponding to all consumables always being available). Indexing into a list of values to use for a parameter for each draw number is a simple way to set parameter values when only one parameter is being changed across draws. An alternative approach for generating grids corresponding to Cartesian products of sets of values for multiple parameters [is demonstrated below](#create-a-grid-of-parameters-to-explore). The `rng` random number generator can also be used to generate random values for parameters to use within a Monte Carlo method.
 
 #### Step 2: Run the scenario
 
