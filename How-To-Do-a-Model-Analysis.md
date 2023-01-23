@@ -171,15 +171,47 @@ The example code is given below and is also found on the branch [`hallett/exampl
 
 #### Step 0: Create a new Git branch
 
+The file defining a scenario is accessed on the Azure Batch nodes by fetching a Git _commit_ from the `TLOModel` repository on GitHub. To be able to submit a scenario job to Azure Batch we therefore need to create a new local Git _branch_ which will be used to track the files associated with the scenario on your computer, _add_ and _commit_ the changes to the scenario files to this branch, and _push_ these changes to GitHub.
+
+Typically we would want to create a branch from the latest commit on the `master` branch.
+
 ```mermaid
 %%{init: { 'gitGraph': { 'mainBranchName': 'master'}} }%%
 gitGraph
   commit
   commit
-  branch user/example-analysis
-  checkout user/example-analysis
+  branch user-prefix/name-of-branch
+  checkout user-prefix/name-of-branch
   commit
 ```
+
+In this case we would first switch to (checkout) the `master` locally. In PyCharm this can be done by going to`Git > Branches...` from the main menu bar (or clicking the branch selector on the status bar at the bottom of the interface), selecting the `master` branch from the `Local branches` section of the resulting list and then selecting the `Checkout` option.
+
+Once we have checked out our local `master` branch we need to make sure it is up to date with any changes on the corresponding `master` branch on the remote repository on GitHub since we last updated. To do this select `Git > Pull...` from the main menu bar, ensure that the dialog box shows `git pull origin master` (`pull` is the name of the Git command to fetch changes from a remote branch and merge them in the local branch, `origin` is the default name for the remote repository) and the click the `Pull` button.
+
+Now that our `master` branch is up to date with the latest commits on GitHub we are ready to create a new branch. To do select `Git > New Branch...` from the main menu bar. In the resulting dialog enter the new branch name in the text field. As a convention, it can be useful to give all your branches a common prefix separated from the rest of the branch name by a forward slash for example `personal-prefix/name-of-branch`, as this will make it easier to find your branches in the PyCharm branch list and on GitHub. Once you have entered the branch name, ensure the `Checkout branch` tick box is ticked and then click the `Create` button.
+
+For the purposes of this tutorial, rather than creating a new branch from `master` we will instead create a branch from the `hallett/example-analysis` branch as this already contains the example scenario files we will use here.
+
+```mermaid
+%%{init: { 'gitGraph': { 'mainBranchName': 'master'}} }%%
+gitGraph
+  commit
+  commit
+  branch hallett/example-analysis
+  checkout master
+  commit
+  commit
+  checkout hallett/example-analysis
+  commit
+  commit
+  branch user-prefix/example-analysis
+  commit
+```
+
+To do this in PyCharm, first select `Git > Update Project...` from the main menu bar (or click the :arrow_lower_left: icon on the Git toolbar), ensure the `Merge incoming changes into the current branch` option is selected in the dialog box that appears, then click `OK`. This will ensure changes on all branches on the remote repository are fetched to the local repository.
+
+Then select `Git > Branches...` from the main menu bar, and under the `Remote branches` section in the resulting list select the `origin/hallet/example-analysis` branch. In the `New branch name` field in the resulting dialog box enter the name `{user-prefix}/example-analysis` where `{user-prefix}` is replaced with a short prefix unique to you - for example your initials or surname, then click the `Create` button.
 
 #### Step 1: Create a scenario file
 
