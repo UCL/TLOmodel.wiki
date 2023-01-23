@@ -215,6 +215,8 @@ Then select `Git > Branches...` from the main menu bar, and under the `Remote br
 
 #### Step 1: Create a scenario file
 
+Once we have a create a new branch, the next step will typically be to create a Python file defining the scenario for the analysis we wish to run. Within the top-level `TLOmodel` directory the `src` (shorthand for _source code_) contains two sub-directories `tlo` (which contains the source code for the `tlo` Python package defining the model framework) and `scripts`. Any analysis specific files you create, for example defining a scenario or a script to analyze the results of a scenario run, should be placed in a relevantly named subdirectory of `scripts`. Here we will use the `src/scripts/analysis_example` directory already created on the `hallett/example-analysis` branch.
+
 The following breaks down how we define a `Scenario` programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
 
 ```python
