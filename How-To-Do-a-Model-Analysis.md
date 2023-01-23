@@ -556,6 +556,12 @@ The above describes a very basic work flow. Here are some other things that you 
 
 ## Create a grid of parameters to explore
 
+The `make_grid` ([source](https://www.tlomodel.org/_modules/tlo/scenario.html#BaseScenario.make_grid)) utility method of the `BaseScenario` class can be used to generate a n-dimension grid of the set of values of each parameter varied in the scenarios.
+
+It is typically used in `draw_parameters` determining a set of parameters for a draw. The number of draws of the scenario is equal to the number of the coordinates in the grid. The function will return a DataFrame where each key is a column and each row represents a single coordinate in the grid.
+
+An example relevant to the current analysis is:
+
 ## Nicer plots
 
 A breadth of information including tutorials for beginner, intermediate and advanced levels can be found at [matplotlib.org](https://matplotlib.org/stable/tutorials/introductory/index.html)
