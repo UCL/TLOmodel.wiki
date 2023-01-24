@@ -483,6 +483,8 @@ def compute_difference_in_deaths_across_runs(total_deaths, scenario_info):
     return np.mean(deaths_difference_by_run)
 ```
 
+The function here gets the total deaths associated with the runs for each draw (set of parameters) and computes the mean across the runs using the NumPy `mean` function.
+
 ```Python
 def extract_deaths_by_age(results_folder):
 
@@ -500,6 +502,8 @@ def extract_deaths_by_age(results_folder):
         do_scaling=True
     )
 ```
+
+To give a finer grained view of the difference between the different settings, the function here extracts  total deaths for each age group in the population again using the `extract_results` helper function on the logger outputs with the `"death"` key from the `tlo.methods.demography` module, but using a different function to extract the necessary data from the parsed logger output dataframe.
 
 ```Python
 def plot_summarized_deaths_by_age(deaths_summarized_by_age, param_strings):
@@ -526,6 +530,8 @@ def plot_summarized_deaths_by_age(deaths_summarized_by_age, param_strings):
     fig.tight_layout()
     return fig, ax
 ```
+
+This function uses the Matplotlib line plot function `plot` and filled area plot function `fill_between` to show the variation in the total deaths across age groups for the two different scenario settings, with the mean across the runs shown as a solid line and the variation across runs represented by the filled area.
 
 ```Python
 if __name__ == "__main__":
