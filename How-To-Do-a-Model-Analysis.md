@@ -535,7 +535,10 @@ This function uses the Matplotlib line plot function `plot` and filled area plot
 
 ```Python
 if __name__ == "__main__":
+```
+This conditional `if` statement is a common pattern in Python scripts to allow the script to also be imported as a module without executing the script itself to allow reusing any functions or other objects defined in the module. The code inside this block will only be executed if running as a script.
 
+```Python
     # Parse command line arguments
     parser = argparse.ArgumentParser(
         "Analyse scenario results for testing impact of consumables availability"
@@ -557,12 +560,20 @@ if __name__ == "__main__":
         help="Whether to save generated Matplotlib figures to results folder",
     )
     args = parser.parse_args()
+```
 
+Here we use the `argparse` module from the Python library to define some command line arguments that can be used to control the script and parse the arguments passed when invoking the script.
+
+```Python
     # Find results_folder associated with a given batch_file and get most recent
     results_folder = get_scenario_outputs(
         "scenario_impact_of_consumables_availability.py", args.scenario_outputs_folder
     )[-1]
+```
 
+The `get_scenario_outputs` helper function allows getting all the scenario results associated with a given scenario script, ordered by the timestamp of when the scenario was submitted. Here we get the last set of results (that is the most recent).
+
+```Python
     # Load log (useful for checking what can be extracted)
     log = load_pickled_dataframes(results_folder)
 
@@ -574,7 +585,9 @@ if __name__ == "__main__":
 
     # Create a list of strings summarizing the parameter values in the different draws
     param_strings = [f"{row.module_param}={row.value}" for _, row in params.iterrows()]
+```
 
+```Python
     # We first look at total deaths in the scenario runs
     total_deaths = extract_total_deaths(results_folder, True)
 
@@ -583,16 +596,22 @@ if __name__ == "__main__":
         total_deaths, scenario_info
     )
     print(f"Mean difference in total deaths = {mean_deaths_difference_by_run:.3g}")
+```
 
+```Python
     # Plot the total deaths across the two scenario draws as a bar plot with error bars
     fig_1, ax_1 = plot_summarized_total_deaths(summarize(total_deaths), param_strings)
+```
 
+```Python
     # Now we look at things in more detail with an age breakdown
     deaths_by_age = extract_deaths_by_age(results_folder)
 
     # Plot the deaths by age across the two scenario draws as line plot with error bars
     fig_2, ax_2 = plot_summarized_deaths_by_age(summarize(deaths_by_age), param_strings)
+```
 
+```Python
     # Show Matplotlib figure windows
     if args.show_figures:
         plt.show()
