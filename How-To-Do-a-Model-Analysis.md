@@ -570,22 +570,62 @@ The above describes a very basic work flow. Here are some other things that you 
 
 ## Create a grid of parameters to explore
 
-The `make_grid` ([source](https://www.tlomodel.org/_modules/tlo/scenario.html#BaseScenario.make_grid)) utility method of the `BaseScenario` class can be used to generate a n-dimension grid of the set of values of each parameter varied in the scenarios.
+The [`make_cartesian_parameter_grid`](https://github.com/UCL/TLOmodel/blob/master/src/tlo/scenario.py#L381) helper function in `tlo.scenario` can be used to generate a parameter grid corresponding to the Cartesian product of a set of values for each of a collection of module specific parameters. This can be useful to create a scenario which uses draws corresponding to all combinations of a (small) collection of parameter values.
 
-It is typically used in `draw_parameters` determining a set of parameters for a draw. The number of draws of the scenario is equal to the number of the coordinates in the grid. The function will return a DataFrame where each key is a column and each row represents a single coordinate in the grid.
+The function accepts a single dictionary argument, which should map from string module names to dictionaries mapping from string parameter names (for that module) to iterables (for example lists, sets, arrays) of parameter values to iterate across. It returns a list of nested dictionaries corresponding to the module specific parameter sets formed as the Cartesian product of all the sets of values specified for each parameter.
 
-An example for 2 draws is:
+For example, if we wished to extend our previous analysis to also consider the impact of bed availability and its interaction with consumable availability, we might wish to run a scenario studying four different settings
+
+* A setting where both consumables and bed are sometimes not available.
+* A setting where consumables are always available but beds are sometimes not.
+* A setting where beds are always available but consumables are not.
+* A setting where both consumables and beds are always available.
+
+We could use the `make_cartesian_parameter_grid` in a scenario to help generate the 'grid' of four different parameter sets corresponding to these settings as follows
 
 ```python
-def draw_parameters(self, draw_number, rng):
-    grid = self.make_grid({'p_infection_set': np.linspace(0, 1.0, 2)})
-    return {
-    'Mockitis': {
-        'p_infection':grid['p_infection_set'][draw_number]
+from tlo import Date, logging
+from tlo.methods.fullmodel import fullmodel
+from tlo.scenario import BaseScenario, make_cartesian_parameter_grid
+
+
+class ImpactOfConsumablesAndBedAvailability(BaseScenario):
+
+    def __init__(self):
+        self._parameter_grid = make_cartesian_parameter_grid(
+            {
+                "HealthSystem": {
+                    "cons_availability": ["default", "all"], 
+                    "beds_availability": ["default", "all"],
+                }
+            }
+        )
+        super().__init__(
+            seed=0,
+            start_date=Date(2010, 1, 1),
+            end_date=Date(2015, 1, 1),
+            initial_population_size=10_000,
+            number_of_draws=len(self._parameter_grid),
+            runs_per_draw=2
+        )
+
+    def log_configuration(self):
+        return {
+            'filename': 'impact_of_consumables_and_bed_availability',
+            'directory': './outputs',
+            'custom_levels': {
+                '*': logging.WARNING,
+                'tlo.methods.demography': logging.INFO,
+                'tlo.methods.healthburden': logging.INFO,
+            }
         }
-}
+
+    def modules(self):
+        return fullmodel(resourcefilepath=self.resources)
+
+    def draw_parameters(self, draw_number, rng):
+        return self._parameter_grid[draw_number]
 ```
-where the `Mockitis` class is a dummy infectious disease, `p_infection` is a parameter that describes the probability that an uninfected individual becomes infected and `p_infection_set` refers to the set of values `p_infection` can take.
 
 ## Nicer plots
 
