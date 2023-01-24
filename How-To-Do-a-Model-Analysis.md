@@ -430,8 +430,10 @@ from tlo.analysis.utils import (
 )
 ```
 
+We first import the objects we will need. We will use the `argparse` module from the Python standard library to make a simple command line interface. Matplotlib, NumPy and Pandas are all third-party libraries that are key parts of the scientific Python ecosystem, providing plotting, numerical array and dataframe functionality respectively. With the `tlo` package the `tlo.analysis.utils` module defines various useful helper functions for use in analysis scripts we import here and will explain as we use below.
+
 ```Python
-def extract_total_deaths(results_folder, only_mean=False):
+def extract_total_deaths(results_folder):
 
     def extract_deaths_total(df: pd.DataFrame) -> pd.Series:
         return pd.Series({"Total": len(df)})
@@ -444,6 +446,8 @@ def extract_total_deaths(results_folder, only_mean=False):
         do_scaling=True
     )
 ```
+
+We first define a function to get coarse total death summary statistics (accumulated across the whole population and simulation time). The key function we use here is `extract_results`, which parses the log output for a specific module (here `tlo.methods.demography`), extracts the values associated with a particular key (here `"death"`) and applies a user provided function to generate the summary statistics of interest from the parsed log output dataframe (here the `extract_deaths_total` function). The `do_scaling` boolean argument when `True`, scales the values associated with each simulation sample (run) by a per-run scale-factor recorded in the log which adjusts for relative size of the initial simulated population.
 
 ```Python
 def plot_summarized_total_deaths(summarized_total_deaths, param_strings):
@@ -467,6 +471,8 @@ def plot_summarized_total_deaths(summarized_total_deaths, param_strings):
     fig.tight_layout()
     return fig, ax
 ```
+
+The function here uses the Matplotlib `bar` function to generate a bar plot summarizing the difference in the total deaths summary statistics across the different scenario draws. The variation across the samples of each draw are shown as error bars.
 
 ```Python
 def compute_difference_in_deaths_across_runs(total_deaths, scenario_info):
