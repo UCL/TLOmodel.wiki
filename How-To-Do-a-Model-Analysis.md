@@ -239,7 +239,6 @@ We first import the names of objects we need to use from other Python modules (l
   * `fullmodel` - a function which returns a list of all `Module` instances that should be registered in a run of the full model.
   * `BaseScenario` - an abstract type that custom scenario classes should inherit from that implements some shared functionality.
 
-
 ```python
 class ImpactOfConsumablesAvailability(BaseScenario):
 ```
@@ -303,9 +302,21 @@ The `draw_parameters` method, should, given an integer draw number `draw_number`
 
 In the example here, a single parameter `cons_availability` (controlling consumable availability) in the `HealthSystem` module is overridden, with draw number 0 using the string value `'default'` (corresponding to the default behaviour of consumables not always being available) and draw number 1 using the string value `'all'` (corresponding to all consumables always being available). Indexing into a list of values to use for a parameter for each draw number is a simple way to set parameter values when only one parameter is being changed across draws. An alternative approach for generating grids corresponding to Cartesian products of sets of values for multiple parameters [is demonstrated below](#create-a-grid-of-parameters-to-explore). The `rng` random number generator can also be used to generate random values for parameters to use within a Monte Carlo method.
 
+##### Exercise: update the scenario to make it quicker to run for testing
+
+Currently the scenario is set to run for 5 years with an initial population of 10&thinsp;000 and with the full set of pregnancy related modules, with this configuration taking tens of minutes for each simulation run. To allow the scenario to be run more quickly for testing purposes, update the definition of the scenario so that
+
+* the initial population size is 1000,
+* the simulation is run for 1 months from January 1st 2010,
+* the `use_simplified_births` argument to `fullmodel` is set to `True` to use the `SimplifiedBirths` module in place of the full pregnancy related modules.
+
+Once you have made the necessary changes, use the `Commit` tab in PyCharm (typically in the left sidebar) to add these changes to the staging area (select the `scenario_impact_of_consumables_availability.py` using the tick box within the `Default Changelist` tree view) and commit to your personal `{user-prefix}/example-analysis` branch (enter a descriptive commit message in the text field below the change list and then click the `Commit` button). 
+
 #### Step 2: run the scenario
 
-We can run the scenario file we just created either
+To run scenarios we can use the `tlo` command line tool. PyCharm has a built-in terminal which can be used to run `tlo` commands - it should be available from the `Terminal` tab at the bottom of the interface or by going to `View > Tool Windows > Terminal` from the main menu bar.
+
+We can run the scenario file we just edited
 
 * locally by running
 
@@ -313,14 +324,40 @@ We can run the scenario file we just created either
   tlo scenario-run src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
   ```
 
-* or on as a batch job on Azure by
+* or on as a batch job on Azure by running
+  ```sh
+  tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
+  ```
 
-  * committing the scenario file to a branch and pushing to GitHub 
+To use the latter command, we need for the changes we made to the scenario file to be pushed to GitHub. Before we push these changes however we should test they work locally first.
 
-  * and then running
-    ```sh
-    tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
-    ```
+##### Exercise: do test run of scenario and submit to Azure Batch
+
+Use the `tlo scenario-run` command to run the edited scenario locally from the terminal in PyCharm. If the scenario runs without errors you should see output like the following (some details such as file paths will differ)
+
+```
+Found class ImpactOfConsumablesAvailability in src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
+{"uuid": "8159d34ec0", "type": "header", "module": "tlo.scenario", "key": "message", "level": "INFO", "columns": {"message": "str"}, "description": null}
+{"uuid": "8159d34ec0", "date": "0000-00-00T00:00:00", "values": ["Loaded scenario using /tmp/tmpqlv7e9xs"]}
+{"uuid": "8159d34ec0", "date": "0000-00-00T00:00:00", "values": ["Found 2 draws; 2 runs/draw"]}
+{"uuid": "8159d34ec0", "date": "0000-00-00T00:00:00", "values": ["Running draw 0, sample 0"]}
+Processing log file outputs/impact_of_consumables_availability-2023-01-24T093713Z/0/0/impact_of_consumables_availability__2023-01-24T093713.log
+Writing module-specific log files to outputs/impact_of_consumables_availability-2023-01-24T093713Z/0/0
+Finished writing module-specific log files.
+Processing log file outputs/impact_of_consumables_availability-2023-01-24T093713Z/0/1/impact_of_consumables_availability__2023-01-24T093821.log
+Writing module-specific log files to outputs/impact_of_consumables_availability-2023-01-24T093713Z/0/1
+Finished writing module-specific log files.
+Processing log file outputs/impact_of_consumables_availability-2023-01-24T093713Z/1/0/impact_of_consumables_availability__2023-01-24T093927.log
+Writing module-specific log files to outputs/impact_of_consumables_availability-2023-01-24T093713Z/1/0
+Finished writing module-specific log files.
+Processing log file outputs/impact_of_consumables_availability-2023-01-24T093713Z/1/1/impact_of_consumables_availability__2023-01-24T094031.log
+Writing module-specific log files to outputs/impact_of_consumables_availability-2023-01-24T093713Z/1/1
+Finished writing module-specific log files.
+```
+
+Once the scenario has completed successfully locally, we can push the changes on the current branch to GitHub. To do this in PyCharm we can either select `Git > Push...` from the main menu bar or click the ↗️ button on the Git toolbar. This will then show a dialog which should show a single commit with the message you entered earlier on your `{user-prefix}/example-analysis` branch in the left pane, and a single file with changes (`scenario_impact_of_consumables_availability.py`) showing in the right pane. If this all looks correct click the `Push` button to push these changes to GitHub.
+
+Once all changes on our local branch are pushed to GitHub we are ready to submit a job to Azure Batch using the `tlo batch-submit` command. Do this now.
 
 #### Step 3: check job status 
 
@@ -358,11 +395,15 @@ tlo batch-download --username {username} {job-id}
 
 where `{username}` is the relevant user name (typically an email) and `{job-id}` is the job identifier as previously.
 
-As a job submitted with the above scenario file will take a while to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. We can retrieve the results of this job by running:
+##### Exercise: download results from previous run
+
+As a job submitted with the above scenario file will take a while to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. Retrieve the results of this job by running
 
 ```sh
 tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z
 ```
+
+in the terminal from Pycharm.
 
 #### Step 5: write an analysis script
 
