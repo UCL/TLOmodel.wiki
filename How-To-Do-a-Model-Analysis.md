@@ -326,7 +326,7 @@ We can run the scenario file we just edited
 
 * or on as a batch job on Azure by running
   ```sh
-  tlo batch-submit src/scripts/analysis_example/scenario_impact_of_consumables_availability.py
+  tlo batch-submit 
   ```
 
 To use the latter command, we need for the changes we made to the scenario file to be pushed to GitHub. Before we push these changes however we should test they work locally first.
@@ -395,23 +395,22 @@ tlo batch-download --username {username} {job-id}
 
 where `{username}` is the relevant user name (typically an email) and `{job-id}` is the job identifier as previously.
 
-##### Exercise: download results from previous run
+##### Exercise: download results from a previous run
 
 As a job submitted with the above scenario file will take a while to complete, for now we can use the results of a previous completed run by Tim (tbh03@ic.ac.uk) with job identifier `scenario_impact_of_consumables_availability-2023-01-12T131247Z`. Retrieve the results of this job by running
 
 ```sh
 tlo batch-download --username tbh03@ic.ac.uk scenario_impact_of_consumables_availability-2023-01-12T131247Z
 ```
-
 in the terminal from Pycharm.
 
 #### Step 5: write an analysis script
 
-The following analysis script extracts and plots key summary statistics from the scenario results.
+Once we have the results from a scenario run we need to write code to extract the subset of the logged output we wish to use for our analysis, compute the summary statistics of interest and plot or otherwise visualise these. Typically in `TLOmodel` we place this analysis code in a separate script in the same directory as the Python file defining the scenario which generates the results to be analyzed. In the current example, the relevant script is [`src/scripts/analysis_example/scenario_impact_of_consumables_availability.py`](https://github.com/UCL/TLOmodel/blob/hallett/example-analysis/src/scripts/analysis_example/scenario_impact_of_consumables_availability.py).
+
+The script extracts and plots key summary statistics from the scenario results. Below we describe some of the key parts of the script.
 
 ```python
-"""Analyse the results of scenario to test impact of consumable availability."""
-
 import argparse
 from pathlib import Path
 
@@ -429,8 +428,9 @@ from tlo.analysis.utils import (
     make_age_grp_types,
     summarize,
 )
+```
 
-
+```Python
 def extract_total_deaths(results_folder, only_mean=False):
 
     def extract_deaths_total(df: pd.DataFrame) -> pd.Series:
@@ -443,8 +443,9 @@ def extract_total_deaths(results_folder, only_mean=False):
         custom_generate_series=extract_deaths_total,
         do_scaling=True
     )
+```
 
-
+```Python
 def plot_summarized_total_deaths(summarized_total_deaths, param_strings):
     fig, ax = plt.subplots()
     number_of_draws = len(param_strings)
@@ -465,16 +466,18 @@ def plot_summarized_total_deaths(summarized_total_deaths, param_strings):
     ax.set_ylabel("Total number of deaths")
     fig.tight_layout()
     return fig, ax
+```
 
-
+```Python
 def compute_difference_in_deaths_across_runs(total_deaths, scenario_info):
     deaths_difference_by_run = [
         total_deaths[0][run_number]["Total"] - total_deaths[1][run_number]["Total"]
         for run_number in range(scenario_info["runs_per_draw"])
     ]
     return np.mean(deaths_difference_by_run)
+```
 
-
+```Python
 def extract_deaths_by_age(results_folder):
 
     def extract_deaths_by_age_group(df: pd.DataFrame) -> pd.Series:
@@ -490,8 +493,9 @@ def extract_deaths_by_age(results_folder):
         custom_generate_series=extract_deaths_by_age_group,
         do_scaling=True
     )
+```
 
-
+```Python
 def plot_summarized_deaths_by_age(deaths_summarized_by_age, param_strings):
     fig, ax = plt.subplots()
     for i, param in enumerate(param_strings):
@@ -515,8 +519,9 @@ def plot_summarized_deaths_by_age(deaths_summarized_by_age, param_strings):
     ax.legend()
     fig.tight_layout()
     return fig, ax
+```
 
-
+```Python
 if __name__ == "__main__":
 
     # Parse command line arguments
@@ -587,16 +592,21 @@ if __name__ == "__main__":
 
 #### Step 6: run the analysis
 
-After downloading the results, one way of running the analysis script is by switching to the [`hallett/example-analysis`](https://github.com/UCL/TLOmodel/tree/hallett/example-analysis) branch with Git: 
+To run the analysis script on the scenario results we downloaded earlier we can run
 
-```git switch hallett/example-analysis```
+```sh
+python src/scripts/analysis_example/analysis_impact_of_consumables_availability.py --scenario-outputs-folder outputs/tbh03@ic.ac.uk --show-figures
+```
 
-and running the script through the terminal or by adding a run configuration on PyCharm. 
+in the terminal in PyCharm. This will show the figures as interactive windows. To instead save the figures to files in the results folder we can run
 
+```sh
+python src/scripts/analysis_example/analysis_impact_of_consumables_availability.py --scenario-outputs-folder outputs/tbh03@ic.ac.uk --save-figures
+```
 
 ## Useful utility functions 
 
-The following functions in the `tlo.analysis.utils` modules can be useful for helping with analysing the output from a scenario run
+The following functions in the `tlo.analysis.utils` modules can be useful for helping with analyzing the output from a scenario run
 
 * `extract_params` - gets the overridden parameters from scenario runs in the form of a dataframe summarizing the parameters that change across the draws. 
 * `extract_results` - unpacks the results of the successful runs in the form of a dataframe with the column multi-index for the draw/run.  
