@@ -227,7 +227,7 @@ It is the latter of these two files we will be interested in for now, which defi
 We will now break down how we define a scenario programmatically for the analysis described above by explaining each part of the `scenario_impact_of_consumables_availability.py` file.
 
 ```python
-from tlo import Date, DateOffset, logging
+from tlo import Date, logging
 from tlo.methods.fullmodel import fullmodel
 from tlo.scenario import BaseScenario
 ```
@@ -235,7 +235,6 @@ from tlo.scenario import BaseScenario
 We first import the names of objects we need to use from other Python modules (libraries). Here we import various names from the `tlo` package which contains the `TLOmodel` code -
 
   * `Date` - a type for representing dates in the simulation.
-  * `DateOffset` - a type for representing offsets (differences) between dates in the simulation.
   * `logging` - a module which defines the types and functions for logging simulation output.
   * `fullmodel` - a function which returns a list of all `Module` instances that should be registered in a run of the full model.
   * `BaseScenario` - an abstract type that custom scenario classes should inherit from that implements some shared functionality.
@@ -249,16 +248,17 @@ We define a new custom subclass of `BaseScenario` called `ImpactOfConsumablesAva
 
 ```python
     def __init__(self):
-        super().__init__()
-        self.seed = 0
-        self.start_date = Date(2010, 1, 1)
-        self.end_date = self.start_date + DateOffset(years=5)
-        self.pop_size = 10_000 
-        self.number_of_draws = 2
-        self.runs_per_draw = 2
+        super().__init__(
+            seed=0,
+            start_date=Date(2010, 1, 1),
+            end_date=Date(2015, 1, 1),
+            initial_population_size=10_000,
+            number_of_draws= 2,
+            runs_per_draw=2,
+        )
 ```
 
-The initializer method `__init__` of the class performs an initial set up of the class, including setting class attribute values. The `super().__init__()` line calls the `__init__` method of the superclass of the object - here `BaseScenario`, and makes sure for example any code defining attributes there is called. The `self` argument here will be the instance of the newly created class with `self.{attribute-name} = {value}` assigning `{value} to an attribute of the object named `{attribute-name}`. We set several attributes here which need to be defined for any scenario: 
+The initializer method `__init__` of the class performs an initial set up of the class, including setting class attribute values. The `self` argument here will be the instance of the newly created class. The block starting `super().__init__(` line calls the `__init__` method of the superclass of the object - here `BaseScenario`. The `BaseScenario.__init__` method accepts several keyword arguments which allows us to set attributes which need to be defined for any scenario: 
 
 * `seed`: The top-level integer seed to use for generating per run simulation seeds for random number generators (here zero),
 * `start_date`: Date to start simulation at (here January 1st 2010).
@@ -280,7 +280,7 @@ The initializer method `__init__` of the class performs an initial set up of the
         }
 ```
 
-The `log_configuration` method should return a dictionary configuring the loggers used to record the simulation output. A structured logging system is used with a hierarchy of loggers for the different modules, and it possible to control the verbosity of the output of each logger by specifying custom levels - for more details on how to configure logging see the [[Structured logging]] wiki page. Here we specify the default logging level to be `WARNING` (a relatively high level which will give sparse output for most modules as only log messsages at level `ERROR` or `WARNING` will be outputted), but specify a lower `INFO` logging level for two key modules of interest, `Demography` and `HealthBurden`, to ensure we record the output we need for our analysis from these modules. As a general principle it is good to keep log levels as high as possible while still retaining the log output needed for a specific analysis, as log files can grow very large for long simulations when log levels are set too low which can lead to simulations exceeding resources on nodes and jobs failing.
+The `log_configuration` method should return a dictionary configuring the loggers used to record the simulation output. A structured logging system is used with a hierarchy of loggers for the different modules, and it possible to control the verbosity of the output of each logger by specifying custom levels - for more details on how to configure logging see the [[Structured logging]] wiki page. Here we specify the default logging level to be `WARNING` (a relatively high level which will give sparse output for most modules as only log messages at level `ERROR` or `WARNING` will be outputted), but specify a lower `INFO` logging level for two key modules of interest, `Demography` and `HealthBurden`, to ensure we record the output we need for our analysis from these modules. As a general principle it is good to keep log levels as high as possible while still retaining the log output needed for a specific analysis, as log files can grow very large for long simulations when log levels are set too low which can lead to simulations exceeding resources on nodes and jobs failing.
 
 ```python
     def modules(self):
