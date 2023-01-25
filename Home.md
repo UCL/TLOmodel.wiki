@@ -1,29 +1,33 @@
-## Getting Started
-* [Installation and setup guide](https://github.com/UCL/TLOmodel/wiki/Installation)
-* [Introduction to PyCharm, Git and GitHub](https://github.com/UCL/TLOmodel/wiki/Introduction-to-PyCharm,-Git-and-GitHub)
+## Getting started
+
+* [[Installation and setup guide|Installation]]
+* [[Introduction to PyCharm, Git and GitHub]]
 * [Azure Batch](https://www.tlomodel.org/azure_batch.html)
-* [Setting up custom test run configurations](https://github.com/UCL/TLOmodel/wiki/Setting-up-test-configurations-with-PyCharm)
+* [[Setting up test run configurations with PyCharm]]
+* [[How to do a model analysis]]
 
-## General Guidance
-* [Checklist for Developing a Disease Module](https://github.com/UCL/TLOmodel/wiki/Checklist-For-Developing-A-Disease-Module)
-* [Notes on Conventions Used in Design of Disease Modules](https://github.com/UCL/TLOmodel/wiki/Coding-Conventions)
+## Developer guidance
+
+* [[Checklist for Developing a Disease Module]]
+* [[Conventions used in design of disease modules|Coding-Conventions]]
 * [[Implementing a disease module]]
-* [Specifying dependencies between modules](https://github.com/UCL/TLOmodel/wiki/Specifying-dependencies-between-modules)
-* [Things to do before submitting a pull request for a new disease module](https://github.com/UCL/TLOmodel/wiki/Pre-PR-Checklist-For-A-New-Disease-Module)
+* [[Specifying dependencies between modules]]
+* [[Things to do before submitting a pull request for a new disease module|Pre-PR-Checklist-For-A-New-Disease-Module]]
 
-## Help On Key Utility Modules
+## Key utility modules
+
 * [[Using the LinearModel helper class]]
 * [[Structured logging]]
-* [The Symptom Manager](https://github.com/UCL/TLOmodel/wiki/Symptoms-and-the-SymptomManager)
-* [The Diagnostic Tests Manager](https://github.com/UCL/TLOmodel/wiki/Diagnostic-Tests-(DxTest)-and-the-Diagnostic-Tests-Manager-(DxManager))
-* [Declaring Causes of Death](https://github.com/UCL/TLOmodel/wiki/Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY)
-* [Using Consumables](https://github.com/UCL/TLOmodel/wiki/Using-Consumables)
-* [In-patient Bed-days](https://github.com/UCL/TLOmodel/wiki/In-patient-Bed-Days)
+* [[Symptom Manager|Symptoms-and-the-SymptomManager]]
+* [[Diagnostic Tests Manager|Diagnostic-Tests-(DxTest)-and-the-Diagnostic-Tests-Manager-(DxManager)]]
+* [[Declaring Causes of Death|Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY]]
+* [[Using Consumables]]
+* [[In-patient Bed-days]]
 
-## Help and Tips
-* [Checking numbers of deaths for calibration](https://github.com/UCL/TLOmodel/wiki/Calibration)
-* [Template for Running Model](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
-* [Template for a standard local model run](https://github.com/UCL/TLOmodel/wiki/Template-for-Model-Run)
+## General help and tips
+
+* [[Checking numbers of deaths for calibration|Calibration]]
+* [[Template for running model locally|Template-for-Model-Run]]
 * [[Working with Dataframes in Pandas]]
 * [[Cookbook]]
-* [Useful resources for background](https://github.com/UCL/TLOmodel/wiki/Useful-Resources-For-Background)
+* [[Useful resources for background|Useful-Resources-For-Background]]
