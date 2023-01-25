@@ -582,10 +582,19 @@ The `get_scenario_outputs` helper function allows getting all the scenario resul
 
     # Get the parameters that have varied over the set of simulations
     params = extract_params(results_folder)
+```
 
+We use three helper functions from `tlo.analysis.utils` to get various information about the scenario run:
+  * `load_picked_dataframes` is used to (lazily) load the dataframes corresponding to full log output. Having access to the full logging data can be useful when initially exploring the scenario outputs in the first stages of analysis.
+  * `get_scenario_info` is used to get basic information about the scenario - specifically the number of draws `number_of_draws` and number of runs per draw `runs_per_draw` as a dictionary.
+  * `extract_params` is used to get the overridden parameters for each draw of the scenario as a dataframe.
+
+```Python
     # Create a list of strings summarizing the parameter values in the different draws
     param_strings = [f"{row.module_param}={row.value}" for _, row in params.iterrows()]
 ```
+
+To give meaningful labels to the plots we construct strings of the form `{module_name}:{parameter_name}={value}` for each value of the (here) single parameter (`HealthSystem:cons_availability`) overridden in each draw of the scenario.
 
 ```Python
     # We first look at total deaths in the scenario runs
@@ -598,10 +607,14 @@ The `get_scenario_outputs` helper function allows getting all the scenario resul
     print(f"Mean difference in total deaths = {mean_deaths_difference_by_run:.3g}")
 ```
 
+Using the helper functions defined previously we extract the total death statistics across the scenario draws and runs and compute and print the mean differences across runs.
+
 ```Python
     # Plot the total deaths across the two scenario draws as a bar plot with error bars
     fig_1, ax_1 = plot_summarized_total_deaths(summarize(total_deaths), param_strings)
 ```
+
+We then plot the total deaths for the two scenario draws as a bar plot with error bars to represent the variability across runs.
 
 ```Python
     # Now we look at things in more detail with an age breakdown
@@ -611,15 +624,18 @@ The `get_scenario_outputs` helper function allows getting all the scenario resul
     fig_2, ax_2 = plot_summarized_deaths_by_age(summarize(deaths_by_age), param_strings)
 ```
 
+Using the previously defined helper functions here we extract and plot a breakdown of total deaths per age group for the two scenario draws.
+
 ```Python
-    # Show Matplotlib figure windows
     if args.show_figures:
         plt.show()
 
     if args.save_figures:
-        fig_1.savefig("total_deaths_across_scenario_draws.pdf")
-        fig_2.savefig("death_by_age_across_scenario_draws.pdf")
+        fig_1.savefig(results_folder / "total_deaths_across_scenario_draws.pdf")
+        fig_2.savefig(results_folder / "death_by_age_across_scenario_draws.pdf")
 ```
+
+Depending on the command line arguments passed we potentially show the interactive figure windows and/or save the figures to the results folder.
 
 #### Step 6: run the analysis
 
