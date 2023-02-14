@@ -20,7 +20,7 @@
 * [[Structured logging]]
 * [[Symptom Manager|Symptoms-and-the-SymptomManager]]
 * [[Diagnostic Tests Manager|Diagnostic-Tests-(DxTest)-and-the-Diagnostic-Tests-Manager-(DxManager)]]
-* [[Declaring Causes of Death|Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY]]
+* [[Declaring Causes of Death and Disability|Notes-on-declaring-CAUSES_OF_DEATH-and-CAUSES_OF_DISABILITY]]
 * [[Using Consumables]]
 * [[In-patient Bed-days]]
 
