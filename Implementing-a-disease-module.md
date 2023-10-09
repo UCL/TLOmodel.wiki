@@ -90,7 +90,7 @@ from pathlib import Path
 import pytest
 
 from tlo import Simulation, Date
-from tlo.methods import demography, contraception, mymockitis
+from tlo.methods import demography, simplified_births, mymockitis
 
 resourcefilepath = Path(os.path.dirname(__file__)) / '../resources'
 
@@ -102,8 +102,8 @@ popsize = 1000
 @pytest.fixture(scope='module')
 def simulation():
     sim = Simulation(start_date=start_date)
-    sim.register(demography.Demography(resourcefilepath=resourcefilepath))
-    sim.register(contraception.Contraception(resourcefilepath=resourcefilepath))
+    sim.register(demography.Demography(resourcefilepath=resourcefilepath),
+                 simplified_births.SimplifiedBirths(resourcefilepath=resourcefilepath))
     return sim
 
 
@@ -192,7 +192,7 @@ Then update the `simulation()` method.
 def simulation():
     sim = Simulation(start_date=start_date)
     sim.register(demography.Demography(resourcefilepath=resourcefilepath),
-                 contraception.Contraception(resourcefilepath=resourcefilepath))
+                 simplified_births.SimplifiedBirths(resourcefilepath=resourcefilepath))
 
     # Instantiate and add the mymockitis module to the simulation
     mymockitis_module = mymockitis.MyMockitis()
