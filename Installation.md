@@ -32,12 +32,12 @@ Both MacOS and Linux users need to install [Git LFS](https://git-lfs.github.com/
 ### 1. Install Anaconda
 
 - Navigate to <https://www.anaconda.com/download> and provide your email to activate the download page below. While the model should be able to run on Python 3.6 or higher, the recommended version for Python is 3.11; this will ensure consistency with the entire development team. Based on the operating system you are running, click the download link under the OS of your choice, in this case, Mac OS.  
-![Anaconda download](images/installation/anaconda_download.png)
+![Anaconda download](images/installation/anaconda_download.png) 
 - Run the installer, clicking continue and accepting as required, using the default settings
 
 ### 2. Install and set up PyCharm
 
-- Navigate to <https://www.jetbrains.com/pycharm/download/>
+- Navigate to (https://www.jetbrains.com/pycharm/download/other.html)
 - Click the `Download` button underneath the Professional version 
 ![Pycharm download](images/installation/pycharm_download.png)
 - Open the image and drag PyCharm into your Applications Folder 
