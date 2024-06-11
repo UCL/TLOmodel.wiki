@@ -41,7 +41,7 @@ Both MacOS and Linux users need to install [Git LFS](https://git-lfs.github.com/
 
 - Navigate to (https://www.jetbrains.com/pycharm/download/other.html)
 - Click the `Download` button underneath the Professional version 
-![Pycharm download](images/installation/pycharm_download.png)
+![Other-Versions-PyCharm](https://github.com/UCL/TLOmodel/assets/812125/05f5d769-3dd1-465c-9e63-2b009391e723)
 - Open the image and drag PyCharm into your Applications Folder 
 ![Pycharm install](images/installation/pycharm_install.png)
 - Open PyCharm.app from your Applications folder, accepting the user agreement and clicking 
