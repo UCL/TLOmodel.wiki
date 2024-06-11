@@ -14,7 +14,8 @@ making sure to click the verify email link
 - Once logged in, navigate to <https://www.jetbrains.com/student/> to get a staff/student license,
 scrolling down the page to the `Apply Now` button. Most likely using your university email and 
 a picture of your university ID card. The process should take a couple of days. In the meantime you
-can use the professional version of pycharm as a trial evaluation. 
+can use the professional version of pycharm as a trial evaluation.
+- For those without access to a school account, the PyCharm Community Edition can be used. It can be downloaded from this link (https://www.jetbrains.com/pycharm/download/other.html). Although the community edition has a few limitations, it should suffice for most of the TLOModel requirements. So far, all tests and processes using the community edition have been successful.
 
 ### Git & Git-LFS
 
