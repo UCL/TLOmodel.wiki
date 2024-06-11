@@ -32,7 +32,9 @@ Both MacOS and Linux users need to install [Git LFS](https://git-lfs.github.com/
 ### 1. Install Anaconda
 
 - Navigate to <https://www.anaconda.com/download> and provide your email to activate the download page below. While the model should be able to run on Python 3.6 or higher, the recommended version for Python is 3.11; this will ensure consistency with the entire development team. Based on the operating system you are running, click the download link under the OS of your choice, in this case, Mac OS.  
-(https://github.com/UCL/TLOmodel/assets/812125/07ea4d4e-6417-4bf0-98d4-68ee1753bad2) 
+ 
+![Download-Now-Anaconda](https://github.com/UCL/TLOmodel/assets/812125/362f2005-1555-4d6d-9f08-0d012138614a)
+
 - Run the installer, clicking continue and accepting as required, using the default settings
 
 ### 2. Install and set up PyCharm
