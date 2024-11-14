@@ -31,3 +31,4 @@
 * [[Working with Dataframes in Pandas]]
 * [[Cookbook]]
 * [[Useful resources for background|Useful-Resources-For-Background]]
+* [[Adding or updating publications on website]]
