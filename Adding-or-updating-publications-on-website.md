@@ -6,5 +6,5 @@ The steps to add a new or update the details of existing publication on the webs
    ```
     tox -e update-publications
    ```
-   If you see any warnings indicating there are BibTeX entries not containing keywords corresponding to one of the section headers you may need to check you have completed step 2 correctly. Note the keywords are case sensitive.
+   If you see any warnings indicating there are BibTeX entries not containing keywords corresponding to one of the section headers you may need to check you have completed step 2 correctly. Note the keywords are not case sensitive.
 4. Stage and commit any changes to `docs/publications.bib` on a new branch and open a pull-request.
