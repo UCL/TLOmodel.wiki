@@ -59,11 +59,11 @@ Create the following file `submit-scenario.sh` in `~/thanzi`. You have to custom
 
 ############ JOB CONFIG
 
-# *** Request for 24 hours (use the most reasonable minimum you can, up to 72)
+# *** Request for the most reasonable minimum you can, up to 72 hours. This specifies 24 hours
 #$ -l h_rt=24:0:0
 
 # Request 16GB of memory
-#$ -l mem=1G
+#$ -l mem=16G
 
 # *** Personal job name identifier
 #$ -N testing_scenario
@@ -71,14 +71,14 @@ Create the following file `submit-scenario.sh` in `~/thanzi`. You have to custom
 # *** Put in your username below
 #$ -wd /home/<your UCL id>/Scratch/thanzi/TLOmodel-outputs
 
-# *** Setup the job array: 1-(no. of draws * no. of runs) e.g. if 5 draws, 10 runs: 1-50
-#$ -t 1-50
+# *** Setup the job array: 1-(no. of draws * no. of runs) e.g. if 3 draws, 3 runs: 1-9
+#$ -t 1-9
 
 ############ END OF JOB CONFIG
 
 # Specify number of draws & runs. NOTE: we need minus one because of the way bash loops
-let "numberOfDraws = 5 - 1"
-let "numberOfRuns = 10 - 1"
+let "numberOfDraws = 3 - 1"
+let "numberOfRuns = 3 - 1"
 
 # Create the output directory for this draw+run
 taskNumber=$SGE_TASK_ID
