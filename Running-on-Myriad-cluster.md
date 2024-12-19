@@ -75,13 +75,13 @@ Create the following file `submit-scenario.sh` in `~/thanzi`. You have to custom
 
 ############ END OF JOB CONFIG
 
-# *** Specify number of draws & runs. NOTE: we need minus one because of the way bash loops
-let "numberOfDraws = 3 - 1"
-let "numberOfRuns = 3 - 1"
+# *** Specify number of draws & runs
+numberOfDraws=5
+numberOfRuns=10
 
-# Create the output directory for this draw+run
+# make the output directory
 taskNumber=$SGE_TASK_ID
-thisRun=$(for i in $(seq 0 $numberOfDraws); do for j in $(seq 0 $numberOfRuns); do echo "$i $j"; done; done | awk "NR==$taskNumber")
+thisRun=$(awk -v n=$taskNumber "BEGIN { for (i=0; i<$numberOfDraws; i++) for (j=0; j<$numberOfRuns; j++) if (++count==n) print i, j }")
 thisRunPath=$(echo $thisRun | tr ' ' '/')
 outputDir="$HOME/Scratch/thanzi/TLOmodel-outputs/${JOB_NAME}_${JOB_ID}/${thisRunPath}"
 mkdir -p $outputDir
