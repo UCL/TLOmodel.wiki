@@ -45,9 +45,8 @@ _(Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a
 	- `cd ~/thanzi/TLOmodel`
 	- `pip install -r requirements/dev.txt`
 	- `pip install -e .`
-- Check it worked
+- Check it worked (it will be slow first time)
 	- `tlo`
-	- (it will be slow)
 
 ## Make a job submission script
 
