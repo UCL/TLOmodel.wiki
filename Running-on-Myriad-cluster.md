@@ -148,7 +148,7 @@ The results will be placed in `~/Scratch/thanzi/TLOmodel-outputs/testing_scenari
 - Move the stdout and stderr files into the directory
   - `mv testing_scenario.?${JOBID}* testing_scenario_${JOBID}`
 - Zip everything up
-  - `zip -r download.zip testing_scenario_$ID`
+  - `zip -r download.zip testing_scenario_${JOBID}`
 
 You can move data from the cluster to your local machine, using concepts in the [Myriad help](https://www.rc.ucl.ac.uk/docs/howto/#how-do-i-transfer-data-onto-the-system).
 
