@@ -18,7 +18,8 @@ The commands below should be executed on the login node of the cluster
 	- `./install.sh --local`
 - Check it worked
 	- `git-lfs --version`
-- _Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a407f781d6decae316a5cfa7d8ab)_
+
+_(Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a407f781d6decae316a5cfa7d8ab))_
 
 
 ## Create directories
@@ -105,3 +106,51 @@ gzip $outputDir/*.log
 cd ~/thanzi
 qsub submit-scenario.sh
 ```
+
+The `qsub` command will print the job id e.g.:
+
+```
+$ qsub submit_array.sh
+Your job-array 62125.1-9:1 ("testing_scenario") has been submitted
+```
+
+You can check the status of your jobs:
+
+```
+$ qstat
+job-ID  prior   name             user         state submit/start at     queue                          slots ja-task-ID
+-----------------------------------------------------------------------------------------------------------------------
+  62125 0.00000 testing_scenario ucbtaut      qw    12/19/2024 17:07:40                                    1 1-9:1
+```
+
+Eventually, the tasks will start running
+
+```
+$ qstat
+job-ID  prior   name             user         state submit/start at     queue                          slots ja-task-ID
+-----------------------------------------------------------------------------------------------------------------------
+  62125 3.07768 testing_scenario ucbtaut      r     12/19/2024 17:14:06 Bran@node-b00a-007                 1 1
+  62125 3.07768 testing_scenario ucbtaut      r     12/19/2024 17:14:06 Bran@node-b00a-007                 1 2
+  62125 3.07768 testing_scenario ucbtaut      r     12/19/2024 17:14:08 Bran@node-b00a-007                 1 3
+  62125 3.07768 testing_scenario ucbtaut      r     12/19/2024 17:14:08 Bran@node-b00a-007                 1 4
+  62125 3.07768 testing_scenario ucbtaut      r     12/19/2024 17:14:08 Bran@node-b00a-013.myriad.ucl.     1 5
+...snip...
+```
+
+# Get the results
+
+The results will be placed in `~/Scratch/thanzi/TLOmodel-outputs/testing_scenario_62125`, where the number at the end is the job id.
+
+- Go to the job directory and zip up everything to download. Note setting the ID so the commands work.
+  - `cd ~/Scratch/thanzi/TLOmodel-outputs`
+- Set the job id as a variable
+  - `JOBID=62125`
+- Move the stdout and stderr files into the directory
+  - `mv testing_scenario.?${JOBID}* testing_scenario_${JOBID}`
+- Zip everything up
+  - `zip -r download.zip testing_scenario_$ID`
+
+You can move data from the cluster to your local machine, using concepts in the [Myriad help](https://www.rc.ucl.ac.uk/docs/howto/#how-do-i-transfer-data-onto-the-system).
+
+
+
