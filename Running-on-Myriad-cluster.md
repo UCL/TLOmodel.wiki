@@ -24,10 +24,10 @@ _(Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a
 
 - `mkdir ~/thanzi`
 - `mkdir -p ~/Scratch/thanzi/TLOmodel-outputs`
-- `cd ~/thanzi`
 
 ## Download TLOmodel
 
+- `cd ~/thanzi`
 - `git clone https://github.com/UCL/TLOmodel.git`
 - `cd TLOmodel`
 - Check resource files have been downloaded properly (i.e. git-lfs worked)
