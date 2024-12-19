@@ -77,7 +77,7 @@ Create the following file `submit-scenario.sh` in `~/thanzi`. You have to custom
 
 ############ END OF JOB CONFIG
 
-# Specify number of draws & runs. NOTE: we need minus one because of the way bash loops
+# *** Specify number of draws & runs. NOTE: we need minus one because of the way bash loops
 let "numberOfDraws = 3 - 1"
 let "numberOfRuns = 3 - 1"
 
