@@ -51,7 +51,7 @@ _(Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a
 	- `tlo`
 	- (it will be slow)
 
-## Set up a job submission script
+## Make a job submission script
 
 Create the following file `submit-scenario.sh` in `~/thanzi`. You have to customise parts of it (lines commented `***`)
 
