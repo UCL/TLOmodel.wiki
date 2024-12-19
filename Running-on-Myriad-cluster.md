@@ -8,8 +8,6 @@ The commands below should be executed on the login node of the cluster
 	- `tar xvf git-lfs-linux-amd64-v3.6.0.tar.gz`
 - Go into directory
 	- `cd git-lfs-3.6.0`
-- Make the script executable
-	- `chmod +x install.sh`
 - Make the directory for local binary installation
 	- `mkdir -p ~/.local/bin/`
 - This directory needs to be in your path (should already be, but just in case)
