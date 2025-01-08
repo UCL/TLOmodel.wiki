@@ -98,6 +98,14 @@ gzip $outputDir/*.log
 ```
 
 ## Submit the job
+Check out your branch
+
+```
+cd ~/thanzi/TLOmodel
+git checkout my_branch
+```
+
+Submit the job
 
 ```
 cd ~/thanzi
