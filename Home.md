@@ -5,7 +5,7 @@
 * [Azure Batch](https://www.tlomodel.org/azure_batch.html)
 * [[Setting up test run configurations with PyCharm]]
 * [[How to do a model analysis]]
-* [[Running on Myriad cluster]] (UCL only)
+* [[Running on Myriad cluster (UCL only)]] 
 
 ## Developer guidance
 
