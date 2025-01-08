@@ -50,7 +50,7 @@ _(Adapted from [git-lfs-install gist](https://gist.github.com/pourmand1376/bc48a
 
 ## Make a job submission script
 
-Create the following file `submit-scenario.sh` in `~/thanzi`. You have to customise parts of it (lines commented `***`)
+Create the following file `submit-scenario.sh` in `~/thanzi`. You have to customise parts of it (lines commented `***`). You can create this file in the terminal by running `nano ~/thanzi/submit-scenario.sh`. This will open up a new blank file for editing in `nano`. You can then copy and paste the below file contents and edit appropriately. You should be able to use the keyboard direction pad / arrow keys to navigate the cursor around and edit the relevant parts of contents. When you want to save file press Ctrl+o and then Ctrl+x to exit
 
 ```
 #!/bin/bash -l
