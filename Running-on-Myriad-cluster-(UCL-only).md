@@ -155,7 +155,18 @@ The results will be placed in `~/Scratch/thanzi/TLOmodel-outputs/testing_scenari
 - Zip everything up
   - `zip -r download.zip testing_scenario_${JOBID}`
 
-You can move data from the cluster to your local machine, using concepts in the [Myriad help](https://www.rc.ucl.ac.uk/docs/howto/#how-do-i-transfer-data-onto-the-system).
+
+# Download the results to your machine
+-Log out of myriad (`logout` or press Ctrl+D)
+
+- Download the files to a location of your choice e.g. 
+
+```
+# Example: copy myfile from Myriad into the Backups directory in your local current directory
+scp <your UCL id>@myriad.rc.ucl.ac.uk:~/Scratch/thanzi/TLOmodel-outputs/download.zip Downloads/
+```
+
+More information is available here [Myriad help](https://www.rc.ucl.ac.uk/docs/howto/#how-do-i-transfer-data-onto-the-system).
 
 
 
