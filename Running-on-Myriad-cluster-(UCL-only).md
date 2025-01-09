@@ -157,12 +157,14 @@ The results will be placed in `~/Scratch/thanzi/TLOmodel-outputs/testing_scenari
 
 
 # Download the results to your machine
--Log out of myriad (`logout` or press Ctrl+D)
+Now you can download the results from Myriad to your local machine
 
-- Download the files to a location of your choice e.g. 
+- Log out of myriad (`logout` or press Ctrl+D)
+
+- Download the files to a location of your choice: 
 
 ```
-# Example: copy myfile from Myriad into the Backups directory in your local current directory
+# Example: copy download.zip from Myriad into the Downloads directory in your local current directory
 scp <your UCL id>@myriad.rc.ucl.ac.uk:~/Scratch/thanzi/TLOmodel-outputs/download.zip Downloads/
 ```
 
