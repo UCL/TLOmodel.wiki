@@ -105,7 +105,7 @@ cd ~/thanzi/TLOmodel
 git checkout my_branch
 ```
 
-Submit the job
+Submit the job. (remember if you've made any changes to you branch in between submissions to use `git pull` to get the latest version of the model)
 
 ```
 cd ~/thanzi
