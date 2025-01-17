@@ -360,7 +360,10 @@ Once the scenario has completed successfully locally, we can push the changes on
 Once all changes on our local branch are pushed to GitHub we are ready to submit a job to Azure Batch using the `tlo batch-submit` command. Do this now.
 
 > [!NOTE]
-> Scenario runs submitted with `tlo batch-submit` will be default run with any `assert` statements disabled as typically these are only needed for initial checking of correctness of code during local runs but as they add some overhead, we can get a useful speed-up by disabling them on longer jobs. To run jobs with assertions enabled pass the `--asserts-on` flag to `tlo batch-submit`.
+> Scenario runs submitted with `tlo batch-submit` will by default be run with any `assert` statements disabled. 
+> Typically, these are used for checking correctness of code in tests and local runs but as they add some overhead, 
+> we can get a useful speed-up by disabling them on longer jobs. 
+> To run jobs with assertions enabled pass the `--asserts-on` flag to `tlo batch-submit`.
 
 #### Step 3: check job status 
 
