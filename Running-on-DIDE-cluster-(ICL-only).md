@@ -1,7 +1,7 @@
 To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster. In most cases, this will be your "Q:"
 
 # Connecting to Q:
-You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler).
+You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler). (For Mac Users: pause Private-Relay to enable this connection.)
 
 On Mac, press command+K and type "smb://wpia-san04.dide.ic.ac.uk/homes/<username>", replacing username with your DIDE username. For example, my username is sbhatia.
 
