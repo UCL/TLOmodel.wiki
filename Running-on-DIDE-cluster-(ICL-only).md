@@ -40,7 +40,7 @@ Click on "submit jobs".
 
 Give the job a name.
 
-Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\qdrive.dide.ic.ac.uk\homes\sbhatia\TLOmodel
+Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\\qdrive.dide.ic.ac.uk\homes\sbhatia\TLOmodel
 
 
 In the field Job(s) to run, give the name of the bat file above e.g. for me it was install.bat.
