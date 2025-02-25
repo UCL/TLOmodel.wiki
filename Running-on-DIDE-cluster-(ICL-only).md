@@ -5,7 +5,7 @@ You should be on Imperial's network (either Imperial Wi-fi, office, or connected
 
 On Mac, press command+K and type "smb://wpia-san04.dide.ic.ac.uk/homes/<username>", replacing username with your DIDE username. For example, my username is sbhatia.
 
-On Windows, you will need to map a network drive to \\wpia-san04.dide.ic.ac.uk\homes\username
+On Windows, you will need to map a network drive to \\\wpia-san04.dide.ic.ac.uk\homes\username
 Remember to tick the box to “connect using different credentials” and put your username as “dide\username and use your DIDE password to connect.
 
 # Cloning TLO repo
@@ -26,7 +26,7 @@ The first time you are running an analysis, create a bat file that sets up the v
 call setGit
 call set_python_311_64
 python -m venv venv-tlo
-call venv-tlo2\Scripts\activate
+call venv-tlo\Scripts\activate
 pip install -r requirements/dev.txt
 pip install -e .
 tlo
