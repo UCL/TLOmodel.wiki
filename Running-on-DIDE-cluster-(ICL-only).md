@@ -58,7 +58,7 @@ The virtual environment set-up needs to happen only once. If the job has run suc
 ```
 call setGit
 call set_python_311_64
-call venv-tlo2\Scripts\activate
+call venv-tlo\Scripts\activate
 
 net use Q: \\qdrive.dide.ic.ac.uk\homes\sbhatia
 Q:
