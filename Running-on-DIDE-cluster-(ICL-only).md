@@ -1,5 +1,10 @@
 To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster. In most cases, this will be your "Q:"
 
+# What is Q:
+
+Everyone in DIDE can get space on a network drive, we generally call this the Q: i.e., Q drive, but when you map this drive to your machine (so that you can share files between your machine and the network storage), you can choose any letter.
+
+
 # Connecting to Q:
 You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler). (For Mac Users: pause Private-Relay to enable this connection.)
 
@@ -7,6 +12,10 @@ On Mac, press command+K and type "smb://wpia-san04.dide.ic.ac.uk/homes/<username
 
 On Windows, you will need to map a network drive to \\\wpia-san04.dide.ic.ac.uk\homes\username
 Remember to tick the box to “connect using different credentials” and put your username as “dide\username and use your DIDE password to connect.
+
+## Debugging
+
+If you get an error in the previous step, the most likely causes are a) you are not connected to Imperial's network, or b) you don't have access to Q:. To rule out the first issue, ensure that you are connected to Imperial's WiFi (if in office), or to the VPN via zscaler if outside the office. If you suspect you don't have access to Q:, then email Chris De La Force and Paul Bunnett to request access.
 
 # Cloning TLO repo
 
@@ -17,6 +26,10 @@ git clone https://github.com/UCL/TLOmodel.git
 ```
 
 Checkout the branch on which your analysis script is available.
+
+# Access to DIDE HPC
+
+If this is your first time using DIDE HPC, you will probably NOT have access to the cluster. Email Wes (w.hinsley@imperial.ac.uk) to request access before proceeding with the next steps.
 
 # Setting up the virtual environment on Q:
 
