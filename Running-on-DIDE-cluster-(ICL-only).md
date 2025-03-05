@@ -1,25 +1,26 @@
-To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster. In most cases, this will be your "Q:"
-
-# What is Q:
-
-Everyone in DIDE can get space on a network drive, we generally call this the Q: i.e., Q drive, but when you map this drive to your machine (so that you can share files between your machine and the network storage), you can choose any letter.
+To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster. 
+We will the project share to do this.
 
 
-# Connecting to Q:
+# Connecting to the project share
+
 You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler). (For Mac Users: pause Private-Relay to enable this connection.)
 
-On Mac, press command+K and type "smb://wpia-san04.dide.ic.ac.uk/homes/<username>", replacing username with your DIDE username. For example, my username is sbhatia.
+On Mac, press command+K and type smb:///projects.dide.ic.ac.uk/Thanzi-La-Onse
+****
+Here you login using your DIDE username (prefixed with DIDE e.g. DIDE\sbhatia) and password. 
 
-On Windows, you will need to map a network drive to \\\wpia-san04.dide.ic.ac.uk\homes\username
-Remember to tick the box to “connect using different credentials” and put your username as “dide\username and use your DIDE password to connect.
+On Windows, you will need to map a network drive to file:///projects.dide.ic.ac.uk/Thanzi-La-Onse
+You can choose any letter as the drive name. In the rest of this document, **I will use Q: to refer to the mapped network drive**.
+Remember to tick the box to “connect using different credentials” and put your username as dide\<username> and use your DIDE password to connect.
 
 ## Debugging
 
-If you get an error in the previous step, the most likely causes are a) you are not connected to Imperial's network, or b) you don't have access to Q:. To rule out the first issue, ensure that you are connected to Imperial's WiFi (if in office), or to the VPN via zscaler if outside the office. If you suspect you don't have access to Q:, then email Chris De La Force and Paul Bunnett to request access.
+If you get an error in the previous step, the most likely causes are a) you are not connected to Imperial's network, or b) you don't have access to the project drive. To rule out the first issue, ensure that you are connected to Imperial's WiFi (if in office), or to the VPN via zscaler if outside the office. If you suspect you don't have access, then email Chris De La Force and Paul Bunnett to request access.
 
 # Cloning TLO repo
 
-Navigate to the Q: on your machine and clone the TLO repo.
+Navigate to the Q: on your machine. First create a directory with your name (e.g. sbhatia) and within that directory, clone the TLO repo.
 
 ```
 git clone https://github.com/UCL/TLOmodel.git
@@ -53,7 +54,7 @@ Click on "submit jobs".
 
 Give the job a name.
 
-Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\\qdrive.dide.ic.ac.uk\homes\sbhatia\TLOmodel
+Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\\projects.dide.ic.ac.uk\Thanzi-La-Onse\sbhatia\TLOmodel
 
 
 In the field Job(s) to run, give the name of the bat file above e.g. for me it was install.bat.
@@ -73,7 +74,7 @@ call setGit
 call set_python_311_64
 call venv-tlo\Scripts\activate
 
-net use Q: \\qdrive.dide.ic.ac.uk\homes\sbhatia
+net use Q: \\projects.dide.ic.ac.uk\Thanzi-La-Onse\sbhatia
 Q:
 cd TLOmodel
 
