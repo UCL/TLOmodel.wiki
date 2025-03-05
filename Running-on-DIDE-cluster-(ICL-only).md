@@ -6,11 +6,11 @@ We will the project share to do this.
 
 You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler). (For Mac Users: pause Private-Relay to enable this connection.)
 
-On Mac, press command+K and type smb:///projects.dide.ic.ac.uk/Thanzi-La-Onse
+On Mac, press command+K and type smb://projects.dide.ic.ac.uk/Thanzi-La-Onse
 ****
 Here you login using your DIDE username (prefixed with DIDE e.g. DIDE\sbhatia) and password. 
 
-On Windows, you will need to map a network drive to file:///projects.dide.ic.ac.uk/Thanzi-La-Onse
+On Windows, you will need to map a network drive to file://projects.dide.ic.ac.uk/Thanzi-La-Onse
 You can choose any letter as the drive name. In the rest of this document, **I will use Q: to refer to the mapped network drive**.
 Remember to tick the box to “connect using different credentials” and put your username as dide\<username> and use your DIDE password to connect.
 
