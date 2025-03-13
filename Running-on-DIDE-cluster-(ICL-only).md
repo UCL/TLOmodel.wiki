@@ -53,7 +53,7 @@ Click on "submit jobs".
 
 Give the job a name.
 
-Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\\projects.dide.ic.ac.uk\Thanzi-La-Onse\sbhatia\TLOmodel
+Working dir is the directory where you have cloned the repo and saved the above bat file e.g., for me it is \\\wpia-hn.hpc.dide.ic.ac.uk\TLO\sbhatia\TLOmodel
 
 
 In the field Job(s) to run, give the name of the bat file above e.g. for me it was install.bat.
@@ -73,7 +73,7 @@ call setGit
 call set_python_311_64
 call venv-tlo\Scripts\activate
 
-net use Q: \\projects.dide.ic.ac.uk\Thanzi-La-Onse\sbhatia
+net use Q: \\wpia-hn.hpc.dide.ic.ac.uk\TLO\sbhatia
 Q:
 cd TLOmodel
 
