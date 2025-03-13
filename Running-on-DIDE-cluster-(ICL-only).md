@@ -1,16 +1,18 @@
-To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster. 
-We will the project share to do this.
+To be able to run model simulations on the DIDE cluster, we first have to set up the model on a filesystem that is visible to the cluster.  We will the project share to do this.
 
+# Access to DIDE HPC
+
+If this is your first time using DIDE HPC, you will probably NOT have access to the cluster. Email Wes (w.hinsley@imperial.ac.uk) to request access before proceeding with the next steps.
 
 # Connecting to the project share
 
 You should be on Imperial's network (either Imperial Wi-fi, office, or connected via Zscaler). (For Mac Users: pause Private-Relay to enable this connection.)
 
-On Mac, press command+K and type smb://projects.dide.ic.ac.uk/Thanzi-La-Onse
+On Mac, press command+K and type smb://wpia-hn.hpc.dide.ic.ac.uk/TLO
 ****
 Here you login using your DIDE username (prefixed with DIDE e.g. DIDE\sbhatia) and password. 
 
-On Windows, you will need to map a network drive to file://projects.dide.ic.ac.uk/Thanzi-La-Onse
+On Windows, you will need to map a network drive to file://wpia-hn.hpc.dide.ic.ac.uk/TLO
 You can choose any letter as the drive name. In the rest of this document, **I will use Q: to refer to the mapped network drive**.
 Remember to tick the box to “connect using different credentials” and put your username as dide\<username> and use your DIDE password to connect.
 
@@ -28,9 +30,6 @@ git clone https://github.com/UCL/TLOmodel.git
 
 Checkout the branch on which your analysis script is available.
 
-# Access to DIDE HPC
-
-If this is your first time using DIDE HPC, you will probably NOT have access to the cluster. Email Wes (w.hinsley@imperial.ac.uk) to request access before proceeding with the next steps.
 
 # Setting up the virtual environment on Q:
 
