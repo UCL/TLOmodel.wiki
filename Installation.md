@@ -3,8 +3,6 @@
 This guide is for a completely fresh set up of everything required to start working with 
 the TLO project. Whilst we currently only have Windows & Mac setup, Linux steps will be similar.
 
-NB. Windows users -- this is the (outdated but still useful - need to install Git-LFS) video showing the complete setup: <https://www.dropbox.com/s/3ml5kmvh5nghj06/WindowsSetup.mp4?dl=0>
-
 ## Shared steps
 
 ### Sign up for a free license for PyCharm (and other IntelliJ products) 
@@ -25,7 +23,9 @@ Both MacOS and Linux users need to install [Git LFS](https://git-lfs.github.com/
 
 ## Windows installation
 
-[Video walkthrough](https://liveuclac-my.sharepoint.com/:v:/g/personal/ucbtaut_ucl_ac_uk/EY5NiZhQdxxPr-lm1PtMHm0Bm8P35SKLPnk-lOQgl-AqKA?e=AJC9Q7)
+This video walkthrough is out-of-date because it uses older commands. However, it still make be instructive to get TLOmodel running on Windows, as long as the commands are replaced with the latest ones from the [TLOmodel website](https://www.tlomodel.org/getting_started.html).
+
+[Video walkthrough](https://liveuclac-my.sharepoint.com/:v:/g/personal/ucbtaut_ucl_ac_uk/EY5NiZhQdxxPr-lm1PtMHm0Bm8P35SKLPnk-lOQgl-AqKA?e=AJC9Q7) 
 
 ## Mac installation
 
