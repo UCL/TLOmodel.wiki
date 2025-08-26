@@ -4,7 +4,7 @@ TLOmodel allows the suspension of the simulation at a specified date. The progra
 
 ## Examples
 
-### Local
+### Local run
 
 To run a scenario, you use the command `tlo scenario-run` e.g.:
 
@@ -36,7 +36,7 @@ The simulation will resume running to completion (the simulation `end_date`). At
 {"uuid": "8159d34ec0", "date": "2011-01-01T00:00:00", "values": ["Loading suspended simulation from outputs/long_run_all_diseases-2025-08-26T120743Z/0/0/suspended_simulation.pickle"]}
 ```
 
-### On Azure Batch
+### Azure Batch run
 
 Simulation runs can be submitted to run on Azure Batch (configuration required) using `tlo batch-submit`.
 
