@@ -43,7 +43,7 @@ To resume the running scenario, we supply the argument `--resume-simulation` wit
 tlo scenario-run src/scripts/calibration_analyses/scenarios/long_run_all_diseases.py --resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z
 ```
 
-If we want to specific the draw from which to resume, we add it to the end. Instead of `--resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z` we would use:
+To specify the draw from which to resume, we add it to the end. Instead of `--resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z` we use:
 
 ```
 --resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z/0
