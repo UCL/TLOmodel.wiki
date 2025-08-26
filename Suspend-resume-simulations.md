@@ -1,4 +1,4 @@
-It is sometimes useful to suspend a simulation and resume running it at a later time. For example, you may only have limited allocated running time on a shared compute facility, so need to suspend the simulation before it is terminated.
+Being able to suspend a simulation and resume running it at a later time can be useful for a variety of reasons. For example, you may only have limited allocated running time on a shared compute facility, so need to suspend the simulation before it is terminated.
 
 TLOmodel allows the suspension of the simulation at a specified date. The program will save the simulation, and all the associated state, to a file and terminate. The saved file can then be used to resume running the simulation at a later date.
 
