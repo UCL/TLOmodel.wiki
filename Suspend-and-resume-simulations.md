@@ -2,6 +2,19 @@ Being able to suspend a simulation and resume running it at a later time can be 
 
 TLOmodel allows the suspension of the simulation at a specified date. The program will save the simulation, and all the associated state, to a file and terminate. The saved file can then be used to resume running the simulation at a later date.
 
+## Setup
+
+TLOmodel can resume scenarios in two ways: (1) Resuming all the runs in a scenario and continuing on from when they were suspended and (2) Using the suspended simulations of runs from a specific _draw_ to resume all runs in all draws.
+
+To understand the second type of resumed runs, imagine you are investigating a scenario that has five draws. These five draws are mapped to particular interventions: (0) no intervention (1) intervention 1, starting 2020 (2) intervention 2, starting 2020 ... and so on. In this case, the simulation run before the intervention date of 2020 across all draws are _identical_ i.e. period 2010-2020 is the same across all draws for the same run.
+
+Here, we can reduce the compute time by doing the following:
+
+1. Run the scenario with one draw (i.e. draw number 0) and the desired number of runs (say we're going to have 10 runs for each draw).
+2. Suspend this run at a date before the intervention is applied. So, if the intervention is 2020-01-01, we suspend the simulation 2019-12-01.
+3. Once these runs have completed, we update the scenario to include all 5 draws _and the same number of runs_ (this can't be changed).
+4. Resume the scenario runs, specifying the path to the suspended simulation _and_ desired draw from which to resume runs.
+
 ## Examples
 
 ### Local run
@@ -29,6 +42,14 @@ To resume the running scenario, we supply the argument `--resume-simulation` wit
 ```
 tlo scenario-run src/scripts/calibration_analyses/scenarios/long_run_all_diseases.py --resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z
 ```
+
+If we want to specific the draw from which to resume, we add it to the end. Instead of `--resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z` we would use:
+
+```
+--resume-simulation outputs/long_run_all_diseases-2025-08-26T120743Z/0
+```
+
+where the draw number is appended to the end of the path (in this case "0").
 
 The simulation will resume running to completion (the simulation `end_date`). At the top of the log file of the resumed run, you will see:
 
@@ -68,9 +89,16 @@ Warning: Every run in every draw will have its own suspended simulation file. If
 
 To resume the run, use the `--resume-simulation` argument and supply the job identifier (_not_ the path to the output).
 
+If we want to specify the draw from which to resume, we add it to the end. Instead of `--resume-simulation long_run_all_diseases__2025-08-12T133252` we would use:
+
+```
+--resume-simulation long_run_all_diseases__2025-08-12T133252/0
+```
+
+where the draw number is appended as the end of the path (in this case "0").
+
 ```
 tlo batch-submit src/scripts/calibration_analyses/scenarios/long_run_all_diseases.py --resume-simulation long_run_all_diseases__2025-08-12T133252
 ```
 
 When the job successfully submits, it will print the job identifier for the resumed run. This will be different to your suspended job run. Once the job completes, the results can be downloaded as normal.
-
