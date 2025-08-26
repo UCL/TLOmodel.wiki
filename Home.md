@@ -34,4 +34,4 @@
 * [[Cookbook]]
 * [[Useful resources for background|Useful-Resources-For-Background]]
 * [[Adding or updating publications on website]]
-* [[Suspend/resume simulations]]
+* [[Suspend and resume simulations]]
