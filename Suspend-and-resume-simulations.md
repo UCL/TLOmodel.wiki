@@ -102,3 +102,9 @@ tlo batch-submit src/scripts/calibration_analyses/scenarios/long_run_all_disease
 ```
 
 When the job successfully submits, it will print the job identifier for the resumed run. This will be different to your suspended job run. Once the job completes, the results can be downloaded as normal.
+
+## TODO
+
+- Analysing results requires having/downloading the outputs for the suspended (2010-2019) and resumed (2019-2031) simulation runs
+- How to join the outputs to get the full output from 2010-2031 for the run.
+
