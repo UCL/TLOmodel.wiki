@@ -18,7 +18,7 @@ sets the name to Default. HealthSystem module will now read in files called Defa
 
 ## Clinic configurations
 
-This file specifies the allocation of capability shares across clinics for each (Facility_ID, Officer_Type_Code) pair.
+The resource file in ResourceFile\_ClinicConfigurationsspecifies the allocation of capability shares across clinics for each (Facility\_ID, Officer_Type\_Code) pair.
 Example:
 
 ```
@@ -26,6 +26,28 @@ Facility_ID,Officer_Type_Code,GenericClinic,Clinic1,Clinic2,Clinic3
 0,DCSA,0.1,0.3,0.3,0.3
 ```
 
-This creates three clinics—Clinic1, Clinic2, and Clinic3—and allocates 30% of the DCSA capability at facility 0 to each.
+This creates three clinics: Clinic1, Clinic2, and Clinic3—and allocates 30% of the DCSA capability at facility 0 to each.
 
 GenericClinic acts as a catch-all clinic for any treatment not explicitly mapped elsewhere. Users may choose any split; future versions may derive these from TLM data.
+
+## Treatment to clinic mapping
+
+The resource file in ResourceFile\_ClinicMappings  file assigns treatment IDs to clinics:
+
+```
+Treatment,Clinic
+Diarrhoea_Treatment_Inpatient,Clinic1
+Hiv_PalliativeCare,Clinic2
+Malaria_Test,Clinic3
+```
+
+# Validation
+
+We perform the following checks on the resource files:
+1. For each facility–cadre row, the clinic capability shares must sum to 1.
+2. Treatment to clinic mapping does not contain any clinic name not defined in the Clinic Configurations resource file.
+
+# Backward compatibility 
+
+If a facility–cadre pair is not listed in the configuration file, all its capabilities default to GenericClinic. Any TREATMENT_ID not explicitly mapped also defaults to GenericClinic.
+The default resource files therefore contain only headers, and the clinic-related changes should be transparent to the users of HealthSystem module. Incidentally, this also means that the resource files can list *only* the combinations for which a split across clinics is needed.
