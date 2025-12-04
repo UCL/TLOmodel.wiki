@@ -4,11 +4,11 @@ We can now add clinics to the TLO model, allowing a user-defined proportion of a
 
 Clinics are defined per facility–cadre pair. Each clinic represents a share of that pair’s capabilities and handles a user-specified set of TREATMENT_IDs. These are configured through two resource files that must share the same <name>:
 
-1. resources/healthsystem/human_resources/clinics/ResourceFile_ClinicConfigurations/<name>.csv
+1. resources/healthsystem/human_resources/clinics/ResourceFile_ClinicConfigurations/`<name>`.csv
 
-2. resources/healthsystem/human_resources/clinics/ResourceFile_ClinicMappings/<name>.csv
+2. resources/healthsystem/human_resources/clinics/ResourceFile_ClinicMappings/`<name>`.csv
 
-The <name> is passed to the HealthSystem module though the resources/healthsystem/ResourceFile_HealthSystem_parameters.csv file. For example,
+The `<name>` is passed to the HealthSystem module though the resources/healthsystem/ResourceFile_HealthSystem_parameters.csv file. For example,
 
 ```
 clinic_configuration_name,Default
@@ -40,6 +40,8 @@ Diarrhoea_Treatment_Inpatient,Clinic1
 Hiv_PalliativeCare,Clinic2
 Malaria_Test,Clinic3
 ```
+
+NOTE: We assume that a treatment id is mapped to a unique clinic, and return the *first* mapping even if several are listed in the resource file.
 
 # Validation
 
