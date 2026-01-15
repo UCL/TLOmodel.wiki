@@ -11,7 +11,7 @@ To understand the second type of resumed runs, imagine you are investigating a s
 Here, we can reduce the compute time by doing the following:
 
 1. Run the scenario with one draw (i.e. draw number 0) and the desired number of runs (say we're going to have 10 runs for each draw).
-2. Suspend the simulation at a date before the intervention is applied. So, if the intervention is 2020-01-01, we suspend the simulation 2019-12-01.
+2. Suspend the simulation at a date before the intervention is applied. So, if the intervention is 2020-01-01, we suspend the simulation 2019-12-31 (or earlier).
 3. Once these runs have completed, we update the scenario to include all 5 draws _and the same number of runs_ (this can't be changed).
 4. Resume the scenario runs, specifying the path to the suspended simulation _and_ desired draw from which to resume runs.
 
