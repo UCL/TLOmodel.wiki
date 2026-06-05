@@ -2,7 +2,7 @@ We can now add clinics to the TLO model, allowing a user-defined proportion of a
 
 # Overview
 
-Clinics are defined per facility–cadre pair. Each clinic represents a share of that pair’s capabilities and handles a user-specified set of TREATMENT_IDs. These are configured through two resource files that must share the same <name>:
+Clinics are defined per facility–cadre pair. Each clinic represents a share of that pair’s capabilities and handles a user-specified set of TREATMENT_IDs. These are configured through two resource files that must share the same `<name>`:
 
 1. resources/healthsystem/human_resources/clinics/ResourceFile_ClinicConfigurations/`<name>`.csv
 
